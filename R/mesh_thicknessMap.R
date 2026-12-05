@@ -1,32 +1,71 @@
 #' @import data.table
 #' @import ggplot2
 
-#' @title Generate a thickness map of an oriented mesh
-#' @description This generates a thickness map of an un-split mesh (i.e., we
-#' don't know the surfaces) by assigning the mesh vertices to a grid of a given
-#' resolution and measuring thickness in each grid cell. Currently the thickness
-#' is measured by simply computing the maximum distance between vertices assigned
-#' to a given grid cell, so it is important to make sure the grid cells are of a
-#' reasonable size given the mesh resolution (i.e., not too small). Setting the
-#' ld.cutoff parameter to a small value can help ensure this is the case.
-#' @param mesh.o An oriented mesh3d object
-#' @param base.res Base resolution requested for the thickness map, in mesh
-#' units. This resolution will be used only if the number of cells containing
-#' less than 5 values is fewer than the limit specified by the ld.cutoff
-#' parameter. Otherwise the resolution will be increased in .1 increments until
-#' the condition is met.
-#' @param ld.cutoff Threshold value (0-1) used to determine the maximum
-#' percentage of grid cells that may have fewer than 5 mesh vertices assigned to
-#' them. Above this value the resolution of the map will be lowered (i.e. the
-#' resolution value will go up, resulting in larger cells).
+#' @title Generate a thickness map for an oriented mesh
+#' 
+#' `r lifecycle::badge("stable")`
+#' 
+#' @description
+#' Generates a thickness map of an oriented triangular mesh
+#' by assigning its vertices to cells on an XY grid and estimating thickness
+#' along the Z axis.
+#'
+#' @details
+#' For each occupied grid cell, thickness is estimated as the difference between
+#' the maximum and minimum Z coordinates of its assigned vertices.
+#' 
+#' Because thickness is calculated from mesh vertices rather than surface
+#' intersections, the accuracy of the estimate depends on the density and
+#' distribution of vertices within each cell.
+#' 
+#' As small cells containing few vertices can yield unreliable estimates, the
+#' function adjusts the grid-cell width until the proportion of occupied cells
+#' containing fewer than five vertices is less than or equal to `ld.cutoff`.
+#' Starting at `base.res`, the cell width is increased in increments of 0.1 mesh
+#' units, and therefore the final grid resolution may be coarser than requested.
+#' 
+#' For a computationally more demanding but exact alternative, see
+#' [mesh_rasterize()]
+#' 
+#' @param mesh.o An oriented mesh3d object; the grid will lie on XY and
+#' thickness will be measured along Z.
+#' @param base.res Positive numeric value specifying the initial grid-cell
+#'   width, in mesh units.
+#' @param ld.cutoff Numeric threshold value (0 <= ld.cutoff < 1) used to
+#' determine the maximum proportion of occupied grid cells that may have fewer
+#' than 5 mesh vertices assigned to them. Smaller values impose a stricter
+#' minimum-density criterion and may result in larger grid cells than requested
+#' through `base.res`.
 #' @return A list with the following elements:
-#'   \item{res}{Base resolution requested for the thickness map.}
-#'   \item{tmap}{Thickness map. A data frame with the following columns: GDIM1, GDIM2, thickness, xpos, ypos, xpos.n, ypos.n.}
+#'   \item{res}{Final grid-cell width of the thickness map, in mesh units.}
+#'   \item{tmap}{Thickness map. A data frame object with the following columns:
+#'   GDIM1, GDIM2, thickness, xpos, ypos, xpos.n, ypos.n. Thickness values are
+#'   given in mesh units, and only occupied cells appear in the output.}
 #' @note
-#' 1. For an explanation of the GDIM1 and GDIM2 columns in the output thickness map, see the documentation for the [addGridInfo] function. 
-#' 2. The xpos and ypos columns give the coordinates of the top right hand corner of the cell where the thickness was measured.
-#' 3. The xpos.n and ypos.n columns contain the coordinates from the xpos and ypos columns centered on (x = 0, y = 0) and normalized to a maximum distance of 1 from the origin (i.e., x = 0, y = 0).
-#' @section TODO: Implement option to measure using ray tracing.
+#' - For correctly positioned grid cells, center the mesh around the origin
+#'   before calling this function. A known issue in addGridInfo() affects
+#'   meshes whose minimum X or Y coordinate is positive.
+#' - The xpos and ypos columns give the X and Y coordinates of the grid-cell
+#'    centers.
+#' - The xpos.n and ypos.n columns contain the coordinates from the xpos and
+#'    ypos columns centered on (x = 0, y = 0) and normalized to a maximum
+#'    distance of 1 from the origin (i.e., x = 0, y = 0).
+#' @examples
+#' data(demoFlake1)
+#' 
+#' # Align the mesh with its principal axes:
+#' mesh <- Morpho::pcAlign(demoFlake1$mesh)
+#' 
+#' # Generate a thickness map, allowing up to 5% sparse cells:
+#' tm <- mesh_tmap(mesh, base.res = 0.3, ld.cutoff = 0.05)
+#' 
+#' tm$res # Final grid-cell width
+#' head(tm$tmap) # Cell locations and thickness estimates
+#' @seealso
+#' - [mesh_tmap_plot()] for a plotting function.
+#' - [mesh_rasterize()] for an exact but computationally more expensive
+#'   alternative, when using `thickness = TRUE`.
+#' - [addGridInfo()] for details on grid indexing.
 #' @export
 mesh_tmap <- function(mesh.o, base.res, ld.cutoff){
   
@@ -36,6 +75,10 @@ mesh_tmap <- function(mesh.o, base.res, ld.cutoff){
   }
   if (ld.cutoff < 0 || ld.cutoff >= 1) {
     stop("Error: 'ld.cutoff' must be between 0 and 1")
+  }
+  # Prevent infinite loops
+  if (ncol(mesh.o$vb) < 5) {
+    stop("Error: The mesh must be comprised of at least five vertices.")
   }
   
   m.pts <- data.table(t(mesh.o$vb)[, 1:3])
@@ -51,7 +94,9 @@ mesh_tmap <- function(mesh.o, base.res, ld.cutoff){
   c.res <- base.res
   while (low.d > ld.cutoff){
     gridded <- addGridInfo(as.data.frame(m.pts), c.res, c(1, 2))
-    low.d <- length(which(data.table(gridded$coords)[, .N, by = c("GDIM1", "GDIM2")]$N < 5)) / nrow(gridded$coords)
+  
+    cell_counts <- data.table(gridded$coords)[, .N, by = c("GDIM1", "GDIM2")]
+    low.d <- sum(cell_counts$N < 5) / nrow(cell_counts)
     if (low.d > ld.cutoff) {
       c.res <- c.res + 0.1
       }
