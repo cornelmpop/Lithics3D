@@ -128,3 +128,17 @@ test_that("mesh_tmap_plot rejects raster output without thickness", {
                "Rasterized mesh does not contain thickness values.",
                fixed = TRUE)
 })
+
+# This potential issue was discovered during a code audit, so to guard against
+# this coming up again...
+test_that("mesh_tmap_plot preserves resolution for a single raster cell", {
+  
+  raster <- mesh_rasterize(demoSphere, width = 3, height = 3, padding = 1)
+  
+  plot <- mesh_tmap_plot(raster, font_size = 12)
+  cells <- ggplot2::ggplot_build(plot)$data[[1]]
+  
+  expect_equal(nrow(cells), 1L)
+  expect_equal(cells$xmax - cells$xmin, raster$res)
+  expect_equal(cells$ymax - cells$ymin, raster$res)
+})

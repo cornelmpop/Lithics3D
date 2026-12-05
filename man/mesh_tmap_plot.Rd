@@ -9,21 +9,27 @@ mesh_tmap_plot(
   font_size,
   y.label = "PC2 (mm)",
   x.label = "",
-  annot = "A"
+  annot = "A",
+  legend = "Thickness"
 )
 }
 \arguments{
-\item{tmap}{A thickness map as output by the \code{\link[=mesh_tmap]{mesh_tmap()}} function, or the
-output of \code{\link[=mesh_rasterize]{mesh_rasterize()}} called with \code{thickness = TRUE}.}
+\item{tmap}{A thickness map corresponding to the \verb{$tmap} component of the
+output of the \code{\link[=mesh_tmap]{mesh_tmap()}} function, or the output of \code{\link[=mesh_rasterize]{mesh_rasterize()}}
+when called with \code{thickness = TRUE}.}
 
-\item{font_size}{A numeric value specifying the font size argument to be
-passed on to \link[ggplot2:ggplot]{ggplot}}
+\item{font_size}{A numeric value specifying the font size argument for the
+\link[ggplot2:ggplot]{ggplot} theme.}
 
-\item{y.label}{A text to be used to label the y axis}
+\item{y.label}{A text to be used to label the y axis. Note that the default
+specifies mesh units in mm, which need not be the case.}
 
 \item{x.label}{A text to be used to label the x axis}
 
-\item{annot}{An annotation to be added to the resulting graph}
+\item{annot}{An annotation to be added to the resulting graph inside the
+upper-right corner. Defaults to 'A'.}
+
+\item{legend}{A text to be used as the plot's legend.}
 }
 \value{
 A ggplot object, ready to be plotted.
@@ -31,6 +37,15 @@ A ggplot object, ready to be plotted.
 \description{
 Plots a given thickness map with some sensible defaults using
 \link[ggplot2:ggplot]{ggplot2::ggplot}
+}
+\details{
+When plotting a thickness map as output by \code{\link[=mesh_tmap]{mesh_tmap()}}, data are drawn as
+points using coordinates stored in mesh units in the \code{xpos} and \code{ypos}
+columns. When the input is a rasterized mesh created with \code{\link[=mesh_rasterize]{mesh_rasterize()}},
+they are drawn as filled cells, with NA and NaN cells being omitted.
+
+Colour scales are fitted independently for each plot, so identical colours
+can indicate different thicknesses across different plots.
 }
 \examples{
 # Plot the data frame produced by mesh_tmap()

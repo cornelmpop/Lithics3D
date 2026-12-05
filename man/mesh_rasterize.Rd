@@ -42,7 +42,8 @@ A list with the following elements:
 or TRUE (mesh hit)
 \item \code{centers_x}: a vector of X coordinates in the input mesh coordinate system.
 \item \code{centers_y}: a vector of Y coordinates in the input mesh coordinate system.
-\item \code{res}: the resolution of the output in mesh units
+\item \code{res}: the resolution of the output (width and height of square cells)
+in mesh units.
 \item \code{ref_z}: an optional (returned if \code{thickness = TRUE}) reference
 numeric value, or NA;
 \item \code{thickness}: an optional (returned if the parameter was set to TRUE)

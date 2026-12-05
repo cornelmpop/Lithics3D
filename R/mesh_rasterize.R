@@ -71,7 +71,8 @@
 #' or TRUE (mesh hit)
 #' * `centers_x`: a vector of X coordinates in the input mesh coordinate system.
 #' * `centers_y`: a vector of Y coordinates in the input mesh coordinate system.
-#' * `res`: the resolution of the output in mesh units
+#' * `res`: the resolution of the output (width and height of square cells)
+#' in mesh units.
 #' * `ref_z`: an optional (returned if `thickness = TRUE`) reference
 #' numeric value, or NA;
 #' * `thickness`: an optional (returned if the parameter was set to TRUE)

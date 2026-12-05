@@ -2,46 +2,82 @@
 % Please edit documentation in R/mesh_thicknessMap.R
 \name{mesh_tmap}
 \alias{mesh_tmap}
-\title{Generate a thickness map of an oriented mesh}
+\title{Generate a thickness map for an oriented mesh
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}}
 \usage{
 mesh_tmap(mesh.o, base.res, ld.cutoff)
 }
 \arguments{
-\item{mesh.o}{An oriented mesh3d object}
+\item{mesh.o}{An oriented mesh3d object; the grid will lie on XY and
+thickness will be measured along Z.}
 
-\item{base.res}{Base resolution requested for the thickness map, in mesh
-units. This resolution will be used only if the number of cells containing
-less than 5 values is fewer than the limit specified by the ld.cutoff
-parameter. Otherwise the resolution will be increased in .1 increments until
-the condition is met.}
+\item{base.res}{Positive numeric value specifying the initial grid-cell
+width, in mesh units.}
 
-\item{ld.cutoff}{Threshold value (0-1) used to determine the maximum
-percentage of grid cells that may have fewer than 5 mesh vertices assigned to
-them. Above this value the resolution of the map will be lowered (i.e. the
-resolution value will go up, resulting in larger cells).}
+\item{ld.cutoff}{Numeric threshold value (0 <= ld.cutoff < 1) used to
+determine the maximum proportion of occupied grid cells that may have fewer
+than 5 mesh vertices assigned to them. Smaller values impose a stricter
+minimum-density criterion and may result in larger grid cells than requested
+through \code{base.res}.}
 }
 \value{
 A list with the following elements:
-\item{res}{Base resolution requested for the thickness map.}
-\item{tmap}{Thickness map. A data frame with the following columns: GDIM1, GDIM2, thickness, xpos, ypos, xpos.n, ypos.n.}
+\item{res}{Final grid-cell width of the thickness map, in mesh units.}
+\item{tmap}{Thickness map. A data frame object with the following columns:
+GDIM1, GDIM2, thickness, xpos, ypos, xpos.n, ypos.n. Thickness values are
+given in mesh units, and only occupied cells appear in the output.}
 }
 \description{
-This generates a thickness map of an un-split mesh (i.e., we
-don't know the surfaces) by assigning the mesh vertices to a grid of a given
-resolution and measuring thickness in each grid cell. Currently the thickness
-is measured by simply computing the maximum distance between vertices assigned
-to a given grid cell, so it is important to make sure the grid cells are of a
-reasonable size given the mesh resolution (i.e., not too small). Setting the
-ld.cutoff parameter to a small value can help ensure this is the case.
+Generates a thickness map of an oriented triangular mesh
+by assigning its vertices to cells on an XY grid and estimating thickness
+along the Z axis.
+}
+\details{
+For each occupied grid cell, thickness is estimated as the difference between
+the maximum and minimum Z coordinates of its assigned vertices.
+
+Because thickness is calculated from mesh vertices rather than surface
+intersections, the accuracy of the estimate depends on the density and
+distribution of vertices within each cell.
+
+As small cells containing few vertices can yield unreliable estimates, the
+function adjusts the grid-cell width until the proportion of occupied cells
+containing fewer than five vertices is less than or equal to \code{ld.cutoff}.
+Starting at \code{base.res}, the cell width is increased in increments of 0.1 mesh
+units, and therefore the final grid resolution may be coarser than requested.
+
+For a computationally more demanding but exact alternative, see
+\code{\link[=mesh_rasterize]{mesh_rasterize()}}
 }
 \note{
-\enumerate{
-\item For an explanation of the GDIM1 and GDIM2 columns in the output thickness map, see the documentation for the \link{addGridInfo} function.
-\item The xpos and ypos columns give the coordinates of the top right hand corner of the cell where the thickness was measured.
-\item The xpos.n and ypos.n columns contain the coordinates from the xpos and ypos columns centered on (x = 0, y = 0) and normalized to a maximum distance of 1 from the origin (i.e., x = 0, y = 0).
+\itemize{
+\item For correctly positioned grid cells, center the mesh around the origin
+before calling this function. A known issue in addGridInfo() affects
+meshes whose minimum X or Y coordinate is positive.
+\item The xpos and ypos columns give the X and Y coordinates of the grid-cell
+centers.
+\item The xpos.n and ypos.n columns contain the coordinates from the xpos and
+ypos columns centered on (x = 0, y = 0) and normalized to a maximum
+distance of 1 from the origin (i.e., x = 0, y = 0).
 }
 }
-\section{TODO}{
- Implement option to measure using ray tracing.
-}
+\examples{
+data(demoFlake1)
 
+# Align the mesh with its principal axes:
+mesh <- Morpho::pcAlign(demoFlake1$mesh)
+
+# Generate a thickness map, allowing up to 5\% sparse cells:
+tm <- mesh_tmap(mesh, base.res = 0.3, ld.cutoff = 0.05)
+
+tm$res # Final grid-cell width
+head(tm$tmap) # Cell locations and thickness estimates
+}
+\seealso{
+\itemize{
+\item \code{\link[=mesh_tmap_plot]{mesh_tmap_plot()}} for a plotting function.
+\item \code{\link[=mesh_rasterize]{mesh_rasterize()}} for an exact but computationally more expensive
+alternative, when using \code{thickness = TRUE}.
+\item \code{\link[=addGridInfo]{addGridInfo()}} for details on grid indexing.
+}
+}
