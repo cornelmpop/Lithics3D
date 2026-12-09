@@ -1,14 +1,14 @@
 #' @import Rvcg
 
 #' @title Compute edge angles
-#' `r lifecycle::badge("experimental")`
 #' @description Computes edge angles along a path defined by ordered surface
 #' coordinates, at a given distance (`m.d`) and perpendicular to the path.
+#' `r lifecycle::badge("experimental")`
 #' @details
 #' This function works by first computing planes perpendicular to the edge
 #' using the [curve.pp] function, which returns planes at `n - 2`
 #' locations (planes cannot be computed for the endpoints).
-#' 
+#'
 #' Once these planes have been determined, the algorithm approximates a solution
 #' by first identifying mesh edges that intersect
 #' the planes using the [edgesOnPlane] function; next, to identify
@@ -39,7 +39,7 @@
 #'   edge lengths is large (e.g., 10+), as is the case with the included
 #'   `demoFlake1` with `m.d = 5`, the errors will be minor (<< 1%); when the
 #'   ratio is small (e.g., 2.5), the errors can be more substantial (5+%)
-#'   
+#' 
 #'   \item Note that the input points do not have to be equidistant, but
 #'   unevenly spaced points can cause problems. If using non-equidistant points
 #'   make sure you understand how the algorithm works.
@@ -53,23 +53,40 @@
 #' should be
 #' computed, given as a radius of sphere extending from each landmark of
 #' interest.
+#' @returns A list of length `nrow(c.lms) - 2` with angle information for
+#' each requested path point (minus the endpoints). Each list element is in
+#' turn a list consisting of:
+#' - `angle`: a positive numeric value for the (smallest) angle, in degrees,
+#' at the measured point.
+#' - `intersurf.dist`: the straight-line distance between the two selected mesh
+#' surface points (see `inters.pts`) at the requested `m.d.` distance. Useful
+#' for diagnostics.
+#' - `lm`: the XYZ coordinates of three points defining the estimated plane
+#' locally perpendicular to the edge, with the measurement point in row 3.
+#' Useful for visualization and diagnostics.
+#' - `inters.pts`: the XYZ coordinates of the points selected on the two mesh
+#' surfaces for the angle computation. Useful for visualization.
+#' - `dist2plane`: the signed distance of the `inters.pts` from the plane
+#' defined by `lm`. Useful for estimating the measurement error (with an exact
+#' algorithm, the points should be co-planar).
 #' @examples
 #' data(demoFlake2)
-#' e.curve = sPathConnect(demoFlake2$lms[1:4, ], demoFlake2$mesh, path.choice="ridges")
+#' e.curve = sPathConnect(demoFlake2$lms[1:4, ], demoFlake2$mesh,
+#'                        path.choice = "ridges")
 #' meshVertices<-data.frame(t(demoFlake2$mesh$vb))
 #' path.res <- pathResample(as.matrix(meshVertices[e.curve,1:3]), 30,
-#'                          method="npts")
-#' res = edgeAngles(demoFlake2$mesh, path.res, m.d=3)
+#'                          method = "npts")
+#' res = edgeAngles(demoFlake2$mesh, path.res, m.d = 3)
 #'
 #' @seealso
-#' * [edge_angles_vis3d()] and [edge_angles_vis2d()] to visualize the measurement
-#'   process in 3D and 2D respectively.
-#'   
+#' * [edge_angles_vis3d()] and [edge_angles_vis2d()] to visualize the
+#' measurement process in 3D and 2D respectively.
+#'
 #' * [edge_angles_yw()] for an alternative way of computing edge angles.
 #' @export
-edgeAngles <- function(mesh, c.lms, m.d){
+edgeAngles <- function(mesh, c.lms, m.d) {
   mvb <- t(mesh$vb)
-  medges <- Rvcg::vcgGetEdge(mesh, unique = T)
+  medges <- Rvcg::vcgGetEdge(mesh, unique = TRUE)
 
   # Basic input checking to allow for more helpful messages:
   if (length(dim(c.lms)) != 2 || dim(c.lms)[1] < 3 || dim(c.lms)[2] < 3) {
@@ -82,20 +99,20 @@ edgeAngles <- function(mesh, c.lms, m.d){
 
   # At each landmark, compute angle along the plane:
   res <- list()
-  for (i in 1:length(e.p$pts)){
+  for (i in seq_along(e.p$pts)){
     eoi <- edgesOnPlane(e.p$pts[[i]], mvb, medges)
     eoi.int <- e2sIntersect(eoi, c(e.p$lms[i + 1, ], m.d), mvb, medges)
 
     # There is absolutely no guarantee that only two edges will intersect
     # the sphere, so use the edges with the greatest distance between them
-    if (nrow(eoi.int) > 2){
+    if (nrow(eoi.int) > 2) {
       eoi.ds <- as.matrix(stats::dist(eoi.int[, 1:3], method = "euclidean"))
       # Find position in the matrix. Since the matrix has an equal number of
       # rows and columns, we can assume it's ordered by either, and use the
       # first returned value
       eoi.ds_max <- which(eoi.ds == max(eoi.ds))[1]
       eoi.mr <- eoi.ds_max %% nrow(eoi.ds)
-      if (eoi.mr == 0){
+      if (eoi.mr == 0) {
         eoi.mr <- eoi.ds_max %/% nrow(eoi.ds)
         eoi.mc <- nrow(eoi.ds)
       } else {

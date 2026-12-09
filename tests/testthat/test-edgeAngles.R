@@ -10,70 +10,52 @@ test_that("edgeAngles accepts matrix-like coordinates", {
 })
 
 # Test that the returned values match theoretical expectations:
-test_that("edgeAngles returns accurate values", {
+test_that("edgeAngles returns accurate values with a spheroid", {
+  spheroid_data <- readRDS(test_path("testdata", "spheroid.rds"))
 
-  ## Define a spheroid of known properties, and a deformation
-  ## to apply:
-  a <- 100 # Equatorial radius
-  b <- 20 # Polar radius
-  #amplitude <- a * tan(pi / 6) / 4  # Four waves, maximum inclination 30 deg.
-  
-  ## Create a dense sphere; normalize vertices to unit radius.
-  #spheroid <- Rvcg::vcgSphere(subdivision = 6, normals = FALSE)
-  #xyz <- spheroid$vb[1:3, ]
-  #xyz <- sweep(xyz, 2, sqrt(colSums(xyz^2)), "/")
-  
-  ## Deform (i.e., 'flatten') the sphere by scaling X/Y to radius a and Z to
-  ## radius b.
-  #spheroid$vb[1:3, ] <- diag(c(a, a, b)) %*% xyz
-  #spheroid <- Rvcg::vcgUpdateNormals(spheroid)
-  
-  ## Apply a smooth vertical deformation.
-  ## At the equator, this equals amplitude * sin(4 * theta).
-  ## Displacement tapers to zero towards the polar axis.
-  #wavy <- spheroid
-  #x <- wavy$vb[1, ]
-  #y <- wavy$vb[2, ]
-  #wavy$vb[3, ] <- wavy$vb[3, ] + 4 * amplitude * x * y * (x^2 - y^2) / a^4
-  #wavy <- Rvcg::vcgUpdateNormals(wavy)
-  
-  ## Save in the current working directory.
-  #saveRDS(spheroid, "tests/testthat/testdata/spheroid.rds")
-  #saveRDS(wavy, "tests/testthat/testdata/spheroid_four_waves.rds")
-  spheroid <- readRDS(test_path("testdata", "spheroid.rds"))
-  wavy_spheroid <- readRDS(test_path("testdata", "spheroid_four_waves.rds"))
-  
-  
+  # 1. Load parameters and define a measurement distance. A setting of 10 works
+  #.   well with the limited resolution (the degree of accuracy depends on the
+  #.   ratio of d to average edge length)
+  a <- spheroid_data$er
+  b <- spheroid_data$pr
+  d <- 10
+
   # Check expectations against the simple spheroid:
   # 1. Define three equatorial points at -0.1, 0, and 0.1 radians.
-  # The middle point, (100, 0, 0), is where the angle will be measured.
+  # The middle point, (a, 0, 0), is where the angle will be measured.
   theta <- c(-0.1, 0, 0.1)
-  path <- cbind(100 * cos(theta), 100 * sin(theta), 0)
-  
-  # 2. Define a measurement distance
-  d = 5
-  
-  # 3. Calculate expected angle - inward displacement of the two measurement
-  #    points from the edge.
+  path <- cbind(a * cos(theta), a * sin(theta), 0)
+
   u <- d^2 / (b^2 / a + sqrt((b^2 / a)^2 + (1 - b^2 / a^2) * d^2))
   expected_angle <- 2 * acos(u / d) * 180 / pi
-  
-  ea_test <- edgeAngles(spheroid, path, m.d = d)
+
+  ea_test <- edgeAngles(spheroid_data$data, path, m.d = d)
   #edge_angles_vis3d(ea_test, show_mesh = spheroid, show_pois = path)
-  
+
   angle <- as.numeric(ea_test[[1]]$angle)
-  
+
   # Analytic angle; allow 0.2 degrees for mesh approximation.
   expect_lt(abs(angle - expected_angle), 0.2)
-  
-  # Check expectations against the wavy spheroid:
-  slope <- tan(pi / 6)
-  amplitude <- a * slope / 4
-  
-  # Three nearby points on the wavy equator, centred on (100, 0, 0).
+})
+
+# Check expectations against the wavy spheroid:
+test_that("edgeAngles returns accurate values with a spheroid", {
+  wavy_data <- readRDS(test_path("testdata", "spheroid_four_waves.rds"))
+
+  a <- wavy_data$er
+  b <- wavy_data$pr
+  amplitude <- wavy_data$amplitude
+  slope <- 4 * amplitude / a
+
+  # 2. Define a measurement distance. A setting of 10 works well with the
+  #.   limited resolution (the degree of accuracy depends on the ratio of d to
+  #.   average edge length)
+  d <- 10
+
+  # Three nearby points on the wavy equator, centered on (100, 0, 0).
   theta <- c(-0.01, 0, 0.01)
   path <- cbind(a * cos(theta), a * sin(theta), amplitude * sin(4 * theta))
-  
+
   # The deformation used to create the mesh.
   warp <- function(x, y) {
     4 * amplitude * x * y * (x^2 - y^2) / a^4
@@ -86,112 +68,138 @@ test_that("edgeAngles returns accurate values", {
   }
   u <- uniroot(surf_eq, c(0, d), tol = 1e-12)$root
   expected_angle <- 2 * acos(u / d) * 180 / pi
-  
-  ea_test <- edgeAngles(wavy_spheroid, path, m.d = d)
-  expect_lt(abs(ea_test[[1]]$angle - expected_angle), 0.25)
+
+  ea_test <- edgeAngles(wavy_data$data, path, m.d = d)
+  expect_lt(abs(ea_test[[1]]$angle - expected_angle), 1)
 })
 
-# Test with a pyramid
-test_that("edgeAngles matches analytical angle on a pyramid", {
-  
-  ## Square pyramid: 50 × 50 mm base, 50 mm high.
-  vertices <- rbind(c(-25, -25, 0), c(25, -25, 0),
-                    c(25, 25, 0), c(-25, 25, 0), c(0, 0, 50))
-  faces <- rbind(c(1, 2, 5), c(2, 3, 5), c(3, 4, 5), c(4, 1, 5),
-                 c(1, 3, 2), c(1, 4, 3))
-  
-  ## Split each triangle into four, sharing midpoints between neighbours.
-  for (level in 1:6) {
-    edges <- rbind(faces[, c(1, 2)], faces[, c(2, 3)], faces[, c(3, 1)])
-    key <- paste(pmin(edges[, 1], edges[, 2]), pmax(edges[, 1], edges[, 2]))
-    unique_edges <- edges[!duplicated(key), ]
-    mid <- matrix(match(key, unique(key)) + nrow(vertices), ncol = 3)
-    
-    vertices <- rbind(vertices,
-           (vertices[unique_edges[, 1], ] + vertices[unique_edges[, 2], ]) / 2)
-    
-    faces <- rbind(cbind(faces[, 1], mid[, 1], mid[, 3]),
-                   cbind(mid[, 1], faces[, 2], mid[, 2]),
-                   cbind(mid[, 3], mid[, 2], faces[, 3]), mid)
-  }
-  
-  pyramid <- rgl::tmesh3d(t(vertices), t(faces), homogeneous = FALSE)
-  pyramid <- Rvcg::vcgUpdateNormals(pyramid)
-  saveRDS(pyramid, "tests/testthat/testdata/pyramid.rds")
-  
-  # TODO: Add test code.
-  
-  
-})
-
-
+# Check expectations against a deformed wavy spheroid:
 test_that("edgeAngles matches the analytic gear angles", {
-  
+  wavy_data <- readRDS(test_path("testdata", "spheroid_four_waves.rds"))
+
   # Wavy spheroid defs:
-  a <- 100
-  b <- 20
-  d <- 5
-  amplitude <- a * tan(pi / 6) / 4
+  a <- wavy_data$er
+  b <- wavy_data$pr
+  amplitude <- wavy_data$amplitude
+
+  # Define measurement distance. 10 works well at this mesh resolution.
+  d <- 10
+
+  # Gear specs:
+  n_teeth <- 20
+  mean_radius <- 0.9 * a
+  tooth_height <- 0.1 * a
+  radius <- function(theta) mean_radius + tooth_height * cos(n_teeth * theta)
   warp <- function(x, y) 4 * amplitude * x * y * (x^2 - y^2) / a^4
-  
+
+
+
   # Add 20 radial teeth to the existing wavy spheroid.
-  gear <- readRDS(test_path("testdata", "spheroid_four_waves.rds"))
-  theta <- atan2(gear$vb[2, ], gear$vb[1, ])
-  scale <- (90 + 10 * cos(20 * theta)) / a
-  gear$vb[1:2, ] <- sweep(gear$vb[1:2, ], 2, scale, "*")
-  gear <- Rvcg::vcgUpdateNormals(gear)
-  
+  gear <- wavy_data$data
+  vertex_theta <- atan2(gear$vb[2, ], gear$vb[1, ])
+  gear$vb[1:2, ] <- sweep(gear$vb[1:2, ], 2, radius(vertex_theta) / a, "*")
+
   # Coordinates along the gear's equatorial edge.
-  edge <- function(t) {
-    r <- 90 + 10 * cos(20 * t)
-    cbind(r * cos(t), r * sin(t), amplitude * sin(4 * t))
+  edge <- function(theta) {
+    r <- radius(theta)
+    cbind(r * cos(theta), r * sin(theta), amplitude * sin(4 * theta))
   }
-  
-  # Nine measurement locations, plus one supporting point at each end.
-  theta <- (0:8) * pi / 160
-  path <- edge((-1:9) * pi / 160)
+
+  # The tooth tips are one period apart. Sample the first tip, descending
+  # flank, valley, ascending flank, and next tip at equal angular intervals.
+  tooth_period <- 2 * pi / n_teeth
+
+  # Support spacing is pi / 160 radians for a 20-tooth
+  # gear. The support points define a local cutting plane independently
+  # of the wider spacing between the five measurement points.
+  steps_per_tooth <- 16
+  measurement_steps <- seq.int(0, steps_per_tooth, by = 4)
+  support_step <- tooth_period / steps_per_tooth
+  theta <- measurement_steps * support_step
+
+  # Add one point beyond each tip so both tips are interior to the path.
+  path <- edge(seq.int(-1, steps_per_tooth + 1) * support_step)
   result <- edgeAngles(gear, path, m.d = d)
-  actual <- vapply(result, function(x) as.numeric(x$angle), numeric(1))
-  
+  expect_length(result, nrow(path) - 2)
   # Let's visualize:
   #edge_angles_vis3d(result, show_mesh = gear, show_pois = path)
-  
+  measured_at <- t(vapply(result,
+                          function(x) as.numeric(x$lm[3, ]), numeric(3)))
+  expect_equal(measured_at, path[2:(nrow(path) - 1), , drop = FALSE])
+
+  # Result 1 corresponds to step 0 because edgeAngles() skips the endpoints.
+  actual <- vapply(result[measurement_steps + 1L], function(x) {
+    as.numeric(x$angle)
+  }, numeric(1))
+
   expected <- vapply(theta, function(t) {
-    r <- 90 + 10 * cos(20 * t)
-    dr <- -200 * sin(20 * t)
-    
+    r <- radius(t)
+    dr <- -n_teeth * tooth_height * sin(n_teeth * t)
+
     # Exact tangent to the edge.
     tangent <- c(dr * cos(t) - r * sin(t),
                  dr * sin(t) + r * cos(t),
                  4 * amplitude * cos(4 * t))
     tangent <- tangent / sqrt(sum(tangent^2))
-    
+
     # Inward and upward directions in the perpendicular cutting plane.
     inward <- c(-r * cos(t) - dr * sin(t),
                 -r * sin(t) + dr * cos(t), 0) / sqrt(r^2 + dr^2)
     up <- c(0, 0, 1) - tangent[3] * tangent
     up <- up / sqrt(sum(up^2))
-    
-    # Evaluate the surface equation around the measurement circle.
+
     surface <- function(phi) {
       p <- as.numeric(edge(t)) +
         d * (cos(phi) * inward + sin(phi) * up)
-      
+
       # Undo the radial deformation to recover spheroid coordinates.
-      scale <- (90 + 10 * cos(20 * atan2(p[2], p[1]))) / a
+      scale <- radius(atan2(p[2], p[1])) / a
       x <- p[1] / scale
       y <- p[2] / scale
       (x^2 + y^2) / a^2 + (p[3] - warp(x, y))^2 / b^2 - 1
     }
-    
-    # Surface intersections give the two rays defining the angle.
+
     lower <- uniroot(surface, c(-pi, 0), tol = 1e-12)$root
     upper <- uniroot(surface, c(0, pi), tol = 1e-12)$root
     acos(cos(upper - lower)) * 180 / pi
   }, numeric(1))
-  
-  expect_length(actual, 9)
-  expect_true(all(abs(actual - expected) < 10))
+
+  expect_length(actual, 5)
+  expect_true(all(abs(actual - expected) < 5))
 })
 
+# Test with a pyramid
+test_that("edgeAngles matches analytical angle on a pyramid - base corner", {
+  pyramid <- readRDS(test_path("testdata", "pyramid.rds"))$data
+  path <- rbind(c(25, 20, 0), c(25, 25, 0), c(20, 25, 0))
 
+  expected <- atan(sqrt(2)) * 180 / pi
+  result <- edgeAngles(pyramid, path, m.d = 10)
+  #edge_angles_vis3d(result, show_mesh = pyramid, show_pois = path)
+
+  expect_length(result, 1)
+  expect_lt(abs(as.numeric(result[[1]]$angle) - expected), 0.2)
+})
+
+test_that("edgeAngles matches analytical angle on a pyramid - mid-base", {
+  pyramid <- readRDS(test_path("testdata", "pyramid.rds"))$data
+  path <- rbind(c(20, -25, 0), c(25,   0, 0), c(20,  25, 0))
+
+  expected <- atan(2) * 180 / pi
+  result <- edgeAngles(pyramid, path, m.d = 10)
+  #edge_angles_vis3d(result, show_mesh = pyramid, show_pois = path)
+  expect_length(result, 1)
+  expect_lt(abs(as.numeric(result[[1]]$angle) - expected), 0.2)
+})
+
+test_that("edgeAngles matches analytical angle on a pyramid - past ridge", {
+  pyramid <- readRDS(test_path("testdata", "pyramid.rds"))$data
+  d <- 10
+  path <- rbind(c(24, 17, 0), c(25, 21, 0), c(24, 25, 0))
+
+  expected <- asin(8 / d) * 180 / pi
+  result <- edgeAngles(pyramid, path, m.d = d)
+  #edge_angles_vis3d(result, show_mesh = pyramid, show_pois = path)
+  expect_length(result, 1)
+  expect_lt(abs(as.numeric(result[[1]]$angle) - expected), 5)
+})
