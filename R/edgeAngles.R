@@ -1,18 +1,24 @@
 #' @import Rvcg
 
-#' @title Compute edge angles (beta - please inspect results and report bugs!)
+#' @title Compute edge angles
+#' `r lifecycle::badge("experimental")`
 #' @description Computes edge angles along a path defined by ordered surface
-#' coordinates, at a given distance (m.d) perpendicular to the path. This
-#' function works by first computing planes perpendicular to the edge using the 
-#' [curve.pp] function. Note that said function returns planes at n-2
-#' locations, since planes cannot be computed for the endpoints. Once these
-#' planes have been obtained, mesh edges that intersect
-#' the planes are identified with the [edgesOnPlane] function. To identify
+#' coordinates, at a given distance (`m.d`) and perpendicular to the path.
+#' @details
+#' This function works by first computing planes perpendicular to the edge
+#' using the [curve.pp] function, which returns planes at `n - 2`
+#' locations (planes cannot be computed for the endpoints).
+#' 
+#' Once these planes have been determined, the algorithm approximates a solution
+#' by first identifying mesh edges that intersect
+#' the planes using the [edgesOnPlane] function; next, to identify
 #' the location where the mesh thickness should be measured, the intersection
-#' points of these mesh edges with a sphere of radius m.d is computed using the
-#' [e2sIntersect] function. The intersections with the greatest distances
-#' between them (see note) are then used to measure mesh thickness, and angles
-#' are then computed using simple trigonometry.
+#' points of these mesh edges with a sphere of radius `m.d` are computed using
+#' the [e2sIntersect] function. Finally, the pair of intersection points
+#' farthest apart (see note) are used to measure mesh thickness, from
+#' which angles are then derived using simple trigonometry. In practice, this
+#' approximation works quite well with uniformly sampled, high resolution
+#' meshes (see notes).
 #' @author Cornel M. Pop
 #' @note
 #' \itemize{
@@ -21,20 +27,30 @@
 #' to edge curvature).
 #'   \item Note that no checks are done to ensure measurements do not extend
 #' beyond central ridges, for example. Such checks would be relatively easy
-#' to implement (e.g. calculating signed distance of mesh surface pts to the
+#' to implement (e.g. calculating signed distance of mesh surface points to the
 #' line between the LOI and the target point where thickness will be measured)
 #'   \item Note that there will be some inaccuracies in angle calculations: a)
 #'   the algorithm for finding local planes, which assumes edge landmarks define
 #'   a circle, can be problematic at times, b) the sphere/edge intersection
-#'   points will often not be on the defined plane
+#'   points will often not be on the defined plane. Inaccuracies introduced
+#'   through this latter source will
+#'   depend mainly on the uniformity and resolution of the mesh (i.e.,
+#'   edge lengths) relative to the `m.d` parameter. When the ratio of `m.d` to
+#'   edge lengths is large (e.g., 10+), as is the case with the included
+#'   `demoFlake1` with `m.d = 5`, the errors will be minor (<< 1%); when the
+#'   ratio is small (e.g., 2.5), the errors can be more substantial (5+%)
+#'   
 #'   \item Note that the input points do not have to be equidistant, but
 #'   unevenly spaced points can cause problems. If using non-equidistant points
 #'   make sure you understand how the algorithm works.
 #' }
 #' @param mesh A clean mesh3d object
-#' @param c.lms An Nx3 matrix-like object containing ordered 3D coordinates of
-#' points located on the mesh surface.
-#' @param m.d Measuring distance from the edge where the angle should be
+#' @param c.lms A matrix-like object containing at least three rows with
+#' ordered points on the mesh surface, one point per row. The first
+#' three columns are taken to store X, Y, and Z coordinates, and any additional
+#' columns are ignored. The points must not all lie on a single straight line.
+#' @param m.d Measuring distance, in mesh units, from the edge where the angle
+#' should be
 #' computed, given as a radius of sphere extending from each landmark of
 #' interest.
 #' @examples
@@ -45,15 +61,21 @@
 #'                          method="npts")
 #' res = edgeAngles(demoFlake2$mesh, path.res, m.d=3)
 #'
-#' @section TODO: CONSIDER projecting along the normal of the midpoint to a
-#' distance of actually xx mesh units?
 #' @seealso
-#' [edge_angles_vis3d] and [edge_angles_vis2d] to visualize the measurement
-#' process in 3D and 2D respectively.
+#' * [edge_angles_vis3d()] and [edge_angles_vis2d()] to visualize the measurement
+#'   process in 3D and 2D respectively.
+#'   
+#' * [edge_angles_yw()] for an alternative way of computing edge angles.
 #' @export
 edgeAngles <- function(mesh, c.lms, m.d){
   mvb <- t(mesh$vb)
   medges <- Rvcg::vcgGetEdge(mesh, unique = T)
+
+  # Basic input checking to allow for more helpful messages:
+  if (length(dim(c.lms)) != 2 || dim(c.lms)[1] < 3 || dim(c.lms)[2] < 3) {
+    stop("c.lms must be a two-dimensional object and have at least three rows and three columns")
+  }
+  c.lms <- as.matrix(c.lms)[, 1:3]
 
   # Compute planes perpendicular to the edge at given landmarks:
   e.p <- curve.pp(c.lms, cent.method = "circle")
