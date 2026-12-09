@@ -3,11 +3,11 @@
 #' @title Test for the colinearity of 3 3D points.
 #' @description A simple function to test for colinearity of points in 3D space
 #' @author Cornel M. Pop
-#' @param coords A NxK matrix-like object containing xy(z) point coordinates,
-#' one per row. Columns k > 3 are not considered
-#' @return True if collinear, False if not.
+#' @param coords A 3-by-3 numeric matrix with one point per row and
+#'   columns for X, Y, and Z.
+#' @return A logical value: TRUE if collinear (within the `all.equal` default
+#' tolerance), FALSE if not.
 #' @keywords internal
-#' @section TODO: Write tests
 .p3.collin <- function(coords){
   coords <- matrix(coords, nrow = 3)
   v1 <- coords[1, ] - coords[3, ]
@@ -17,33 +17,23 @@
                           c(0, 0, 0))))
 }
 
-#' @title Test for distance between coordinate means and path midpoint
-#' @description Test for distance between coordinate means and path midpoint.
+#' @title Compute the distance from the middle landmark to the outer line
+#' @description Measures the perpendicular distance from the second selected
+#'   landmark to the line through the first and third selected landmarks.
 #' @author Cornel M. Pop
 #' @param c.res A NxK matrix-like object containing xyz point coordinates,
 #' one per row.
-#' @param lms A vector of length 3 containing the ids (row numbers) of the
-#' coordinates to use for the test.
-#' @return Distance between the midpoint of the path and the mean of the given
-#' coordinates, in mesh units.
+#' @param lms Three row indices in path order.
+#' @return Perpendicular distance between the midpoint of the path and the
+#' midpoint of the given coordinates, in mesh units.
 #' @keywords internal
-#' @section TODO: document this function better, and write tests. Change
-#' parameter from c.res to coords, and lms to lm.id or something
 .check.mp.d <- function(c.res, lms){
-  if ( (lms[3] - lms[1]) %% 2 == 0){
-    # Can use middle point
-    t.lm <- c.res[lms[1] + ( (lms[3] - lms[1]) / 2), ]
-    m.lm <- apply(c.res[lms, ], MARGIN = 2, FUN = mean)
-    d <- stats::dist(rbind(t.lm, m.lm), method = "euclidean")[1]
-  } else {
-    # Must compute midpoint
-    t.lm <- rbind(c.res[lms[1] + floor( (lms[3] - lms[1]) / 2), ],
-                 c.res[lms[1] + ceiling( (lms[3] - lms[1]) / 2), ])
-    t.lm.a <- apply(t.lm, MARGIN = 2, FUN = mean)
-    m.lm <- apply(c.res[c(lms[1], lms[3]), ], MARGIN = 2, FUN = mean)
-
-    d <- stats::dist(rbind(t.lm.a, m.lm), method = "euclidean")[1]
+  ends <- c.res[lms[c(1, 3)], ]
+  if (all(ends[1, ] == ends[2, ])) {
+    return(0)
   }
+
+  d <- dist_pt2l(c.res[lms[2], , drop = FALSE], ends)[1]
 
   return(d)
 }
@@ -60,16 +50,13 @@
 #' (default), only strict colinearity will be tested.
 #' @return Boolean indicating whether the points are collinear (True) or not
 #' False).
-#' @section TODO: Document better and write unit test?
 #' @keywords internal
 .collin.check <- function(c, lms, thresh=NA){
   if (is.na(thresh)){
     lm.col <- .p3.collin(c[lms, ])
   } else {
-    # Check distance from midpoint to mean of coords. If co-linear, it will be
-    # the same. TODO: Verify.
     mp.d <- .check.mp.d(c, lms)
-    lm.col <- mp.d < thresh ## THIS NEEDS CHECKING!!!
+    lm.col <- mp.d < thresh
   }
   return(lm.col)
 }

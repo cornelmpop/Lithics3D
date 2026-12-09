@@ -9,6 +9,8 @@ New features:
 * move_poi, insert_poi, drop_poi_ids: Functions to modify POIs.
 
 Other changes:
+* Minor updates to the documentation of curve.pp.
+* Improved and added tests for internal helper functions.
 * Fixed a bug (division by zero with axis-aligned segments) in coords_onset().
 * Updated the documentation, added tests for, and made small improvements to, edgeAngles().
 * Updated the documentation and implemented small improvements in mesh_tmap_plot().
