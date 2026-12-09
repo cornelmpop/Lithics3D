@@ -66,4 +66,9 @@ test_that("coords_onseg works as expected", {
                        y = c(2.631422, -2.412832),
                        z = c(503.9027, 504.0985))
   expect_equal(coords_onseg(coords, seg, tol = 0.001), c(FALSE, TRUE))
+  
+  # Not filed as a bug, but encountered a division by zero that
+  # needs fixing:
+  seg <- rbind(c(0, 0, 0), c(0, 2, 0))
+  expect_true(coords_onseg(matrix(c(0, 1, 0), nrow = 1), seg))
 })

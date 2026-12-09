@@ -87,11 +87,29 @@ coords_onseg <- function(coords, seg, tol = 0) {
   # issue #14). This approach to setting tolerances is an approximation, but
   # the results of adding/subtracting tolerances and then dividing will be
   # within an order of magnitude from the specified tolerance value.
-  r1 <- (d1 / d2) - (tol * 10) <= seg_d[1] / seg_d[2] &
-        (d1 / d2) + (tol * 10) >= seg_d[1] / seg_d[2]
-  r2 <- (d1 / d3) - (tol * 10) <= seg_d[1] / seg_d[3] &
-        (d1 / d3) + (tol * 10) >= seg_d[1] / seg_d[3]
-
+  # Add handling for division by zero with axis-aligned segments.
+  if (any(seg_d == 0)) {
+    axis <- which.max(abs(seg_d))
+    if (seg_d[axis] == 0) {
+      d_offset <- 0
+    } else if (axis == 1) {
+      d_offset <- d1 / seg_d[axis]
+    } else if (axis == 2) {
+      d_offset <- d2 / seg_d[axis]
+    } else {
+      d_offset <- d3 / seg_d[axis]
+    }
+    r1 <- abs(d1 - d_offset * seg_d[1]) <= tol &
+          abs(d2 - d_offset * seg_d[2]) <= tol &
+          abs(d3 - d_offset * seg_d[3]) <= tol
+    r2 <- r1 # The above already does the necessary check.
+  } else {
+    r1 <- (d1 / d2) - (tol * 10) <= seg_d[1] / seg_d[2] &
+      (d1 / d2) + (tol * 10) >= seg_d[1] / seg_d[2]
+    r2 <- (d1 / d3) - (tol * 10) <= seg_d[1] / seg_d[3] &
+      (d1 / d3) + (tol * 10) >= seg_d[1] / seg_d[3]
+  }
+  
   # The following is just to make the code more readable
   xmax <- max(seg[, 1]) + tol
   xmin <- min(seg[, 1]) - tol
