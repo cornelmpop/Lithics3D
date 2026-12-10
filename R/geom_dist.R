@@ -9,7 +9,10 @@
 #' @param l A 2x3 matrix-like object with coordinates defining a line, one
 #' coordinate per row.
 #' @return A vector of distances.
-#' @section TODO: Tests
+#' @examples
+#' l <- rbind(c(0, 0, 0), c(0, 0, 1))
+#' pts <- data.frame(x = c(0, 1), y = c(2, 0), z = c(1, 2))
+#' dist_pt2l(pts, l) # 2 and 1
 #' @export
 #' @note This is a very simple distance function. The orthogonal projection
 #' of the point onto the line is done by [proj_pt2l]
@@ -154,8 +157,8 @@ ptOnSeg <- function(coords, l, d.t = 0) {
 #' @title Orthogonally project points onto a line
 #' @description Projects given coordinates onto a line.
 #' @author Cornel M. Pop
-#' @param coords A Nx3 matrix-like object with coordinates defining a line, one
-#' per row.
+#' @param coords A Nx3 matrix-like object with coordinates defining the
+#' points to project, one per row.
 #' @param l A 2x3 matrix-like object with coordinates defining a line, one per
 #' row.
 #' @note Formula from https://gamedev.stackexchange.com/questions/72528/how-can-i-project-a-3d-point-onto-a-3d-line
@@ -171,7 +174,7 @@ ptOnSeg <- function(coords, l, d.t = 0) {
 #' lines3d(l, color="red")
 #' lines3d(rbind(as.matrix(coords), pt), color="green")
 #' dist(rbind(as.matrix(coords), pt), method="euclidean") # Verify that correct.
-#' @section TODO: Cleanup and test!
+#' @return An Nx3 matrix with one projected point per row, in input order.
 #' @export
 proj_pt2l <- function(coords, l){
   # Preallocate matrices:
@@ -205,7 +208,9 @@ proj_pt2l <- function(coords, l){
 #' Note that the signs of the individual coefficients may be inverted (either
 #' all or none), but the result is the same
 #' @author Cornel M. Pop
-#' @note Based on answer given by ja72 on https://math.stackexchange.com/questions/1755856/calculate-arbitrary-points-from-a-plane-equation
+#' @note
+#' - Based on answer given by ja72 on https://math.stackexchange.com/questions/1755856/calculate-arbitrary-points-from-a-plane-equation
+#' - TODO: The direction choice is adapted from Listing 1 in @Frisvad2012.
 #' @param p.coefs A vector of length 4 giving plane equation coefficients a, b,
 #' c, d describing a plane as ax + by + cz + d = 0.
 #' @return A 3x3 matrix containing points (one per row) located on the plane.
@@ -226,10 +231,13 @@ pc2pt <- function(p.coefs){
   p.b <- p.coefs[2]
   p.c <- p.coefs[3]
   p.d <- p.coefs[4] * -1
-  v1 <- c(p.c - p.b, p.a - p.c, p.b - p.a)
-  v2 <- c(p.a * (p.b + p.c) - p.b ^ 2 - p.c ^ 2,
-         p.b * (p.a + p.c) - p.a ^ 2 - p.c ^ 2,
-         p.c * (p.a + p.b) - p.a ^ 2 - p.b ^ 2)
+  if (abs(p.a) > abs(p.c)) {
+    v1 <- c(-p.b, p.a, 0)
+    v2 <- c(p.a * p.c, p.b * p.c, -(p.a ^ 2 + p.b ^ 2))
+  } else {
+    v1 <- c(0, -p.c, p.b)
+    v2 <- c(-(p.b ^ 2 + p.c ^ 2), p.a * p.b, p.a * p.c)
+  }
 
   d <- p.a ^ 2 + p.b ^ 2 + p.c ^ 2
   # Pt. closest to origin
@@ -237,7 +245,6 @@ pc2pt <- function(p.coefs){
   p2 <- p1 + v1
   p3 <- p1 + v2
   return(rbind(p1, p2, p3))
-  # Is d the actual distance?
 }
 
 #' @title Project coordinates onto a 3D plane
