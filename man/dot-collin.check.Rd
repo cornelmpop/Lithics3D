@@ -24,10 +24,6 @@ False).
 \description{
 A silly collinearity check auxiliary function.
 }
-\section{TODO}{
- Document better and write unit test?
-}
-
 \author{
 Cornel M. Pop
 }

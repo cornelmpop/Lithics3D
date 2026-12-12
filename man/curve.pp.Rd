@@ -26,9 +26,9 @@ historical reasons.}
 \item{thresh}{Threshold value used to determine collinearity. If
 set to NA (default), no threshold is used and only strict collinearity will
 be detected. If set to a numeric value (in mesh units), the input points
-will be considered collinear if their mean is at a distance of less
-than the threshold from the midpoint of the neighbors on either side of a
-given POI.}
+will be considered collinear if the perpendicular distance from the second
+point (i.e., the POI) to the line defined by points 1 and 3 (i.e., POI's
+neighbours on either side) is less than the threshold.}
 }
 \value{
 a list containing three objects: two lists and one matrix-like. One

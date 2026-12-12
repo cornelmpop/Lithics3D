@@ -2,7 +2,7 @@
 % Please edit documentation in R/geom_collinear.R
 \name{.check.mp.d}
 \alias{.check.mp.d}
-\title{Test for distance between coordinate means and path midpoint}
+\title{Compute the distance from the middle landmark to the outer line}
 \usage{
 .check.mp.d(c.res, lms)
 }
@@ -10,21 +10,16 @@
 \item{c.res}{A NxK matrix-like object containing xyz point coordinates,
 one per row.}
 
-\item{lms}{A vector of length 3 containing the ids (row numbers) of the
-coordinates to use for the test.}
+\item{lms}{Three row indices in path order.}
 }
 \value{
-Distance between the midpoint of the path and the mean of the given
-coordinates, in mesh units.
+Perpendicular distance between the midpoint of the path and the
+midpoint of the given coordinates, in mesh units.
 }
 \description{
-Test for distance between coordinate means and path midpoint.
+Measures the perpendicular distance from the second selected
+landmark to the line through the first and third selected landmarks.
 }
-\section{TODO}{
- document this function better, and write tests. Change
-parameter from c.res to coords, and lms to lm.id or something
-}
-
 \author{
 Cornel M. Pop
 }

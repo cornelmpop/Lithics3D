@@ -7,19 +7,16 @@
 .p3.collin(coords)
 }
 \arguments{
-\item{coords}{A NxK matrix-like object containing xy(z) point coordinates,
-one per row. Columns k > 3 are not considered}
+\item{coords}{A 3-by-3 numeric matrix with one point per row and
+columns for X, Y, and Z.}
 }
 \value{
-True if collinear, False if not.
+A logical value: TRUE if collinear (within the \code{all.equal} default
+tolerance), FALSE if not.
 }
 \description{
 A simple function to test for colinearity of points in 3D space
 }
-\section{TODO}{
- Write tests
-}
-
 \author{
 Cornel M. Pop
 }

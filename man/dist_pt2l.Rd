@@ -26,10 +26,11 @@ and a line
 This is a very simple distance function. The orthogonal projection
 of the point onto the line is done by \link{proj_pt2l}
 }
-\section{TODO}{
- Tests
+\examples{
+l <- rbind(c(0, 0, 0), c(0, 0, 1))
+pts <- data.frame(x = c(0, 1), y = c(2, 0), z = c(1, 2))
+dist_pt2l(pts, l) # 2 and 1
 }
-
 \author{
 Cornel M. Pop
 }

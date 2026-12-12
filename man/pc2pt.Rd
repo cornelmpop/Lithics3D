@@ -24,7 +24,10 @@ Note that the signs of the individual coefficients may be inverted (either
 all or none), but the result is the same
 }
 \note{
-Based on answer given by ja72 on https://math.stackexchange.com/questions/1755856/calculate-arbitrary-points-from-a-plane-equation
+\itemize{
+\item Based on answer given by ja72 on https://math.stackexchange.com/questions/1755856/calculate-arbitrary-points-from-a-plane-equation
+\item TODO: The direction choice is adapted from Listing 1 in @Frisvad2012.
+}
 }
 \examples{
 library(rgl)

@@ -7,11 +7,14 @@
 proj_pt2l(coords, l)
 }
 \arguments{
-\item{coords}{A Nx3 matrix-like object with coordinates defining a line, one
-per row.}
+\item{coords}{A Nx3 matrix-like object with coordinates defining the
+points to project, one per row.}
 
 \item{l}{A 2x3 matrix-like object with coordinates defining a line, one per
 row.}
+}
+\value{
+An Nx3 matrix with one projected point per row, in input order.
 }
 \description{
 Projects given coordinates onto a line.
@@ -19,10 +22,6 @@ Projects given coordinates onto a line.
 \note{
 Formula from https://gamedev.stackexchange.com/questions/72528/how-can-i-project-a-3d-point-onto-a-3d-line
 }
-\section{TODO}{
- Cleanup and test!
-}
-
 \examples{
 library(rgl)
 coords = data.frame(x=13.70658, y=-92.22888, z=7.983234)
