@@ -1,10 +1,26 @@
-#' @import Morpho
-
 #' @title Section mesh using a path
 #' @description Cuts a mesh along a closed path defined on the basis of an
 #' ordered set of coordinates (ideally landmarks), and splits the mesh into
 #' multiple components. Note that you must provide a clean mesh, so please use
 #' [Rvcg::vcgClean()] on the input.
+#' 
+#' `r lifecycle::badge("stable")`
+#'
+#' @details
+#' The function works by first identifying a subset of mesh triangles that
+#' share a vertex with the supplied path. The edges of the path are then
+#' temporarily removed to create a barrier between the two 'sides' of the path,
+#' and triangles are grouped by their shared path vertices and edges. These
+#' links are then used to create a simple undirected `igraph` object, and
+#' connected components are identified with [igraph::components()]. This then
+#' enables creating copies of the path vertices (and corresponding triangle
+#' edges) for each of the connected groups. These vertices have identical
+#' coordinates, but are not connected to triangles on the other 'side' of the
+#' path, so, after adding the new vertex copies to the mesh and replacing the
+#' relevant triangle/vertex links in the original mesh, [Rvcg::vcgIsolated()]
+#' recognizes them as belonging to different mesh components (provided the path
+#' is closed).
+#'
 #' @author Cornel M. Pop
 #' @param mesh A (clean) `mesh3d` object
 #' @param lms (*Deprecated*) An ordered set of coordinates. Since this parameter
@@ -14,7 +30,13 @@
 #' @param mesh.path A vector containing a list of connected vertices forming a
 #' closed path on the surface of the input mesh. This parameter should
 #' correspond to the output of [sPathConnect()]
-#' @return A list of mesh objects containing a minimum of 3 faces each.
+#' @param facenum An optional positive integer, or NULL, passed as-is to
+#' [Rvcg::vcgIsolated()]. It specifies the minimum number of faces per
+#' segmented component, and is provided mainly to enable compatibility with
+#' earlier versions (0.5.2 and earlier) of this function.
+#' @return A list of meshes corresponding to split components. If the `facenum`
+#' parameter was set to null, the total number of faces will correspond to that
+#' of the original mesh.
 #' @examples
 #' library(rgl)
 #' mesh_path <- sPathConnect(demoFlake2$lms, demoFlake2$mesh,
@@ -25,92 +47,141 @@
 #' shade3d(mesh_segs[[2]], color = "blue")
 #' close3d()
 #' }
-#' @note Minimum output mesh segment size is 3 faces, **not including faces
-#' along the mesh border**. Anything smaller gets discarded silently.
-#'
-#' Note also that the deprecated parameters will stop working in version 1 of
+#' @note
+#' - Deprecated parameters will stop working in version 1 of
 #' this package at the latest.
+#'
+#' - Note: the output meshes produced by this function will differ somewhat
+#' from those produced by earlier versions (0.5.2 and earlier) due to the
+#' changes in the underlying algorithm. The differences, which should be minor,
+#' will be limited to which triangles are included in which mesh.
 #' @export
 mesh_segment_by_path <- function(mesh, lms = NULL, path.choice = "ridges",
-                                  mesh.path = NULL) {
+                                 mesh.path = NULL, facenum = 3) {
   mesh_it <- t(mesh$it)
 
   # For compatibility purposes:
   if (!is.null(nrow(lms))) {
     mesh.path <- sPathConnect(lms, mesh, path.choice, closed = TRUE)
-    warning("Coordinate input with the lms parameter is deprecated. Please provide a vertex list.",
-            call. = TRUE)
+    warning("Coordinate input with the lms parameter is deprecated. ",
+            "Please provide a vertex list.", call. = TRUE)
   }
 
-  # Identify faces/triangles along the path:
-  # NOTE: This should be the same as getFaces(mesh, mesh.path), except that
-  # the output is not sorted as in the latter.
-  path_it <- c(which(mesh_it[, 1] %in% mesh.path),
+  # Re-express mesh.path as ordered pairs:
+  edge_path <- data.table(V1 = mesh.path[1:(length(mesh.path) - 1)],
+                          V2 = mesh.path[2:length(mesh.path)])
+
+  # Identify all triangles with vertices along the path
+  it_hits <- c(which(mesh_it[, 1] %in% mesh.path),
                which(mesh_it[, 2] %in% mesh.path),
                which(mesh_it[, 3] %in% mesh.path))
-  path_it <- unique(path_it)
+  it_hits <- unique(it_hits)
 
-  # Create a new mesh without the selected triangles:
-  mesh_new <- list(vb = mesh$vb, it = t(mesh_it[-path_it, ]))
-  class(mesh_new) <- "mesh3d"
+  # Store info in a separate data.table object
+  cand_its <- data.table(mesh_it[it_hits, ])
 
-  # Split cut mesh into multiple segments
-  mesh_segs <- vcgIsolated(mesh_new, split = TRUE)
+  # Create a data table with individual edges, retaining the
+  # original triangle id associations. We will then be able to
+  # merge this against the edge_path data table once we've ordered
+  # the endpoints internally.
+  cand_edges <- list(a = cand_its[, c(1, 2)],
+                     b = cand_its[, c(2, 3)],
+                     c = cand_its[, c(1, 3)])
+  cand_edges <- rbindlist(cand_edges, use.names = FALSE)
+  cand_edges$faceid <- rep(it_hits, 3)
 
-  # Check for orphaned faces/triangles:
-  orig_vb <- list()
-  for (i in seq_along(mesh_segs)) {
-    # Map vertex ids of new mesh onto original:
-    orig_vb[[i]] <- mapOnMesh(data.frame(t(mesh_segs[[i]]$vb)), mesh)$vertex
-  }
-  # Identify dropped vertices:
-  dropped_v <- setdiff(1:ncol(mesh$vb), unique(unlist(orig_vb)))
-  # Identify orphan faces/triangles
-  orphan_f <- which(mesh$it[1, ] %in% dropped_v &
-                      mesh$it[2, ] %in% dropped_v &
-                      mesh$it[3, ] %in% dropped_v)
-  # Identify faces adjacent (two shared vertices) to orphan(s):
-  orphan_f_v <- mesh$it[, orphan_f, drop = FALSE] # vertices from orphan faces
+  # Order both tables so we can merge by common edges (ordered endpoints)
+  V1 <- NULL # To prevent lintr from squawking
+  V2 <- NULL# To prevent lintr from squawking
+  cand_edges[, `:=`(vert1 = pmin(V1, V2), vert2 = pmax(V1, V2))]
+  edge_path[, `:=`(vert1 = pmin(V1, V2), vert2 = pmax(V1, V2))]
 
-  # Get connected faces:
-  # Start with all faces sharing a vertex with an orphan:
-  adj_f <- getFaces(mesh, as.vector(orphan_f_v))
-  adj_f_v <- mesh$it[, adj_f, drop = FALSE] # Vertex IDs for the adjacent faces
+  # Now we can get the triangles ($faceid) that share edges with the path.
+  res <- merge(edge_path, cand_edges, by = c("vert1", "vert2"),
+               all.y = TRUE, sort = FALSE)
 
-  # Check how many vertices are shared by the identified adjacent faces (sums
-  # TRUE, which translates to a numeric value of 1).
-  orphans <- list()
-  for (i in seq_along(orphan_f)) {
-    adj_f_vr <- adj_f_v[1, ] %in% orphan_f_v[, i] +
-                adj_f_v[2, ] %in% orphan_f_v[, i] +
-                adj_f_v[3, ] %in% orphan_f_v[, i]
-    adj_fo <- adj_f[which(adj_f_vr == 2)] # Filter: keep faces with 2 shared v.
-    orphans[[i]] <- data.frame(o = orphan_f[i], adj = adj_fo)
-  }
-  orphans <- rbindlist(orphans)
+  # First, find which edges belong to the same group. For this, melt()
+  # creates a row for each edge endpoint, which can then be grouped and
+  # filtered.
+  all_path_vbs <- melt(data = res,
+                       # Carry over faceid and V1.x, even though the latter
+                       # has NA vals for triangles sharing only a single
+                       # vertex with the path - V1.x is in path order.
+                       id.vars = c("faceid", "V1.x"),
+                       measure.vars = list(grouping_vb = c("vert1", "vert2"),
+                                           other_vb = c("vert2", "vert1")))
 
-  # Add back the removed triangles. NOTE: There must be a better way of
-  # doing this?
-  mesh_segs_full <- list()
-  for (i in seq_along(mesh_segs)){
-    # Get faces associated with this segment:
-    seg_it <- Morpho::getFaces(mesh, orig_vb[[i]])
+  # Filter out entries where grouping_vb is not on the path;
+  # Keep path vertices:
+  on_path <- all_path_vbs[all_path_vbs$grouping_vb %in% mesh.path]
 
-    # Does this mesh have faces adjacent to any orphans? If so, add connected
-    # orphans:
-    o_idx <- which(orphans$adj %in% intersect(unique(orphans$adj), seg_it))
-    o_readded <- orphans[o_idx, ]$o
-    seg_it <- c(seg_it, o_readded)
-    orphans <- orphans[!orphans$o %in% o_readded]
+  # Assign initial groups for faces connected to a path vertex:
+  on_path <- on_path[, "face_group" := .GRP, by = c("grouping_vb", "faceid")]
+  # Now every face has a group. Remove path edges so that they can act as
+  # barriers for group membership going forward (different edges of a
+  # of a triangle that has an edge on the path are still kept)
+  rem_path <- on_path[is.na(on_path$V1.x)]
 
-    if (length(seg_it) > 3) {
-      mesh_segs_full[[i]] <- list(vb = mesh$vb, it = mesh$it[, seg_it])
+  # Group triangles with shared edges:
+  rem_path[, "edge_group" := .GRP, by = c("grouping_vb", "other_vb")]
 
-      class(mesh_segs_full[[i]]) <- "mesh3d"
-      mesh_segs_full[[i]] <- Morpho::rmUnrefVertex(mesh_segs_full[[i]],
-                                                   silent = FALSE)
-    }
-  }
+  # OK, now use igraph to derive connected components. Much faster
+  # than trying to do this through union-find in pure R, I think.
+  n_faces <- max(on_path$face_group)
+  n_edges <- max(0, rem_path$edge_group)
 
-  return(mesh_segs_full)
+  # Note: the n_faces offset is simply so that edge_groups cannot be
+  # confused with face_groups.
+  links <- rbind(rem_path$face_group,
+                 n_faces + rem_path$edge_group)
+
+  g <- igraph::make_empty_graph(n_faces + n_edges, directed = FALSE)
+  g <- igraph::add_edges(g, c(links))
+
+  membership <- igraph::components(g)$membership
+  on_path[, "final_grp" := membership[on_path$face_group]]
+
+  # OK, so now we have final groups for each of the path vertices
+  # - a simple loop path will have two groups at each vertex, roughly
+  # corresponding to 'left' and 'right' of the path, while an intersection
+  # in, say, an 8, can have four groups.
+
+  # OK, now assign vertex copies to all but one of the affected groups
+  vertex_map <- unique(on_path[, c("grouping_vb", "final_grp")])
+
+  # In vertex_map, vertices with several groups appear several times, once
+  # per group. data.table::duplicated identifies rows that are duplicates
+  # of a previous row, so we can use that to identify where new vertices
+  # should be inserted (i.e., in all groups but the first)
+  new_id <- vertex_map$grouping_vb
+  copies <- duplicated(new_id)
+  new_id[copies] <- ncol(mesh$vb) + seq_len(sum(copies))
+
+  # Get a copy of faceid with info
+  faces <- unique(on_path[, c("faceid", "grouping_vb", "final_grp")])
+
+  # Look for the grouping vertex in any of a triangle's edges for the
+  # given faceids
+  vb_locs <- mesh_it[faces$faceid, ] == faces$grouping_vb
+  # TRUE is 1, so look for column with max value (i.e., 1) in each
+  # row, to know where to insert the new vertex
+  slot <- max.col(vb_locs)
+
+  # Look up each face's corresponding row index in vertex_map, by final group.
+  # Recall that we've made copies per group connected to each path vertex
+  matches <- match(faces$final_grp, vertex_map$final_grp)
+
+  # For each face row, insert in the proper slot column the new assigned
+  # vertex id
+  mesh_it[cbind(faces$faceid, slot)] <- new_id[matches]
+
+  # Now we're ready to reproduce the mesh:
+  vb <- cbind(mesh$vb,
+              mesh$vb[, vertex_map$grouping_vb[copies]])
+  proc_mesh <- list(vb = vb, it = t(mesh_it))
+  class(proc_mesh) <- "mesh3d"
+  mesh_segs <- Rvcg::vcgIsolated(proc_mesh, split = TRUE, silent = TRUE,
+                                 facenum = facenum)
+
+  return(mesh_segs)
 }

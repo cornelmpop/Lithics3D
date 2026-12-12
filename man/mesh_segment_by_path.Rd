@@ -8,7 +8,8 @@ mesh_segment_by_path(
   mesh,
   lms = NULL,
   path.choice = "ridges",
-  mesh.path = NULL
+  mesh.path = NULL,
+  facenum = 3
 )
 }
 \arguments{
@@ -23,22 +24,49 @@ is being deprecated, please use the output of \code{\link[=sPathConnect]{sPathCo
 \item{mesh.path}{A vector containing a list of connected vertices forming a
 closed path on the surface of the input mesh. This parameter should
 correspond to the output of \code{\link[=sPathConnect]{sPathConnect()}}}
+
+\item{facenum}{An optional positive integer, or NULL, passed as-is to
+\code{\link[Rvcg:vcgIsolated]{Rvcg::vcgIsolated()}}. It specifies the minimum number of faces per
+segmented component, and is provided mainly to enable compatibility with
+earlier versions (0.5.2 and earlier) of this function.}
 }
 \value{
-A list of mesh objects containing a minimum of 3 faces each.
+A list of meshes corresponding to split components. If the \code{facenum}
+parameter was set to null, the total number of faces will correspond to that
+of the original mesh.
 }
 \description{
 Cuts a mesh along a closed path defined on the basis of an
 ordered set of coordinates (ideally landmarks), and splits the mesh into
 multiple components. Note that you must provide a clean mesh, so please use
 \code{\link[Rvcg:vcgClean]{Rvcg::vcgClean()}} on the input.
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
+}
+\details{
+The function works by first identifying a subset of mesh triangles that
+share a vertex with the supplied path. The edges of the path are then
+temporarily removed to create a barrier between the two 'sides' of the path,
+and triangles are grouped by their shared path vertices and edges. These
+links are then used to create a simple undirected \code{igraph} object, and
+connected components are identified with \code{\link[igraph:components]{igraph::components()}}. This then
+enables creating copies of the path vertices (and corresponding triangle
+edges) for each of the connected groups. These vertices have identical
+coordinates, but are not connected to triangles on the other 'side' of the
+path, so, after adding the new vertex copies to the mesh and replacing the
+relevant triangle/vertex links in the original mesh, \code{\link[Rvcg:vcgIsolated]{Rvcg::vcgIsolated()}}
+recognizes them as belonging to different mesh components (provided the path
+is closed).
 }
 \note{
-Minimum output mesh segment size is 3 faces, \strong{not including faces
-along the mesh border}. Anything smaller gets discarded silently.
-
-Note also that the deprecated parameters will stop working in version 1 of
+\itemize{
+\item Deprecated parameters will stop working in version 1 of
 this package at the latest.
+\item Note: the output meshes produced by this function will differ somewhat
+from those produced by earlier versions (0.5.2 and earlier) due to the
+changes in the underlying algorithm. The differences, which should be minor,
+will be limited to which triangles are included in which mesh.
+}
 }
 \examples{
 library(rgl)
