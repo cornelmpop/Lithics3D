@@ -25,7 +25,10 @@ for preliminary mesh operations/analyses.
 \note{
 \itemize{
 \item This function is deprecated. Use \code{\link[Morpho:pcAlign]{Morpho::pcAlign()}}
-instead (i.e. Morpho::pcAlign(demoFlake1$mesh))
+instead (i.e. Morpho::pcAlign(demoFlake1$mesh)).
+\item This function can mirror the geometry of the object. This is a
+defect, but it will not be fixed due to the deprecated status of this
+function
 \item Normals are not updated by this function.
 }
 }
