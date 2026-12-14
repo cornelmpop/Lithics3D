@@ -9,6 +9,7 @@ New features:
 * move_poi, insert_poi, drop_poi_ids: Functions to modify POIs.
 
 Other changes:
+* Fixed a bug in orient_by_vectors() that produced NaN output with valid input (see Issue #29). Also updated the function's documentation and ensured the output list always contains matrices (or null for e_coords, when applicable).
 * Minor updates to the documentation of curve.pp.
 * Improved and added tests for internal helper functions.
 * Fixed a bug (division by zero with axis-aligned segments) in coords_onset().
