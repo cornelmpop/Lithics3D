@@ -6,6 +6,9 @@
 #' with the second input vector (l2), and applies it to the input 3D data. If
 #' the second vector is on an axis (e.g. two different X values, and y,z = 0 at
 #' both endpoints), then this will simply align the 3D data with that axis.
+#' 
+#' `r lifecycle::badge("stable")`
+#' 
 #' @param l1 A 2x3 matrix-like object containing endpoint coordinates of a
 #' vector defining object axis, one per row. If more than two coordinates given,
 #' only the first two will be used.
@@ -51,21 +54,40 @@ rotate_v2v <- function(l1, l2, coords){
   v2 <- as.numeric(l2n[2, ] - l2n[1, ])
 
   # Determine angle between the (unit) vectors:
-  t <- acos(v1 %*% v2)[1]
+  # The dot product needs handling, as it may be outside the range
+  # usable by acos() due to floating point rounding errors
+  vdp <- v1 %*% v2
+  vdp <- max(-1, min(1, vdp)) # Restrict to range -1 to 1
+  t <- acos(vdp)[1]
 
   # Combine data to be rotated:
   rot_data <- rbind(coords, l1)
 
+  # Tolerance value to handle floating-point errors. An order of magnitude
+  # larger than the machine epsilon should do it.
+  tol <- .Machine$double.eps * 10
+  # Check special cases using the normalized vectors themselves instead of
+  # angles, as it's easier to deal with floating point errors
+  same_dir <- max(abs(v1 - v2)) <= tol
+  opp_dir <- max(abs(v1 + v2)) <= tol
+
   # Rotate as necessary:
-  if (t == 0){
+  if (same_dir){
     res <- rot_data # If angle is zero, nothing to do.
-  }  else if (t == pi) {
-    # If 180, simply mirror
-    res <- rot_data * -1
+  }  else if (opp_dir) {
+    # Determine an axis perpendicular to input vectors (multiplying by -1
+    # doesn't work as it mirrors the geometry), by selecting the axis
+    # less aligned with the vector (any axis will do, but avoids zero or a
+    # very small cross product)
+    # res <- rot_data * -1
+    rot_axis <- c(0, 0, 0)
+    rot_axis[which.min(abs(v1))] <- 1
+    n <- pracma::cross(v1, rot_axis)
+    # Apply rotation:
+    res <- Morpho::rotaxis3d(rot_data, pt1 = c(0, 0, 0), pt2 = n, theta = pi)
   } else {
     # Determine axis of rotation as normal to plane defined by the vectors:
     n <- pracma::cross(v1, v2)
-
     # Apply rotation:
     res <- Morpho::rotaxis3d(rot_data, pt1 = c(0, 0, 0), pt2 = n, theta = t)
   }
@@ -75,7 +97,7 @@ rotate_v2v <- function(l1, l2, coords){
     res[, i] <- res[, i] - res[(nrow(coords) + 1), i]
   }
 
-  return(list(coords = res[1:nrow(coords), ],
+  return(list(coords = res[1:nrow(coords), , drop = FALSE],
               l = res[(nrow(coords) + 1):nrow(res), ]))
 }
 

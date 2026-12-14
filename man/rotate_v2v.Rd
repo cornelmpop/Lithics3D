@@ -27,6 +27,8 @@ Determines rotation needed to align the first input vector (l1)
 with the second input vector (l2), and applies it to the input 3D data. If
 the second vector is on an axis (e.g. two different X values, and y,z = 0 at
 both endpoints), then this will simply align the 3D data with that axis.
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \examples{
 # Simple example
