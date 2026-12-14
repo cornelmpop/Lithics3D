@@ -13,11 +13,12 @@ defining a closed contour, one coordinate per row.}
 \item{mesh}{An object of class mesh3d to reorient.}
 
 \item{npts}{Number of equidistant points to sample along the given contour.
-This is so that each contour section is given equal weight in the PCA. The
-default is 100.}
+This is so that each contour section is given equal weight in the PCA. Must
+be an integer larger than 2; the default is 100.}
 }
 \value{
-A list containing the re-oriented mesh (mesh), the re-oriented input
+A list containing the re-oriented mesh (mesh), including the mesh
+normals if present, the re-oriented input
 contour (contour), the re-oriented re-sampled contour (contour.res),
 and the PCA-derived rotation matrix (rot.mx) used for the
 reorientation.
@@ -31,6 +32,8 @@ rotation matrix.
 This may be useful if there is a need to orient a flake, for instance, or a
 specific surface component, such as the ventral part, using only edge
 landmarks.
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \note{
 KNOWN ISSUES
@@ -53,7 +56,7 @@ points3d(m.rot$contour, color="red", size=5)
 }
 }
 \seealso{
-sPathConnect, orient_by_vectors
+\code{\link[=sPathConnect]{sPathConnect()}}, \code{\link[=orient_by_vectors]{orient_by_vectors()}}
 }
 \author{
 Cornel M. Pop

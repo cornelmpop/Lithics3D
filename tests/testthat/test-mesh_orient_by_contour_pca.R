@@ -61,3 +61,35 @@ test_that("mesh_orient_by_contour_pca works as expected", {
                                           demoFlake2$mesh,
                                           -2))
 })
+
+# b0028 - PCA can return a matrix that reflects mesh geometry instead of
+# rotating it.
+test_that("Ensure mesh_orient_by_contour_pca() doesn't reflect geometry", {
+  # Four vertices and four outward-wound faces.
+  # The determinant of the three edges from vertex 1 is +2.
+  vertices <- rbind(c(0, 0, 0), c(2, 0, 0), c(0, 1, 0), c(0, 0, 1))
+  faces <- rbind(c(1, 1, 2, 3), c(3, 2, 3, 1), c(2, 4, 4, 4))
+  mesh <- rgl::tmesh3d(t(vertices), faces, homogeneous = FALSE)
+  mesh <- Rvcg::vcgUpdateNormals(mesh)
+
+  # This triangular contour reproduces the reflection with just four samples.
+  contour <- vertices[c(1, 2, 4, 1), ]
+  res <- mesh_orient_by_contour_pca(contour, mesh, npts = 4)
+  # Check the actual mesh too: subtract vertex 1 from vertices 2, 3, and 4
+  # to recover its three edge vectors. Their determinant must remain +2.
+  edges <- sweep(res$mesh$vb[1:3, 2:4], 1, res$mesh$vb[1:3, 1])
+  expect_equal(det(edges), 2, tolerance = 1e-8)
+
+  # A proper rotation has determinant +1; a reflection has determinant -1.
+  expect_equal(det(res$rot.mx), 1, tolerance = 1e-8)
+
+  # The mesh, contour, and normals must all use the returned transformation.
+  expect_equal(unname(res$mesh$vb[1:3, ]),
+               unname(t(res$rot.mx) %*% mesh$vb[1:3, ]),
+               tolerance = 1e-8)
+  expect_equal(unname(res$contour), unname(contour %*% res$rot.mx),
+               tolerance = 1e-8)
+  expect_equal(unname(res$mesh$normals[1:3, ]),
+               unname(t(res$rot.mx) %*% mesh$normals[1:3, ]),
+               tolerance = 1e-6)
+})
