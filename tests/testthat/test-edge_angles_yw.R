@@ -100,3 +100,56 @@ test_that("edge_angles_yw works as expected", {
   expect_lt(abs(res$diag$fit - exp_fit), 0.01)
 
 })
+
+# b0030 - Inward winding causes incorrect results. These tests check against
+# new behaviour implemented to address this issue, and to also ensure normals
+# are up to date (for correctness).
+
+yw_mesh <- Rvcg::vcgUpdateNormals(demoFlake2$mesh)
+yw_poi <- data.frame(x = -18.449074, y = 25.257938, z = 409.835297)
+
+# Rotate the geometry and POI 90 degrees around Z, leaving stored normals
+# unchanged. A rigid rotation must not change the measured edge angle.
+yw_rotation <- rbind(c(0, -1, 0), c(1, 0, 0), c(0, 0, 1))
+yw_rotated <- yw_mesh
+yw_rotated$vb[1:3, ] <- yw_rotation %*% yw_mesh$vb[1:3, ]
+yw_rotated_poi <- yw_poi
+yw_rotated_poi[1, ] <- as.numeric(as.matrix(yw_poi) %*% t(yw_rotation))
+
+test_that("edge_angles_yw refreshes stale normals", {
+  # The stored normals describe the original orientation. Trusting them
+  # previously produced approximately 102.24 degrees instead of 97.96.
+  res <- edge_angles_yw(yw_rotated, yw_rotated_poi,
+                        radius = 2.995208, lambda = 2)
+  
+  expect_equal(res$angle, 97.958889514, tolerance = 1e-6)
+})
+
+test_that("edge_angles_yw computes missing normals", {
+  # Meshes rebuilt from vertices and faces may have no stored normals.
+  # The function must compute them and return the correct measurement.
+  mesh <- yw_rotated
+  mesh$normals <- NULL
+  
+  res <- edge_angles_yw(mesh, yw_rotated_poi,
+                        radius = 2.995208, lambda = 2)
+  
+  expect_equal(res$angle, 97.958889514, tolerance = 1e-6)
+})
+
+test_that("edge_angles_yw rejects inward winding despite stored outward normals", {
+  # Reverse every face by swapping two vertex indices. Keep the original
+  # outward normals: these must not conceal the now-inward face winding.
+  mesh <- yw_mesh
+  mesh$it <- mesh$it[c(2, 1, 3), ]
+  
+  expect_error(
+    edge_angles_yw(mesh, yw_poi, radius = 2.995208, lambda = 2),
+    paste0(
+      "Mesh faces point inwards, so results are incorrect. ",
+      "Please fix with Morpho::invertFaces()."
+    ),
+    fixed = TRUE
+  )
+})
+

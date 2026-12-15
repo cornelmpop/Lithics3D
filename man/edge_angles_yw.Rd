@@ -8,7 +8,10 @@ edge_angles_yw(mesh, poi, radius = 3, lambda = 2)
 }
 \arguments{
 \item{mesh}{A triangular mesh (\code{mesh3d}) object on which edge angles will be
-measured. Please ensure normals have been updated (see Examples).}
+measured. Note that stored normals will be updated internally. Please ensure
+outward face winding (see examples; consistent inward faces will produce an
+error, but inconsistent winding, which may be seen with unclean meshes, will
+not, and the results will be wrong).}
 
 \item{poi}{A point of interest (i.e., POI) where the edge angle will be
 measured; represented as a 1X3 matrix-like object containing x, y, and z
@@ -87,7 +90,11 @@ that their intersection point corresponds to the input POI.
 # Load demo data
 library(rgl)
 mesh <- demoFlake2$mesh
-mesh <- Rvcg::vcgUpdateNormals(mesh) # ensure normals are up to date
+
+# Ensure consistent outward face winding:
+mesh <- Rvcg::vcgClean(mesh, sel = 7) # Ensures consistent winding
+# Ensure all faces face outward:
+if (!Rvcg::checkFaceOrientation(mesh)) mesh <- Morpho::invertFaces(mesh)
 
 # Set a point where the angles will be measured. You can use the
 # interactive mesh_mark_pois() to select this point, you can import
