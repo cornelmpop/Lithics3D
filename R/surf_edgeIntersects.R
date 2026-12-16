@@ -145,6 +145,7 @@ e2sIntersect <- function(e_ids, s, mpts, medges) {
   eoi_a <- cbind(vb1_d >= d, vb2_d < d) # Edges of interest (aux tmp)
   eoi_b <- cbind(vb1_d < d, vb2_d >= d) # Edges of interest (aux tmp)
   # This is VERY IMPORTANT - We don't know which side is further!
+  # Note: the above is... not quite true, but leave this alone for now.
   eoi <- c(which(eoi_a[, 1] == TRUE & eoi_a[, 2] == TRUE),
            which(eoi_b[, 1] == TRUE & eoi_b[, 2] == TRUE))
 
@@ -155,15 +156,33 @@ e2sIntersect <- function(e_ids, s, mpts, medges) {
   # Get intersection points:
   res <- list()
   for (i in seq_along(eoi)){
-    l_seg <- rbind(vb1[eoi[i], ], vb2[eoi[i], ])
-    l_int <- l2sIntersect(l_seg, s)
-    p_d <- coords_onseg(l_int, l_seg, tol = 0.001)
-
-    if (sum(p_d) == 0) {
-      stop("No intersections found. This should never happen here.")
+    # All eois intersect (that's how we got here), so any vb1_d < d is
+    # a segment where the first vertex is inside the sphere
+    if (vb1_d[eoi[i]] < d) {
+      l_seg <- rbind(vb1[eoi[i], ], vb2[eoi[i], ])
+    } else {
+      l_seg <- rbind(vb2[eoi[i], ], vb1[eoi[i], ])
     }
 
-    res[[i]] <- l_int[p_d, ]
+    l_int <- l2sIntersect(l_seg, s)
+
+    # Since all segments are now oriented with the if statement above,
+    # this is no longer necessary
+    #p_d <- coords_onseg(l_int, l_seg, tol = 0.001)
+    #if (sum(p_d) == 0) {
+    #  stop("No intersections found. This should never happen here.")
+    #}
+
+    # The second row will always contain the intersection now that the
+    # segments are properly oriented. Still, the function may output
+    # NA (if the vertex is on the sphere's surface within rounding limits),
+    # so it's good to check for that:
+    if (length(l_int) == 1 && is.na(l_int)) {
+      res[[i]] <- l_seg[1, , drop = FALSE]
+    } else {
+      res[[i]] <- l_int[2, , drop = FALSE]
+    }
+
   }
 
   res <- data.frame(do.call("rbind", res))

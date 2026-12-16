@@ -9,6 +9,7 @@ New features:
 * move_poi, insert_poi, drop_poi_ids: Functions to modify POIs.
 
 Other changes:
+* Fixed a bug in e2sIntersect() that would result in an error with valid input, and added tests to guard against future recurrence.
 * Added winding check to sPathQuery and sPathConnect, with an optional parameter to skip it. These functions now stop with an error on inward-facing meshes, unless the check is skipped or path.choice is set to 'any'; the same is true for mesh_segment_by_path() called with the deprecated 'lms' parameter, but in that case the check can't be skipped. This is required to ensure results are correct. The documentation has also been updated to reflect this optional parameter, and tests have been added.
 * Added winding check to edge_angles_yw() and forced normals update. The first change addresses the fact that inward facing meshes will produce incorrect results, so it is better to raise an error than to continue; the normals update enforces what the previous version only noted in the documentation. The extra steps make the function ca. 4x slower, but substantially lower the possibility of incorrect results.
 * Fixed a bug in mesh_orient_by_contour_pca() that could return a mirror image of the mesh and contour (see Issue #28). This version also returns updated (i.e., rotated) normals, and data.frame contours are accepted as per the function's contract. The documentation has also been updated.

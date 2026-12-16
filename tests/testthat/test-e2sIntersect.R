@@ -101,3 +101,21 @@ test_that("e2sIntersect works as expected", {
                                  t(demoSphere$vb), data.frame())), 0)
   expect_error(e2sIntersect(c(1), c(1, 2, 3), demoSphere$vb, c(1, 2, 3)))
 })
+
+# b0015 bug was only partially fixed, and the result is that caller functions
+# such as edgeAngles could crash when they shouldn't. These two regression tests
+# should catch that.
+test_that("e2sIntersect returns one point for a nearly tangent edge", {
+  mpts <- rbind(c(0, 1 - 1e-8, 0), c(1, 1 - 1e-8, 0))
+  res <- e2sIntersect(1, c(0, 0, 0, 1), mpts, matrix(1:2, 1))
+  expect_equal(nrow(res), 1)
+})
+
+test_that("e2sIntersect uses inside vertex when l2sIntersect returns NA", {
+  # The 1e8 offset makes rounding in l2sIntersect() return NA. The inside
+  # vertex (p) is stored second, so it isn't simply the first vertex.
+  p <- c(1e8, sqrt(11) - 1e-9, 0)
+  q <- p + c(0, 0, 1)
+  res <- e2sIntersect(1, c(1e8, 0, 0, sqrt(11)), rbind(q, p), matrix(1:2, 1))
+  expect_identical(unname(unlist(res[1, ])), p)
+})
