@@ -4,7 +4,7 @@
 \alias{sPathQuery}
 \title{Computes shortest geodesic path between two mesh vertices}
 \usage{
-sPathQuery(sv_id, ev_id, mesh, path.choice = "any")
+sPathQuery(sv_id, ev_id, mesh, path.choice = "any", skip_winding_check = FALSE)
 }
 \arguments{
 \item{sv_id}{numeric ID of the "from" vertex, corresponding to the row number
@@ -18,7 +18,14 @@ the transposed mesh$vb}
 \item{path.choice}{path choice specification. Options are: a) "ridges", to
 give preference to positive curvature zones (i.e. ridges), b) "valleys", to
 give preference to negative curvature zones, or c) "any" for unweighted
-path search.}
+path search (note: this will skip the winding check (see
+\code{skip_winding_check}) on its own).}
+
+\item{skip_winding_check}{an optional logical parameter specifying whether
+face winding tests should be skipped. Default is FALSE; set to TRUE if you
+intend to run this function on an open mesh such as the supplied
+\code{demoSurface}, and make sure the faces point the way you wish them to
+(otherwise ridges and valleys may be reversed).}
 }
 \value{
 A numeric, ordered list of all vertex IDs in the path (includes

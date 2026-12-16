@@ -4,10 +4,15 @@
 \alias{mesh_to_graph}
 \title{Transform mesh into an undirected igraph object}
 \usage{
-mesh_to_graph(mesh)
+mesh_to_graph(mesh, check_winding = TRUE)
 }
 \arguments{
 \item{mesh}{a mesh3d object}
+
+\item{check_winding}{An optional logical parameter defaulting to TRUE and
+specifying whether an outward mesh winding check should be performed. Useful
+for skipping the test on open meshes, so functions such as \code{\link[=sPathConnect]{sPathConnect()}}
+can still run.}
 }
 \value{
 A list containing a) "graph", an igraph object; b) "gVertices", a
@@ -17,6 +22,8 @@ of edge curvature values, computed by adding values for the defining vertices
 \description{
 Transforms a given mesh into an undirected igraph object for
 shortest paths and other queries.
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \note{
 This is a very simple function which creates an igraph object from a mesh
@@ -24,14 +31,14 @@ and computes edge weights on the basis of vertex curvature values. The only
 reason this has been implemented as a separate function is that it is cached,
 meaning that repeated calls on the same object (e.g. from sPathQuery) are
 fast.
-}
-\section{TODO}{
- Write unit tests + solve the meanvb versus RMSvb issue.
-}
 
+Note also: RMS curvature is computed but not returned. A future version
+could attempt to combine both, or at least export both, as RMS may have
+some advantages over the mean curvature in some cases.
+}
 \examples{
 data(demoSphere)
-graphObj<-Lithics3D:::mesh_to_graph(demoSphere)
+graphObj <- Lithics3D:::mesh_to_graph(demoSphere)
 }
 \author{
 Cornel M. Pop

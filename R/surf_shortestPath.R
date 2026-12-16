@@ -6,9 +6,16 @@
 #' @title Transform mesh into an undirected igraph object
 #' @description Transforms a given mesh into an undirected igraph object for
 #' shortest paths and other queries.
+#'
+#' `r lifecycle::badge("stable")`
+#'
 #' @author Cornel M. Pop
 #' @keywords internal
 #' @param mesh a mesh3d object
+#' @param check_winding An optional logical parameter defaulting to TRUE and
+#' specifying whether an outward mesh winding check should be performed. Useful
+#' for skipping the test on open meshes, so functions such as [sPathConnect()]
+#' can still run.
 #' @return A list containing a) "graph", an igraph object; b) "gVertices", a
 #' numeric vector of graph vertices; and c) "edge.curv", a numeric vector
 #' of edge curvature values, computed by adding values for the defining vertices
@@ -18,20 +25,33 @@
 #' reason this has been implemented as a separate function is that it is cached,
 #' meaning that repeated calls on the same object (e.g. from sPathQuery) are
 #' fast. 
+#' 
+#' Note also: RMS curvature is computed but not returned. A future version
+#' could attempt to combine both, or at least export both, as RMS may have
+#' some advantages over the mean curvature in some cases.
 #' @examples
 #' data(demoSphere)
-#' graphObj<-Lithics3D:::mesh_to_graph(demoSphere)
-#' @section TODO: Write unit tests + solve the meanvb versus RMSvb issue.
+#' graphObj <- Lithics3D:::mesh_to_graph(demoSphere)
 #' @export
-mesh_to_graph <- memoise::memoise(function(mesh) {
-  all_edges <- Rvcg::vcgGetEdge(mesh, unique = T)[, 1:2]
+mesh_to_graph <- memoise::memoise(function(mesh, check_winding = TRUE) {
+  all_edges <- Rvcg::vcgGetEdge(mesh, unique = TRUE)[, 1:2]
   mesh_graph <- igraph::graph_from_data_frame(all_edges, directed = FALSE)
   g_vert <- igraph::V(mesh_graph)$name
 
   ew <- Rvcg::vcgCurve(mesh)
+  
+  # Ensure outward face orientation on closed meshes, unless skip
+  # explicitly requested.
+  if (check_winding && !Rvcg::checkFaceOrientation(mesh)) {
+    stop("Inverted winding detected. ",
+         "On a closed mesh, please ensure coherent face orientation ",
+         "(see Rvcg::vcgClean()) and outward winding ",
+         "(see Rvcg::checkFaceOrientation() and Morpho::invertFaces())")
+  }
+  
   ew_rw <- ew$RMSvb[all_edges[, 1]] + ew$RMSvb[all_edges[, 2]]
   ew_mw <- ew$meanvb[all_edges[, 1]] + ew$meanvb[all_edges[, 2]]
-
+  
   return(list("graph" = mesh_graph, "gVertices" = g_vert,
               "edge.curv" = ew_mw))
 })
@@ -48,7 +68,13 @@ mesh_to_graph <- memoise::memoise(function(mesh) {
 #' @param path.choice path choice specification. Options are: a) "ridges", to
 #' give preference to positive curvature zones (i.e. ridges), b) "valleys", to
 #' give preference to negative curvature zones, or c) "any" for unweighted
-#' path search.
+#' path search (note: this will skip the winding check (see
+#' `skip_winding_check`) on its own).
+#' @param skip_winding_check an optional logical parameter specifying whether
+#' face winding tests should be skipped. Default is FALSE; set to TRUE if you
+#' intend to run this function on an open mesh such as the supplied
+#' `demoSurface`, and make sure the faces point the way you wish them to
+#' (otherwise ridges and valleys may be reversed).
 #' @return A numeric, ordered list of all vertex IDs in the path (includes
 #' start and end vertices)
 #' @note 
@@ -94,8 +120,21 @@ mesh_to_graph <- memoise::memoise(function(mesh) {
 #' @section TODO: Write unit tests and change code to use only one algorithm
 #' @export
 
-sPathQuery <- function(sv_id, ev_id, mesh, path.choice="any"){
-  g_res <- mesh_to_graph(mesh)
+sPathQuery <- function(sv_id, ev_id, mesh, path.choice="any",
+                       skip_winding_check = FALSE){
+
+  # Do basic check here, otherwise a typo may trigger the wrong error now
+  # that a stop() condition exists in mesh_to_graph
+  if (!path.choice %in% c("ridges", "valleys", "any")) {
+    stop("Unknown path.choice option. Use 'ridges', 'valleys', or 'any'")
+  }
+  # Skip the winding checks now built into mesh_to_graph if called with
+  # the right arguments
+  if (path.choice == "any" || skip_winding_check == TRUE) {
+    g_res <- mesh_to_graph(mesh, check_winding = FALSE)
+  } else {
+    g_res <- mesh_to_graph(mesh, check_winding = TRUE)
+  }
 
   # To follow ridges
   w_p2 <- g_res$edge.curv
@@ -118,7 +157,7 @@ sPathQuery <- function(sv_id, ev_id, mesh, path.choice="any"){
     s_path <- igraph::shortest_paths(g_res$graph, from = paste(sv_id),
                                 to = paste(ev_id))$vpath[[1]]
   } else {
-    stop("Unknown path.choice option. Use 'ridges', 'valleys', or 'any'")
+    stop("Internal error. If you see this, please report it as a bug.")
   }
 
   return(as.numeric(g_res$gVertices[s_path]))
@@ -132,11 +171,10 @@ sPathQuery <- function(sv_id, ev_id, mesh, path.choice="any"){
 #' @param coords data.frame-like object of ordered 3D coordinates (one per row).
 #' Only first three columns will be evaluated.
 #' @param mesh a mesh3d object. Please ensure it is uniformly sampled.
-#' @param path.choice path choice specification. Options are the same as for
-#' the sPathQuery function.
 #' @param closed boolean describing whether the path forms a closed loop or is
 #' open. This option is ignored if the starting coordinate is the same as the
 #' end coordinate (i.e. the path is already closed).
+#' @inheritParams sPathQuery
 #' @return A numeric, ordered list of all vertex IDs in the path (includes
 #' start and end vertices)
 #' @note
@@ -159,7 +197,8 @@ sPathQuery <- function(sv_id, ev_id, mesh, path.choice="any"){
 #' @examples
 #' # TODO!
 #' @export
-sPathConnect <- function(coords, mesh, path.choice = "any", closed = FALSE){
+sPathConnect <- function(coords, mesh, path.choice = "any", closed = FALSE,
+                         skip_winding_check = FALSE){
   lms <- mapOnMesh(coords, mesh) # Map input to nearest vertices
   lms.ids <- lms$vertex
   # We may be handed a closed loop and the closed option set to TRUE, so check:
@@ -171,7 +210,8 @@ sPathConnect <- function(coords, mesh, path.choice = "any", closed = FALSE){
   m.path <- c()
   for (i in 1:(length(lms.ids) - 1)){
     p <- sPathQuery(lms.ids[i], lms.ids[i + 1], mesh,
-                    path.choice = path.choice)
+                    path.choice = path.choice,
+                    skip_winding_check = skip_winding_check)
     m.path <- c(m.path, p)
   }
   return(m.path)
