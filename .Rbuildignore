@@ -6,3 +6,5 @@
 ^doc$
 ^Meta$
 ^LICENSE\.md$
+^CITATION\.cff$
+^\.zenodo\.json$

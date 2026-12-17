@@ -9,6 +9,8 @@ New features:
 * move_poi, insert_poi, drop_poi_ids: Functions to modify POIs.
 
 Other changes:
+* Added CITATION.cff and .zenodo.json for Zenodo and to help track published uses of the package.
+* Modified CITATION to update version and release date.
 * Updated DESCRIPTION to make it CRAN compliant and improve the package title and description.
 * Added inst/COPYRIGHTS and updated wording of the trace_ray() attribution in the function's docs, to make it clear that this implementation is an adaptation.
 * Improved the test suite by adding scale, translation, and rotation invariance tests.

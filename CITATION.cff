@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Lithics3D: A toolbox for 3D analysis of archaeological lithics"
+abstract: >-
+  A collection of functions for working with and analyzing 3D scans.
+  Developed primarily for archaeological lithic analysis, but applicable to
+  any 3D scan stored as triangular meshes. Core functionality includes but is
+  not limited to interactive landmark placement and surface curve semilandmark
+  positioning for geometric morphometrics; automated multi-method edge angle
+  measurements, including the virtual goniometer of Yezzi-Woodley et al.
+  (2021) doi:10.1007/s12520-021-01335-y; surface paths following ridges and
+  valleys; mesh segmentation along surface paths; thickness mapping; 3D data
+  orientation and alignment to help reduce 3D problems to 2D; and
+  double-precision area/volume calculations.
+authors:
+  - family-names: Pop
+    given-names: Cornel M.
+    orcid: "https://orcid.org/0000-0002-1462-3677"
+doi: 10.5281/zenodo.2648096
+repository-code: "https://github.com/cornelmpop/Lithics3D"
+license: GPL-2.0-only
+keywords:
+  - R
+  - 3D scans
+  - triangular meshes
+  - archaeology
+  - lithic analysis
+  - edge angles
+  - geometric morphometrics
+  - thickness maps
+  - landmarks
+
