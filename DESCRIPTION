@@ -1,21 +1,37 @@
 Package: Lithics3D
-Title: A toolbox for 3D analysis of archaeological lithics
-Version: 0.5.3
-Date: 2024-02-__
-Authors@R: person(given = "Cornel",
-                  family = "Pop",
-                  email = "cornel.pop@gmail.com",
+Title: Toolbox for 3D Mesh Measurement, Landmarking, and Lithic Analysis
+Version: 0.6.0
+Date: 2026-12-24
+Authors@R: c(
+  person(given = "Cornel", family = "Pop", email = "cornel.pop@gmail.com",
                   role = c("aut", "cre"),
-                  comment = c(ORCID = "0000-0002-1462-3677"))
-Maintainer: Cornel M. Pop <cornel.pop@gmail.com>
+                  comment = c(ORCID = "0000-0002-1462-3677")),
+  person(given = "Emma", family = "Sherratt", role = c("ctb"),
+         comment = "author of digit.curves.old(), copied from geomorph 2.1.5"),
+  person(given = "Jaroslaw", family = "Tuszynski", role = c("ctb"),
+         comment = "author of the MATLAB TriangleRayIntersection code adapted in trace_ray()"),
+  person(given = "Shannon", family = "McPherron", role = c("ctb"),
+         comment = "original author of alignMesh.PCA()"),
+  person("AMAAZE", role = "ctb",
+         comment = c("original MeshLab Virtual Goniometer implementation",
+                     "partly translated in edge_angles_yw() and its helpers")))
+Copyright: See inst/COPYRIGHTS
 URL: https://github.com/cornelmpop/Lithics3D
 BugReports: https://github.com/cornelmpop/Lithics3D/issues
 Description: A collection of functions for working with and analyzing 3D scans.
+  Developed primarily for archaeological lithic analysis, but applicable to any
+  3D scan stored as triangular meshes. Core functionality includes but is not
+  limited to interactive landmark placement and surface curve semilandmark
+  positioning for geometric morphometrics; automated multi-method edge angle
+  measurements, including the virtual goniometer of Yezzi-Woodley et al.
+  (2021) <doi:10.1007/s12520-021-01335-y>; surface paths following ridges and
+  valleys; mesh segmentation along surface paths; thickness mapping; 3D data
+  orientation and alignment to help reduce 3D problems to 2D; and
+  double-precision area/volume calculations.
 Depends: R (>= 4.2.0)
-Imports: 
+Imports:
     Matrix (>= 1.5-1),
     Morpho (>= 2.10),
-    geomorph (>= 4.0.4),
     pracma (>= 2.3.8),
     memoise (>= 2.0.1),
     nabor (>= 0.5.0),
@@ -26,7 +42,7 @@ Imports:
     ggplot2 (>= 3.3.6),
     parallel,
     lifecycle
-License: file LICENSE
+License: GPL-2
 Encoding: UTF-8
 LazyData: true
 LazyDataCompression: xz
@@ -34,7 +50,7 @@ Roxygen: list(markdown = TRUE)
 Suggests: 
     knitr,
     rmarkdown,
-    commonmark,
+    geomorph,
     testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Config/testthat/edition: 3

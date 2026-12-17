@@ -1,4 +1,4 @@
-Lithics3D v0.5.3 (Release date: 2026-10-30)
+Lithics3D v0.6.0 (Release date: 2026-12-24)
 
 New features:
 * mesh_rasterize: A function to rasterize an oriented triangular mesh
@@ -9,6 +9,7 @@ New features:
 * move_poi, insert_poi, drop_poi_ids: Functions to modify POIs.
 
 Other changes:
+* Updated DESCRIPTION to make it CRAN compliant and improve the package title and description.
 * Added inst/COPYRIGHTS and updated wording of the trace_ray() attribution in the function's docs, to make it clear that this implementation is an adaptation.
 * Improved the test suite by adding scale, translation, and rotation invariance tests.
 * Fixed a bug in e2sIntersect() that would return correct coordinates but incorrect row names for some inputs. Added a test to prevent recurrence.

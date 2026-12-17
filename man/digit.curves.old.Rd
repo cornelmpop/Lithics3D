@@ -23,7 +23,7 @@ A function to calculate equidistant two-dimensional and three-dimensional semila
 }
 \details{
 The function is based upon tpsDig2 'resample curve by length' for 2D data by James Rohlf.
-The start of the curve is a fixed landmark on the curve that is equivalent (homologous) in each specimen in the sample (and will be treated as a fixed point during Procrustes Superimpoistion using \code{\link[geomorph:gpagen]{gpagen()}}). Then nPoints are calculated along the curve at equidistant points from the start to the end.
+The start of the curve is a fixed landmark on the curve that is equivalent (homologous) in each specimen in the sample (and will be treated as a fixed point during Procrustes Superimpoistion using \code{\link[geomorph:gpagen]{geomorph::gpagen()}}). Then nPoints are calculated along the curve at equidistant points from the start to the end.
 
 'curve' is a p-x-k matrix of 2D or 3D coordinates for a set of ordered points defining a curve. This can be the pixels of an outline calculated in ImageJ (save xy coordinates) or any other reasonable way of obtaining ordered coorinates along a curve (including sampling by hand using
 \code{\link[geomorph:digit.fixed]{geomorph::digit.fixed()}} or \code{\link[geomorph:digitize2d]{geomorph::digitize2d()}} - but note that there should be more points defining the curve than nPoints in order to accurately calculate the semilandmarks).
@@ -31,14 +31,14 @@ The start of the curve is a fixed landmark on the curve that is equivalent (homo
 If 'closed = T', the function returns the coordinates of the 'start' landmark plus nPoints. If 'closed = F', the function returns the coordinates of the 'start' landmark, plus nPoints and the end of the curve.
 }
 \note{
-This function was copied from an old version of geomorph (2015). The only modification made here is the name of the function, this note, and the import below.
+This function was copied from an old version of geomorph (2015). The only modification made here is the name of the function, updated links to geomorph functions, and this note.
 }
 \references{
 Bookstein, F. J. 1997 Landmark Methods for Forms without Landmarks: Morphometrics of
 Group Differences in Outline Shape. Medical Image Analysis 1(3):225-243.
 }
 \seealso{
-\code{\link[geomorph:digit.fixed]{digit.fixed()}} \code{\link[geomorph:digitize2d]{digitize2d()}}
+\code{\link[geomorph:digit.fixed]{geomorph::digit.fixed()}} \code{\link[geomorph:digitize2d]{geomorph::digitize2d()}}
 }
 \author{
 Emma Sherratt

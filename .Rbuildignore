@@ -5,3 +5,4 @@
 ^codemeta\.json$
 ^doc$
 ^Meta$
+^LICENSE\.md$
