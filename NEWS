@@ -9,6 +9,7 @@ New features:
 * move_poi, insert_poi, drop_poi_ids: Functions to modify POIs.
 
 Other changes:
+* Improved the test suite by adding scale, translation, and rotation invariance tests.
 * Fixed a bug in e2sIntersect() that would return correct coordinates but incorrect row names for some inputs. Added a test to prevent recurrence.
 * Fixed a bug in e2sIntersect() that would result in an error with valid input, and added tests to guard against future recurrence.
 * Added winding check to sPathQuery and sPathConnect, with an optional parameter to skip it. These functions now stop with an error on inward-facing meshes, unless the check is skipped or path.choice is set to 'any'; the same is true for mesh_segment_by_path() called with the deprecated 'lms' parameter, but in that case the check can't be skipped. This is required to ensure results are correct. The documentation has also been updated to reflect this optional parameter, and tests have been added.
