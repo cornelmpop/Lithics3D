@@ -209,8 +209,15 @@ package (the uses above are not repeated):
   fragmentary bone. *Archaeological and Anthropological Sciences*,
   *13*(7), Article 106. <https://doi.org/10.1007/s12520-021-01335-y>
 
-### Presentations about Lithics3D
+### Presentations and workshops
 
+- O’Higgins, P., Bastir, M., & Pop, C. M. (2026, November 2–4).
+  *Geometric morphometrics for archaeologists: Concepts and practical
+  applications* \[Workshop\]. Training in Frontier Archaeology (TIFA),
+  Interdisciplinary Center for Archaeology and the Evolution of Human
+  Behaviour (ICArEHB), Universidade do Algarve, Faro, Portugal.
+  <https://web.archive.org/web/20261007051456/https://www.icarehb.com/icarhub/tifa/geom-morph/>\
+  Hands-on sessions on R used Lithics3D.
 - Pop, C. (2019, April 23–27). *3D stone tool analysis in R: An
   introduction to the Lithics3D package* \[Conference presentation\].
   Computer Applications and Quantitative Methods in Archaeology (CAA)
@@ -222,3 +229,7 @@ package (the uses above are not repeated):
 - Pop, C. M. (2019, April 10–14). *Lithics3D: An R package for lithic
   analysis* \[Paper presentation\]. 84th Annual Meeting of the Society
   for American Archaeology, Albuquerque, NM, United States.
+- Weiss, M., & Pop, C. M. (2023, February 11). *Introduction to R
+  package ‘Lithics3D’* \[Workshop presentation\]. Workshop on Good
+  Statistical Practice in Archaeology, Australasian Research Cluster for
+  Archaeological Science (ARCAS), online.
