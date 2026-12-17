@@ -119,3 +119,11 @@ test_that("e2sIntersect uses inside vertex when l2sIntersect returns NA", {
   res <- e2sIntersect(1, c(1e8, 0, 0, sqrt(11)), rbind(q, p), matrix(1:2, 1))
   expect_identical(unname(unlist(res[1, ])), p)
 })
+
+# b0031 regression test
+test_that("e2sIntersect row names are the input edge IDs", {
+  mpts <- rbind(c(0, 0, 0), c(2, 0, 0), c(0, 2, 0))
+  medges <- rbind(c(1, 2), c(1, 3))
+  res <- e2sIntersect(2, c(0, 0, 0, 1), mpts, medges)
+  expect_identical(rownames(res), "2")
+})

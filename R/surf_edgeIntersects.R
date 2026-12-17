@@ -187,6 +187,9 @@ e2sIntersect <- function(e_ids, s, mpts, medges) {
 
   res <- data.frame(do.call("rbind", res))
   colnames(res) <- out_colnames
-  rownames(res) <- eoi
+  # The original code had a bug (see #31). This fixes it, but will break
+  # things for any users who may have written a workaround without reporting
+  # this as a bug.
+  rownames(res) <- as.integer(e_ids[eoi])
   return(res)
 }
