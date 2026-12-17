@@ -203,3 +203,51 @@ test_that("edgeAngles matches analytical angle on a pyramid - past ridge", {
   expect_length(result, 1)
   expect_lt(abs(as.numeric(result[[1]]$angle) - expected), 5)
 })
+
+# Test for scale, translation, and rotation invariance. Bugs in other functions
+# revealed this was a blind spot in the test suite, so this is meant to address
+# that
+test_that("edgeAngles is independent of position, orientation and units", {
+
+  # This doesn't need to be checked on CRAN, as platform differences shouldn't
+  # be large enough to affect the results in any meaningful way, so skip
+  skip_on_cran()
+
+  mesh <- demoFlake1$mesh
+  coords <- t(mesh$vb[1:3, c(20, 8, 45)])
+  baseline <- edgeAngles(mesh, coords, m.d = 5)[[1]]
+
+  # This rotation mixes all three coordinates, so accidental dependence
+  # on coordinate axes doesn't seep through.
+  rotation <- rbind(c(2, -1, 2), c(2, 2, -1), c(-1, 2, 2)) / 3
+  # Check at different scale to guard against accidental dependence on
+  # internal thresholds
+  sizes <- c(rotation = 1, translation = 1, larger = 1000, smaller = 0.1)
+
+  for (name in names(sizes)) {
+    size <- sizes[[name]]
+    rot <- if (name == "rotation") rotation else diag(3)
+
+    # Large offsets test precision when nearby points have large absolute
+    # coordinates: 1e6 corresponds to 1 km in millimetre units.
+    offset <- if (name == "translation") c(1e6, -1e6, 1e6) else c(0, 0, 0)
+
+    transform_coords <- function(x) {
+      sweep(size * x %*% t(rot), 2, offset, "+")
+    }
+
+    # Move the landmarks with the mesh and scale the measuring distance,
+    # so every call measures the same physical location and neighbourhood.
+    transformed <- mesh
+    transformed$vb[1:3, ] <- t(transform_coords(t(mesh$vb[1:3, ])))
+    res <- edgeAngles(transformed, transform_coords(coords),
+                      m.d = 5 * size)[[1]]
+
+    # Allow a 0.003-degree numerical error for large offsets;
+    # rotation and changes of units should agree more closely.
+    angle_tol <- if (name == "translation") 0.003 else 1e-6
+    expect_lt(abs(as.numeric(res$angle - baseline$angle)), angle_tol,
+              label = name)
+
+  }
+})

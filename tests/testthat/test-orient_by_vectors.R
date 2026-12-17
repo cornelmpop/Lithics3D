@@ -60,11 +60,16 @@ test_that("orient_by_vectors handles a second vector along negative Y", {
 test_that("orient_by_vectors puts a non-perpendicular second vector in XY", {
   l1 <- rbind(c(1, 2, 3), c(4, 1, 2))
   l2 <- rbind(c(0, 1, 0), c(2, 0, 5))
-  e <- orient_by_vectors(l1, l2, rbind(c(0, 0, 0), diag(3)),
-                         rbind(l1, l2))$e_coords
+  res <- orient_by_vectors(l1, l2, rbind(c(0, 0, 0), diag(3)), rbind(l1, l2))
+  e <- res$e_coords
   expect_equal(unname(e[2, 2:3]), c(0, 0), tolerance = 1e-8)  # l1 on +X
   expect_equal(e[3, 3], e[4, 3], tolerance = 1e-8) # l2 parallel to XY
   expect_lt(e[3, 2], e[4, 2]) # l2 points to +Y
+
+  # Axis alignment alone can pass after a reflection. Subtract the transformed
+  # origin to remove translation and recover the three transformed basis vectors.
+  basis <- sweep(res$coords[2:4, ], 2, res$coords[1, ], "-")
+  expect_equal(det(basis), 1, tolerance = 1e-8)
 })
 
 test_that("orient_by_vectors returns single-point input as a 1x3 matrix", {

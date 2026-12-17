@@ -105,3 +105,50 @@ local({
     }
   })
 })
+
+# Test for rotation and translation invariance. Bugs in other functions
+# revealed this was a blind spot in the test suite, so this is meant to address
+# that
+test_that("sPathConnect preserves weighted paths under rigid transforms", {
+
+  # These endpoints produce different ridge and valley paths. Checking both
+  # prevents an accidentally unweighted search from satisfying the whole test.
+  mesh <- demoSurface
+  mesh <- Rvcg::vcgUpdateNormals(mesh)
+  coords <- t(mesh$vb[1:3, c(145, 154)])
+  rotation <- rbind(c(2, -1, 2), c(2, 2, -1), c(-1, 2, 2)) / 3
+  
+  expected <- list(
+    ridges = c(145, 144, 143, 142, 141, 140, 139, 138, 154),
+    valleys = c(145, 161, 160, 159, 158, 157, 156, 155, 154))
+  
+  
+  # Rotate mesh, endpoints, and stored normals together. Connectivity and
+  # curvature should remain unchanged, preserving the selected vertex paths.
+  rotated <- mesh
+  rotated$vb[1:3, ] <- rotation %*% mesh$vb[1:3, ]
+  if (!is.null(mesh$normals)) {
+    rotated$normals[1:3, ] <- rotation %*% mesh$normals[1:3, ]
+  }
+  rotated_coords <- coords %*% t(rotation)
+  
+  # Large translations are excluded because Rvcg's single-precision
+  # calculations can change curvature and therefore the selected paths.
+  for (choice in names(expected)) {
+    # demoSurface is open, so skip the outward-winding check.
+    res <- sPathConnect(rotated_coords, rotated, path.choice = choice,
+                        skip_winding_check = TRUE)
+    expect_equal(res, expected[[choice]], info = choice)
+  }
+  
+  # Translate by 1 m in mm units: far enough to catch dependence on position,
+  # small enough that Rvcg's single-precision curvature doesn't matter.
+  offset <- c(1000, -1000, 1000)
+  translated <- mesh
+  translated$vb[1:3, ] <- mesh$vb[1:3, ] + offset
+  for (choice in names(expected)) {
+    res <- sPathConnect(sweep(coords, 2, offset, "+"), translated,
+                        path.choice = choice, skip_winding_check = TRUE)
+    expect_equal(res, expected[[choice]], info = paste("translation", choice))
+  }
+})

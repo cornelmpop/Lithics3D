@@ -63,3 +63,53 @@ test_that("mesh_segment_by_path does not keep one- and two-face components", {
   expect_equal(length(parts), 1)
   expect_equal(ncol(parts[[1]]$it), 69)
 })
+
+# Test for scale, translation, and rotation invariance. Bugs in other functions
+# revealed this was a blind spot in the test suite, so this is meant to address
+# that
+test_that("segmented flake areas follow rigid transforms and squared scaling", {
+  # This doesn't need to be checked on CRAN, as platform differences shouldn't
+  # be large enough to affect the results in any meaningful way, so skip
+  skip_on_cran()
+
+  mesh <- demoFlake1$mesh
+
+  # Follow the example's approach: connect the supplied perimeter landmarks
+  # along ridges and close the path to separate the flake into two surfaces.
+  seam <- sPathConnect(demoFlake1$lms, mesh,
+                       path.choice = "ridges", closed = TRUE)
+
+  baseline <- mesh_segment_by_path(mesh, mesh.path = seam)
+  expect_length(baseline, 2)
+  baseline_areas <- sort(vapply(baseline, mesh_area, numeric(1)))
+
+  # Mix all three coordinates with a fixed proper rotation.
+  rotation <- rbind(c(2, -1, 2),
+                    c(2,  2, -1),
+                    c(-1, 2, 2)) / 3
+  sizes <- c(rotation = 1, translation = 1, larger = 1000, smaller = 0.1)
+
+  for (name in names(sizes)) {
+    size <- sizes[[name]]
+    rot <- if (name == "rotation") rotation else diag(3)
+
+    # Translate by 1 m in mm units: far enough to catch dependence on
+    # position, small enough that vcgIsolated()'s single-precision output
+    # doesn't matter.
+    offset <- if (name == "translation") c(1e3, -1e3, 1e3) else c(0, 0, 0)
+
+    transformed <- mesh
+    transformed$vb[1:3, ] <- sweep(size * rot %*% mesh$vb[1:3, ],
+                                   1, offset, "+")
+
+    # Reuse the original vertex path to isolate segmentation from routing.
+    # Recomputing ridge paths after scaling could legitimately change the cut.
+    parts <- mesh_segment_by_path(transformed, mesh.path = seam)
+    expect_length(parts, 2)
+
+    # Rotation and translation preserve area; scaling lengths by s scales
+    # area by s^2. Sorting avoids depending on the returned component order.
+    areas <- sort(vapply(parts, mesh_area, numeric(1))) / size^2
+    expect_equal(areas, baseline_areas, tolerance = 1e-6, info = name)
+  }
+})

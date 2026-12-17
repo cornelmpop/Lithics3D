@@ -93,3 +93,46 @@ test_that("Ensure mesh_orient_by_contour_pca() doesn't reflect geometry", {
                unname(t(res$rot.mx) %*% mesh$normals[1:3, ]),
                tolerance = 1e-6)
 })
+
+# Test for scale, translation, and rotation invariance. Bugs in other functions
+# revealed this was a blind spot in the test suite, so this is meant to address
+# that
+test_that("mesh_orient_by_contour_pca gives the same orientation from any pose", {
+  mesh <- demoFlake2$mesh
+  contour <- as.matrix(demoFlake2$lms)
+  baseline <- mesh_orient_by_contour_pca(contour, mesh, npts = 100)
+  
+  # A proper rotation mixing all three axes. Before the reflection fix
+  # (b0028), this pose produced a mirrored result.
+  rotation <- rbind(c(2, 2, -1), c(-1, 2, 2), c(2, -1, 2)) / 3
+  sizes <- c(rotation = 1, translation = 1, larger = 1000, smaller = 0.1)
+  
+  # The function rotates about the origin and doesn't centre, so compare the
+  # oriented meshes relative to their resampled contour centroids.
+  centred <- function(res) {
+    sweep(t(res$mesh$vb[1:3, ]), 2, colMeans(res$contour.res))
+  }
+  expected <- centred(baseline)
+  
+  for (name in names(sizes)) {
+    size <- sizes[[name]]
+    rot <- if (name == "rotation") rotation else diag(3)
+    offset <- if (name == "translation") c(1e3, -1e3, 1e3) else c(0, 0, 0)
+    
+    moved <- mesh
+    moved$vb[1:3, ] <- size * rot %*% mesh$vb[1:3, ] + offset
+    res <- mesh_orient_by_contour_pca(
+      sweep(size * contour %*% t(rot), 2, offset, "+"), moved, npts = 100)
+    actual <- centred(res) / size
+    
+    # PCA fixes each axis only up to its sign, so allow flipped axes, but not
+    # an odd number of them: that would be a reflection.
+    signs <- sign(colSums(actual * expected))
+    expect_equal(prod(signs), 1, info = name)
+    
+    # The resampling rounds to 4 decimals in absolute units, which limits
+    # agreement to a few parts per million.
+    expect_equal(sweep(actual, 2, signs, "*"), expected,
+                 tolerance = 1e-5, ignore_attr = TRUE, info = name)
+  }
+})

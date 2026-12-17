@@ -121,7 +121,7 @@ test_that("edge_angles_yw refreshes stale normals", {
   # previously produced approximately 102.24 degrees instead of 97.96.
   res <- edge_angles_yw(yw_rotated, yw_rotated_poi,
                         radius = 2.995208, lambda = 2)
-  
+
   expect_equal(res$angle, 97.958889514, tolerance = 1e-6)
 })
 
@@ -130,10 +130,10 @@ test_that("edge_angles_yw computes missing normals", {
   # The function must compute them and return the correct measurement.
   mesh <- yw_rotated
   mesh$normals <- NULL
-  
+
   res <- edge_angles_yw(mesh, yw_rotated_poi,
                         radius = 2.995208, lambda = 2)
-  
+
   expect_equal(res$angle, 97.958889514, tolerance = 1e-6)
 })
 
@@ -142,14 +142,67 @@ test_that("edge_angles_yw rejects inward winding despite stored outward normals"
   # outward normals: these must not conceal the now-inward face winding.
   mesh <- yw_mesh
   mesh$it <- mesh$it[c(2, 1, 3), ]
-  
-  expect_error(
-    edge_angles_yw(mesh, yw_poi, radius = 2.995208, lambda = 2),
-    paste0(
-      "Mesh faces point inwards, so results are incorrect. ",
-      "Please fix with Morpho::invertFaces()."
-    ),
-    fixed = TRUE
-  )
+
+  expect_error(edge_angles_yw(mesh, yw_poi, radius = 2.995208, lambda = 2),
+               paste0("Mesh faces point inwards, so results are incorrect. ",
+                      "Please fix with Morpho::invertFaces()."), fixed = TRUE)
 })
 
+# Test for scale, translation, and rotation invariance. Bugs in other functions
+# revealed this was a blind spot in the test suite, so this is meant to address
+# that
+test_that("edge_angles_yw is independent of position and units", {
+
+  # This doesn't need to be checked on CRAN, as platform differences shouldn't
+  # be large enough to affect the results in any meaningful way, so skip
+  skip_on_cran()
+
+  # Reuse a POI with an established expected angle. One measurement is enough
+  # to detect whether moving or resizing the mesh changes the fitted result.
+  mesh <- demoFlake2$mesh
+  coords <- matrix(c(-18.449074, 25.257938, 409.835297), nrow = 1)
+  sizes <- c(translation = 1, larger = 1000, smaller = 0.1)
+
+  # Large translations
+  # are excluded because Rvcg's single-precision calculations affect normals.
+  for (size in c(1000, 0.1)) {
+    transformed <- mesh
+    transformed$vb[1:3, ] <- size * mesh$vb[1:3, ]
+    poi <- as.data.frame(size * coords)
+
+    # Scaling radius selects the same physical patch. Lambda stays unchanged
+    # because its spatial contribution is divided by radius internally.
+    res <- edge_angles_yw(transformed, poi,
+                          radius = 2.995208 * size, lambda = 2)
+
+    expect_lt(abs(res$angle - 97.958889514), 1e-6,
+              label = paste("scale", size))
+
+    # Correct angles alone would not catch incorrectly sized visualization
+    # segments. Convert their lengths back to the original units.
+    for (segment in c("seg_1", "seg_2")) {
+      expect_equal(as.numeric(dist(res[[segment]])) / size,
+                   2.995208, tolerance = 1e-6,
+                   info = paste("scale", size, segment))
+    }
+  }
+
+  # Translate by 1 m in mm units: far enough to catch dependence on position,
+  # small enough that Rvcg's single-precision normals don't matter.
+  offset <- c(1000, -1000, 1000)
+  translated <- mesh
+  translated$vb[1:3, ] <- mesh$vb[1:3, ] + offset
+  res <- edge_angles_yw(translated, as.data.frame(coords + matrix(offset, 1)),
+                        radius = 2.995208, lambda = 2)
+  expect_lt(abs(res$angle - 97.958889514), 1e-6, label = "translation")
+
+  # Rotate with a matrix that mixes all three axes, unlike the 90-degree
+  # rotation about z in the stale/missing-normal tests. Normals are
+  # recomputed internally, so stored normals don't need rotating.
+  rotation <- rbind(c(2, -1, 2), c(2, 2, -1), c(-1, 2, 2)) / 3
+  rotated <- mesh
+  rotated$vb[1:3, ] <- rotation %*% mesh$vb[1:3, ]
+  res <- edge_angles_yw(rotated, as.data.frame(coords %*% t(rotation)),
+                        radius = 2.995208, lambda = 2)
+  expect_lt(abs(res$angle - 97.958889514), 1e-6, label = "rotation")
+})
