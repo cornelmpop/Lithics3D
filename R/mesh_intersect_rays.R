@@ -149,13 +149,18 @@ mesh_intersect_rays <- function(rays, mesh, parExec = FALSE, maxCores = NA) {
     stop("Bad input: 'parExec' must be set to TRUE or FALSE.")
   }
 
-  if (parExec == TRUE && !is.na(maxCores)) {
-
-    stopifnot(is.numeric(maxCores))
-
-    if (maxCores <= detectCores()) {
-      cl <- makeCluster(maxCores)
+  if (parExec == TRUE) {
+    if (!is.na(maxCores)) {
+      stopifnot(is.numeric(maxCores))
+      
+      if (maxCores <= detectCores()) {
+        cl <- makeCluster(maxCores)
+      } else {
+        cl <- makeCluster(detectCores())
+      }
     } else {
+      # Called wiht parExec == TRUE and maxCores set to NA, in which case
+      # we should use all cores, as documented.
       cl <- makeCluster(detectCores())
     }
   }

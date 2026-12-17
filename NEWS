@@ -9,6 +9,7 @@ New features:
 * move_poi, insert_poi, drop_poi_ids: Functions to modify POIs.
 
 Other changes:
+* Fixed error with mesh_intersect_rays() when called with parExec = TRUE and maxCores = NA; added regression test.
 * Fixed a low severity bug with edgesOnPlane() that caused inconsistent returns with edges whose end-point(s) fall exactly on the plane, and added a regression test to guard against a future reappearance. Note that edgeAngles() returns are not affected by this fix, except with synthetic meshes that may have mesh vertices exactly on the cutting plane.
 * Updated README with works that use or cite Lithics3D.
 * Added CITATION.cff and .zenodo.json for Zenodo and to help track published uses of the package.

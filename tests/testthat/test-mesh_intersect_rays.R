@@ -232,4 +232,16 @@ test_that("mesh_intersect_rays works as expected", {
   res2 <- mesh_intersect_rays(rays, Morpho::pcAlign(demoFlake1$mesh),
                               parExec = TRUE, maxCores = 2)
   expect_identical(res, res2)
+  # Default maxCores must work too:
+  local_mocked_bindings(detectCores = function(...) 1L, .package = "Lithics3D")
+  expect_identical(
+    res,
+    mesh_intersect_rays(rays, Morpho::pcAlign(demoFlake1$mesh), parExec = TRUE))
+  # And with more cores than available, as per the docs:
+  expect_identical(res,
+                   mesh_intersect_rays(rays,
+                                       Morpho::pcAlign(demoFlake1$mesh),
+                                       parExec = TRUE,
+                                       maxCores = parallel::detectCores() + 1))
+  
 })
