@@ -39,8 +39,8 @@ Computes the intersection point(s) of a ray and an arbitrarily
 large set of triangles using the algorithm of Moller and Trumbore (1997).
 }
 \note{
-This function was inspired by the Matlab toolbox developed by Jaroslaw
-Tuszynski (2011-2014). In theory this function can be used as-is to test the
+This function was adapted from the Matlab toolbox developed by Jaroslaw
+Tuszynski (2011-2017). In theory this function can be used as-is to test the
 intersection of multiple rays/multiple triangles, but in practice doing so
 requires much more memory (nr. triangles * nr. rays) and offers very marginal
 improvements in execution speed.

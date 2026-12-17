@@ -25,8 +25,8 @@
 #' the ray is parallel).
 #' @return a (N x 3) matrix containing the coordinates of the intersection
 #' points. If no intersections are found the output matrix will have zero rows.
-#' @note This function was inspired by the Matlab toolbox developed by Jaroslaw
-#' Tuszynski (2011-2014). In theory this function can be used as-is to test the
+#' @note This function was adapted from the Matlab toolbox developed by Jaroslaw
+#' Tuszynski (2011-2017). In theory this function can be used as-is to test the
 #' intersection of multiple rays/multiple triangles, but in practice doing so
 #' requires much more memory (nr. triangles * nr. rays) and offers very marginal
 #' improvements in execution speed.

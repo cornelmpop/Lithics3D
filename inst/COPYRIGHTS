@@ -1,0 +1,142 @@
+Lithics3D: copyright and third-party notices
+==========================================
+
+Original Lithics3D code and documentation
+----------------------------------------
+
+Copyright Cornel M. Pop.
+
+Lithics3D is distributed under the GNU General Public License,
+version 2, as specified in DESCRIPTION. Third-party material and
+its original notices are identified below.
+
+
+Curve resampling from geomorph
+------------------------------
+
+Files:
+  R/digit_curves_old.R
+  man/digit.curves.old.Rd
+
+Function:
+  digit.curves.old()
+
+Original author: Emma Sherratt.
+
+Copied from digit.curves() in geomorph. The function body matches
+geomorph version 2.1.5 (2015). Changes in Lithics3D include renaming
+the function and updating documentation and links.
+
+Original license: GNU General Public License, version 2 or later.
+
+Source:
+  https://cran.r-project.org/src/contrib/Archive/geomorph/geomorph_2.1.5.tar.gz
+
+
+Virtual Goniometer
+-----------------
+
+File:
+  R/edgeAngles_yw.R
+
+Functions:
+  edge_angles_yw()
+  .PCA_smallest_eig()
+  .cluster_patch()
+  .withness()
+
+These functions include modified partial translations of the
+MeshLab Virtual Goniometer implementation.
+
+Original plugin: the AMAAZE consortium (credit as agreed with the plugin's authors).
+R translation and modifications: Cornel M. Pop.
+
+The upstream source carries the following copyright notice:
+
+  Copyright (C) 2005
+  Visual Computing Lab
+  ISTI - Italian National Research Council
+  All rights reserved.
+
+The plugin's file headers state GPL version 2 or later; the repository hosting
+it is labelled GPL-3.0. Distribution of this translation under GPL-2 was
+confirmed by e-mail by Jeff Calder, one of the plugin's authors, on 5 February
+2024.
+
+Source:
+  https://github.com/cnr-isti-vclab/meshlab-extra-plugins/tree/main/plugins/filter_virtualgoniometer
+
+Method:
+  Yezzi-Woodley et al. (2021), The virtual goniometer:
+  demonstrating a new method for measuring angles on
+  archaeological materials using fragmentary bone.
+  https://doi.org/10.1007/s12520-021-01335-y
+
+
+Ray-triangle intersection
+-------------------------
+
+File:
+  R/mesh_intersect_rays.R
+
+Function:
+  trace_ray()
+
+Adapted from the vectorised MATLAB function TriangleRayIntersection
+(MATLAB Central File Exchange, submission 33073), which implements
+the Moller-Trumbore (1997) ray-triangle intersection algorithm. The
+R version keeps only the two-sided, infinite-line case.
+
+Original author: Jaroslaw Tuszynski.
+R adaptation and modifications: Cornel M. Pop.
+
+The exact upstream version used has not been established. Versions
+of the submission carry either the 2011 or the 2017 copyright line,
+so both are given.
+
+Original license (BSD 2-clause):
+
+  Copyright (c) 2011, Jaroslaw Tuszynski
+  Copyright (c) 2017, Jaroslaw Tuszynski
+  All rights reserved.
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions
+  are met:
+
+    * Redistributions of source code must retain the above copyright
+      notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright
+      notice, this list of conditions and the following disclaimer in
+      the documentation and/or other materials provided with the distribution
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+  ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+  LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+  SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+  POSSIBILITY OF SUCH DAMAGE.
+
+Source:
+  https://www.mathworks.com/matlabcentral/fileexchange/33073-triangle-ray-intersection
+
+
+Example scan data
+-----------------
+
+Files:
+  data/demoFlake1.rda
+  data/demoFlake2.rda
+
+The scans PGCS_Vau.1 and PGCS_Vau.2 were supplied by Cornel M. Pop, copyright
+holder, through Pop Geological Consulting Services LTD.
+
+Landmarks and preparation for Lithics3D: Cornel M. Pop.
+
+This credit also applies to package illustrations and test
+fixtures derived from these scans.
