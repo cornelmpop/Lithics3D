@@ -111,7 +111,8 @@ curve.pp <- function(coords, cent.method = "circle", thresh = NA) {
 
     # If more landmarks are available and current landmarks are collinear, look
     # at other landmarks to determine the plane.
-    while (lms[3] < nrow(coords_m) & .collin.check(coords_m, lms, thresh) == T){
+    while (lms[3] < nrow(coords_m) & .collin.check(coords_m,
+                                                   lms, thresh) == TRUE){
       # If possible, scan both ways
       if (lms[1] >= 2) {
         lms[1] <- lms[1] - 1

@@ -18,11 +18,11 @@
 #' @seealso [geomorph::digit.fixed()] [geomorph::digitize2d()]
 #' @keywords internal
 #' @author Emma Sherratt
-#' @note This function was copied from an old version of geomorph (2015). The only modification made here is the name of the function, updated links to geomorph functions, and this note.
+#' @note This function was copied from an old version of geomorph (2015). The only modification made here is the name of the function, updated links to geomorph functions, this note, and changing T/F for TRUE/FALSE.
 #' @references Bookstein, F. J. 1997 Landmark Methods for Forms without Landmarks: Morphometrics of 
 #' Group Differences in Outline Shape. Medical Image Analysis 1(3):225-243.
 
-digit.curves.old <- function(start, curve, nPoints, closed=T){
+digit.curves.old <- function(start, curve, nPoints, closed = TRUE){
   nPoints=nPoints+2
   checkmat <- is.matrix(curve)
   if (checkmat==FALSE) { stop("Input must be a p-x-k matrix of landmark coordinates")}
@@ -37,8 +37,8 @@ digit.curves.old <- function(start, curve, nPoints, closed=T){
   newPoints[1,] <- curve[start,]
   if(start!=1){curve <- rbind(curve[start:nCurvePoints,],
                               curve[1:(start-1),])} 
-  if(closed==F){newPoints[nPoints,] <- curve[nrow(curve),]}
-  if(closed==T){curve <- rbind(curve, curve[1,])
+  if(closed==FALSE){newPoints[nPoints,] <- curve[nrow(curve),]}
+  if(closed==TRUE){curve <- rbind(curve, curve[1,])
   nCurvePoints <- nCurvePoints+1
   newPoints[nPoints,] <- curve[nCurvePoints,]}
   B <- rep(0, nCurvePoints) 
@@ -62,6 +62,6 @@ digit.curves.old <- function(start, curve, nPoints, closed=T){
     newPoints[i,2] <- round((1 - p) * xy0[2] + p * xy[2], digits=4) 
     if (checkdim==3) {newPoints[i,3] <- round((1 - p) * xy0[3] + p * xy[3], digits=4)}
   }
-  if (closed==T){return(newPoints[1:(nPoints-1),])}
-  if (closed==F){return(newPoints[1:nPoints,])}
+  if (closed==TRUE){return(newPoints[1:(nPoints-1),])}
+  if (closed==FALSE){return(newPoints[1:nPoints,])}
 }

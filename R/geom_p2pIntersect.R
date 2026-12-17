@@ -126,7 +126,7 @@ p2p.multiLine <- function(c.m){
     c.m_red <- rbind(c.m[p.c[, i][1], ], c.m[p.c[, i][2], ])
 
     if (all.equal(pracma::cross(c.m_red[1, 1:3], c.m_red[2, 1:3]),
-                  c(0, 0, 0)) != T){
+                  c(0, 0, 0)) != TRUE){
       res <- rbind(res, cbind(p2p.line(c.m_red[1, ], c.m_red[2, ]), p.c[1, i],
                               p.c[2, i]))
     } else {
@@ -200,7 +200,8 @@ p2pIntersect <- function(c.m){
     return(p2p.point(c.m))
   } else if (r == 2 & a == 2) {
     # Single line solution. Compute:
-    if (all.equal(pracma::cross(c.m[1, 1:3], c.m[2, 1:3]), c(0, 0, 0)) != T){
+    if (all.equal(pracma::cross(c.m[1, 1:3],
+                                c.m[2, 1:3]), c(0, 0, 0)) != TRUE){
       return(p2p.line(c.m[1, ], c.m[2, ]))
     } else {
       return(p2p.line(c.m[1, ], c.m[3, ]))

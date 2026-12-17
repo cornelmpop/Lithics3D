@@ -20,7 +20,8 @@ dist_pt2l <- function(coords, l){
   l.p <- proj_pt2l(coords, l)
 
   d.m <- matrix(c( (l.p[, 1] - coords[, 1]) ^ 2, (l.p[, 2] - coords[, 2]) ^ 2,
-                 (l.p[, 3] - coords[, 3]) ^ 2), nrow = nrow(coords), byrow = F)
+                 (l.p[, 3] - coords[, 3]) ^ 2),
+                nrow = nrow(coords), byrow = FALSE)
   d <- sqrt(rowSums(d.m))
   return(d)
 }

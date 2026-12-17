@@ -36,13 +36,13 @@ getTVol <- function(coords){
 #' data(demoFlake1)
 #' mesh_volume(demoFlake1$mesh)
 #' @export
-mesh_volume <- function(mesh, par_exec=FALSE, max_cores = NA){
+mesh_volume <- function(mesh, par_exec = FALSE, max_cores = NA){
   # Make sure we're not operating on open meshes (= bad volume, no warning)
   stopifnot(!TRUE %in% Rvcg::vcgBorder(mesh)$borderit)
 
   dt <- mesh_translate_it(mesh)
   # Get signed sum of tetrahedron volumes, using one or multiple threads
-  if (par_exec == F){
+  if (par_exec == FALSE){
     signed_vol <- apply(dt, 1, FUN = getTVol)
     return(abs(sum(signed_vol)))
   } else {

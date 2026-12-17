@@ -67,7 +67,7 @@ pathResample <- function(coords, value, method="npts") {
     stop("Unknown sampling method requested")
   }
   c <- digit.curves.old(start = coords[1, ], curve = coords,
-                        nPoints = npts, closed = F)
+                        nPoints = npts, closed = FALSE)
 
   return(c)
 }

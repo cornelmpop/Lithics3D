@@ -45,7 +45,7 @@ mesh_area <- function(mesh, par_exec = FALSE, max_cores = NA){
   dt <- mesh_translate_it(mesh)
 
   # Calculate and add triangle areas using one or multiple threads
-  if (par_exec == F){
+  if (par_exec == FALSE){
     areas <- apply(dt, 1, FUN = getTArea)
     return(sum(areas))
   } else {

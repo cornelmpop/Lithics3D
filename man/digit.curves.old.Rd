@@ -4,7 +4,7 @@
 \alias{digit.curves.old}
 \title{Calculate semilandmarks along a curve}
 \usage{
-digit.curves.old(start, curve, nPoints, closed = T)
+digit.curves.old(start, curve, nPoints, closed = TRUE)
 }
 \arguments{
 \item{start}{A vector of x,y,(z) coordinates for the fixed landmark defining the start of the curve}
@@ -31,7 +31,7 @@ The start of the curve is a fixed landmark on the curve that is equivalent (homo
 If 'closed = T', the function returns the coordinates of the 'start' landmark plus nPoints. If 'closed = F', the function returns the coordinates of the 'start' landmark, plus nPoints and the end of the curve.
 }
 \note{
-This function was copied from an old version of geomorph (2015). The only modification made here is the name of the function, updated links to geomorph functions, and this note.
+This function was copied from an old version of geomorph (2015). The only modification made here is the name of the function, updated links to geomorph functions, this note, and changing T/F for TRUE/FALSE.
 }
 \references{
 Bookstein, F. J. 1997 Landmark Methods for Forms without Landmarks: Morphometrics of
