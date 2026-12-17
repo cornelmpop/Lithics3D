@@ -16,7 +16,7 @@
 #' the C++ code developed by the [AMAAZE consortium](http://amaaze.umn.edu) as
 #' a Meshlab plugin ([Meshlab extra plugins](https://github.com/cnr-isti-vclab/meshlab-extra-plugins)).
 #' The full details of how the algorithm works can be found in [Yezzi-Woodley et
-#' al. (2021)](https://link.springer.com/article/10.1007%2Fs12520-021-01335-y).
+#' al. (2021)](https://link.springer.com/article/10.1007/s12520-021-01335-y).
 #' The main differences between this implementation and the original are:
 #'
 #' - This implementation only provides one way of specifying the measurement

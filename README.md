@@ -5,7 +5,7 @@
 
 <!-- badges: start -->
 
-[![DOI](https://zenodo.org/badge/147242315.svg)](https://zenodo.org/badge/latestdoi/147242315)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.2648096.svg)](https://doi.org/10.5281/zenodo.2648096)
 [![Project Status: Active – The project has reached a stable, usable
 state and is being actively
 developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
@@ -20,7 +20,7 @@ lithics (and other objects) within the R environment. The functions
 included herein are designed to work with clean triangular meshes. For
 the time being at least, mesh generation and pre-processing
 (e.g. cleaning) must be done with different tools
-(e.g. [Meshlab](http://www.meshlab.net/)).
+(e.g. [Meshlab](https://www.meshlab.net/)).
 
 The included functions can be divided into three broad categories:
 

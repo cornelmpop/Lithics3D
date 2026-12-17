@@ -10,7 +10,7 @@ A list containing a mesh3d object (mesh) and a set of basic landmarks
 }
 \source{
 3D scan courtesy of Pop Geological Consulting Services
-LTD \url{http://www.popgeology.com}
+LTD
 }
 \usage{
 data(demoFlake1)

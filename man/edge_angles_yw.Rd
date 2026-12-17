@@ -57,7 +57,7 @@ planes within the patch.
 This function and its helpers are a modified partial translation of
 the C++ code developed by the \href{http://amaaze.umn.edu}{AMAAZE consortium} as
 a Meshlab plugin (\href{https://github.com/cnr-isti-vclab/meshlab-extra-plugins}{Meshlab extra plugins}).
-The full details of how the algorithm works can be found in \href{https://link.springer.com/article/10.1007\%2Fs12520-021-01335-y}{Yezzi-Woodley et al. (2021)}.
+The full details of how the algorithm works can be found in \href{https://link.springer.com/article/10.1007/s12520-021-01335-y}{Yezzi-Woodley et al. (2021)}.
 The main differences between this implementation and the original are:
 \itemize{
 \item This implementation only provides one way of specifying the measurement

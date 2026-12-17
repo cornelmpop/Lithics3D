@@ -8,7 +8,7 @@
 #' @format A list containing a mesh3d object (mesh) and a set of basic landmarks
 #' (lms) defining the ventral surface of the flake
 #' @source 3D scan courtesy of Pop Geological Consulting Services
-#' LTD <http://www.popgeology.com>
+#' LTD
 "demoFlake1"
 
 #' @title Flake 2
@@ -21,7 +21,7 @@
 #' @format A list containing a mesh3d object (mesh) and a set of basic landmarks
 #' (lms) defining the ventral surface of the flake
 #' @source 3D scan courtesy of Pop Geological Consulting Services
-#' LTD <http://www.popgeology.com>
+#' LTD
 "demoFlake2"
 
 #' @title Demo sphere
