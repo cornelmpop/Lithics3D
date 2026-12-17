@@ -26,3 +26,16 @@ test_that("edgesOnPlane works as expected", {
   expect_equal(length(edgesOnPlane(p, mvb[1, , drop = FALSE], medges)), 0)
   expect_equal(length(edgesOnPlane(p, mvb, data.frame())), 0)
 })
+
+# When the plane passes through a vertex of the segment, the results may
+# differ based on plane orientation. This is a low severity issue, but should
+# be addressed.
+test_that("edgesOnPlane includes endpoint hits in either plane orientation", {
+  plane <- rbind(c(0, 0, 0), c(1, 0, 0), c(0, 1, 0))
+  vertices <- rbind(c(0, 0, -1, 1), c(1, 0, 0, 1), c(0, 0, 1, 1))
+  edges <- data.frame(vert1 = c(1, 2, 1), vert2 = c(2, 3, 3))
+  
+  # Edges 1 and 2 touch z = 0 at vertex 2. Edge 3 crosses it.
+  expect_equal(edgesOnPlane(plane, vertices, edges), 1:3)
+  expect_equal(edgesOnPlane(plane[3:1, ], vertices, edges), 1:3)
+})

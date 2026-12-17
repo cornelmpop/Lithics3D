@@ -63,9 +63,16 @@
 edgesOnPlane <- function(p, mpts, medges){
   ppos = split_pts(mpts, p)
   
-  ev1_vals <- ppos$lwr[medges$vert1]
-  ev2_vals <- ppos$upr[medges$vert2]
-  return(which(ev1_vals == ev2_vals))
+  # Translate the two vectors into a single 'side' value for the
+  # `mpts` coordinates. The values here are logical, so upper = TRUE minus
+  # lower = FALSE -> 1 - 0 -> 1. A coordinate where both are FALSE is one that
+  # lies ON the plane.
+  side <- ppos$upr - ppos$lwr
+    
+  # Opposite edge sides will give a negative value (e.g., -1 * 1), same
+  # side positive (i.e., -1 * -1 or 1 * 1), and any point ON the plane will
+  # result in a multiplication by zero, which is zero.
+  return(which(side[medges$vert1] * side[medges$vert2] <= 0))
 }
 
 #' @title Mesh edge / sphere intersection
