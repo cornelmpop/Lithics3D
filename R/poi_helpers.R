@@ -1,35 +1,85 @@
 # Helpers for editing mesh_mark_pois() output
 
-#' Validate POI data
+#' Cast and validate POI data
 #'
 #' Checks that an object has the structure and scene information expected from
-#' [mesh_mark_pois()].
+#' POI editors such as [mesh_mark_pois()] and [drop_poi_ids()].
 #'
-#' @param pois An object to validate as POI data.
+#' @param pois A data.frame-like object to cast as POI data.
 #'
-#' @return `NULL`, invisibly. An error is raised if `pois` is invalid.
+#' @return The input cast as a data.frame with the expected dimensions and
+#' attributes. An error is raised if `pois` is invalid.
 #'
 #' @keywords internal
-.check_pois <- function(pois) {
-  expected_names <- c("x", "y", "z", "Tag")
-  scene_style <- attr(pois, "scene_style")
+.as_pois <- function(pois) {
   
-  if (!is.data.frame(pois) ||
-      (ncol(pois) > 0 && !identical(names(pois), expected_names))) {
-    stop("'pois' must be an output of mesh_mark_pois().")
+  # This function turns now into a caster, so non-data.frame input should
+  # be cast as such and checked for compliance (i.e., 3+ columns).
+  pois_obj <- as.data.frame(pois)
+  if (!identical(dim(pois_obj), dim(pois)) || length(dim(pois_obj)) != 2 || (dim(pois_obj)[2] < 3 && dim(pois_obj)[2] != 0)) {
+    stop("'pois' needs to be a data.frame-like object with at least 3 columns")
   }
-  
-  if (nrow(pois) > 0 &&
-      !isTRUE(all(pois$Tag == seq_len(nrow(pois))))) {
-    stop("'Tag' must contain consecutive values starting at 1.")
+
+  # Data integrity checks:
+  if (nrow(pois_obj) > 0) {
+
+    if(ncol(pois_obj) >= 4 &&
+       !isTRUE(all(pois_obj[, 4] == seq_len(nrow(pois_obj))))) {
+      stop("'Tag' must contain consecutive values starting at 1.")
+    }
+
+    if (!all(is.numeric(as.matrix(pois_obj[, 1:3]))) ||
+        !all(is.finite(as.matrix(pois_obj[, 1:3])))) {
+      stop("The first three columns must contain finite numeric coordinates.")
+    }
   }
-  
-  if (is.null(attr(pois, "scene_id")) ||
-      is.null(attr(pois, "rgl_device")) ||
-      is.null(scene_style) ||
-      !all(c("prev_color", "size", "show_tags") %in% names(scene_style))) {
-    stop("'pois' must contain scene, RGL device, and display information.")
+
+  # If this set is live, we need to return it untouched:
+  scene_device <- attr(pois_obj, "rgl_device")
+  if (isTRUE(scene_device %in% rgl::rgl.dev.list()))
+  {
+    # OK, we have a valid device. We don't want to change the user's active
+    # window though, so keep track and reset on exit:
+    current_dev <- rgl::cur3d()
+    on.exit(rgl::set3d(current_dev, silent = TRUE))
+    # Temporarily switch to the scene device
+    rgl::set3d(scene_device, silent = TRUE)
+    # Check if any of the POIs are here:
+    scene_id <- attr(pois_obj, "scene_id")
+    objects <- rgl::ids3d(type = "shapes", tags = TRUE)
+    in_layer <- objects$tag == scene_id |
+      startsWith(objects$tag, paste0(scene_id, "/poi/"))
+    
+    if (any(in_layer, na.rm = TRUE)) {
+      return(pois_obj)
+    }
   }
+
+  # If we are here, the scene is either not set or stale, so we'll redo it
+  # when the time comes. For now, handle pristine (i.e., nothing set) and
+  # partially complete data.frames:
+  if (dim(pois_obj)[2] == 0) {
+    pois_obj <- data.frame(x = numeric(0), y = numeric(0), z = numeric(0))
+  }
+  if (dim(pois_obj)[2] == 3) {
+    pois_obj[, 4] <- seq_len(nrow(pois_obj))
+  }
+  if (dim(pois_obj)[2] == 4) {
+    pois_obj[, 5] <- rep(NA, nrow(pois_obj))
+  }
+
+  # Ensure reserved names are set properly (may not be from a CSV import, for
+  # instance). The rest of the names should remain untouched.
+  names(pois_obj)[1:5] <- c("x", "y", "z", "Tag", "Uid")
+
+  # Time has come: Attach scene-specific default attributes:
+  attr(pois_obj, "scene_id") <- basename(tempfile("Lithics3D-pois-"))
+  attr(pois_obj, "rgl_device") <- NA
+  attr(pois_obj, "scene_style") <- list(prev_color = NA,
+                                        size = 12,
+                                        show_tags = FALSE)
+
+  return(pois_obj)
 }
 
 #' Refresh a POI layer in an RGL scene
@@ -54,9 +104,16 @@
   
   rgl::set3d(attr(pois, "rgl_device"))
 
-  layer_ids <- rgl::tagged3d(scene_id)
-  rgl::pop3d(id = layer_ids)
-
+  
+  #layer_ids <- rgl::tagged3d(scene_id)
+  #rgl::pop3d(id = layer_ids)
+  # Remove both legacy layer objects and individually tagged POIs.
+  objects <- rgl::ids3d(type = "shapes", tags = TRUE)
+  in_layer <- objects$tag == scene_id |
+    startsWith(objects$tag, paste0(scene_id, "/poi/"))
+  rgl::pop3d(id = objects$id[which(in_layer)])
+  
+  
   # Handle a refresh by drop_poi_ids where all pois have been dropped.  
   if (nrow(pois) == 0) {
     return(invisible(pois))
@@ -77,13 +134,20 @@
     point_color <- rep(prev_color, nrow(pois))
   }
   
-  rgl::points3d(pois[, 1:3], tag = scene_id,
-                color = point_color, size = point_size)
-  
-  if (show_tags) {
-    show_poi_tags(pois, mesh, scene_tag = scene_id)
+  #rgl::points3d(pois[, 1:3], tag = scene_id,
+  #              color = point_color, size = point_size)
+  #  
+  #if (show_tags) {
+  #  show_poi_tags(pois, mesh, scene_tag = scene_id)
+  # Keep each POI independently removable after a refresh.
+  for (i in seq_len(nrow(pois))) {
+    poi_scene_tag <- paste0(scene_id, "/poi/", pois$Tag[i])
+    rgl::points3d(pois[i, 1:3], tag = poi_scene_tag,
+                  color = point_color[i], size = point_size)
+    if (show_tags) {
+      show_poi_tags(pois[i, ], mesh, scene_tag = poi_scene_tag)
+    }  
   }
-  
   invisible(pois)
 }
 
@@ -127,7 +191,7 @@ move_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
                      color = "red", size = NULL, window_size = NULL,
                      show_tags = NULL) {
   # Check the input first
-  .check_pois(pois)
+  pois <- .as_pois(pois)
   
   # Re-use scene attributes if no new ones requested
   scene_style <- attr(pois, "scene_style")
@@ -204,7 +268,7 @@ insert_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
                        color = "red", size = NULL, window_size = NULL,
                        show_tags = NULL) {
   # Validate input
-  .check_pois(pois)
+  pois <- .as_pois(pois)
   
   # Re-use scene parameters if no new ones requested
   scene_style <- attr(pois, "scene_style")
@@ -283,7 +347,7 @@ insert_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
 drop_poi_ids <- function(pois, ids, mesh = NULL, refresh_scene = FALSE) {
   
   # Verify the input
-  .check_pois(pois)
+  pois <- .as_pois(pois)
   
   if (refresh_scene && is.null(mesh)) {
     stop("'mesh' is required when 'refresh_scene = TRUE'.")
@@ -305,4 +369,3 @@ drop_poi_ids <- function(pois, ids, mesh = NULL, refresh_scene = FALSE) {
   
   return(pois)
 }
-

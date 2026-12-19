@@ -32,7 +32,7 @@ changed since the \code{\link[=mesh_mark_pois]{mesh_mark_pois()}} function was c
 }
 }
 \examples{
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 # Example usage:
 # Create a dataset with marked POIs
 mesh <- mesh_recenter(demoFlake2$mesh)$mesh
@@ -40,8 +40,7 @@ pois <- mesh_mark_pois(mesh)
 
 # Drop the last POI and update the 3D scene
 pois <- drop_poi(pois)
-}
-
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=mesh_mark_pois]{mesh_mark_pois()}} for interactive POI selection

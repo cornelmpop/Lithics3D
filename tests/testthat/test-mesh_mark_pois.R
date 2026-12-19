@@ -8,27 +8,83 @@ test_that("drop_poi works as expected", {
   res_valid  <- data.frame(x = c(-13.64775, -15.49624),
                            y = c(-19.9631397, -11.5839346),
                            z = c(1.998031, 5.475765),
-                           Tag = c(1, 2))
+                           Tag = c(1, 2), Uid = NA)
   
   expect_error(drop_poi(list(x = 1, y = 2, z = 3, Tag = 1)),
-               "Invalid input. 'pois' must be a non-empty data frame.")
+          "'pois' needs to be a data.frame-like object with at least 3 columns")
   expect_error(drop_poi(data.frame()),
                "Invalid input. 'pois' must be a non-empty data frame.")
   
-  
   pois_invalid <- data.frame(x = c(1), y = c(1), z = c(1), tag = c("A"))
-  
   expect_error(drop_poi(pois_invalid),
-               "Invalid input: Could not find a tag for the last POI.")
+               "'Tag' must contain consecutive values starting at 1.")
 
   # Should pass all checks except for an active 3D scene
   expect_error(drop_poi(pois_valid),
                "3D scene closed, modified, or out of sync with POI list.")
   
   # Bypass check for 3D scene to ensure output is valid.
-  expect_equal(drop_poi(pois_valid, tt_override = TRUE), res_valid)
+  expect_equal(structure(drop_poi(pois_valid, tt_override = TRUE),
+                         scene_id = NULL, rgl_device = NULL,
+                         scene_style = NULL),
+               res_valid)
 })
 
+# Tests to accompany new behaviour introduced with the switch to casting
+# with as_pois()
+test_that("drop_poi() removes the last POI from the data and the scene", {
+  withr::local_options(rgl.useNULL = TRUE)
+  withr::local_envvar(TESTTHAT = "true")
+  start <- data.frame(x = 0, y = 0, z = c(1, -1), Tag = 1:2)
+  pois <- mesh_mark_pois(demoSphere, start)
+  device_id <- attr(pois, "rgl_device")
+  on.exit(close3d(device_id))
+  
+  shape_count <- nrow(ids3d(type = "shapes"))
+  remaining_pois <- drop_poi(pois)
+  expect_equal(remaining_pois$Tag, 1)
+  expect_identical(nrow(ids3d(type = "shapes")), shape_count - 1L)
+})
+
+test_that("drop_poi() also removes the last POI's label", {
+  withr::local_options(rgl.useNULL = TRUE)
+  withr::local_envvar(TESTTHAT = "true")
+  start <- data.frame(x = 0, y = 0, z = c(1, -1), Tag = 1:2)
+  mesh <- Rvcg::vcgUpdateNormals(demoSphere)
+  pois <- mesh_mark_pois(mesh, start, show_tags = TRUE)
+  device_id <- attr(pois, "rgl_device")
+  on.exit(close3d(device_id))
+  
+  shape_count <- nrow(ids3d(type = "shapes"))
+  drop_poi(pois)
+  # Remove the point, connector and label.
+  expect_identical(nrow(ids3d(type = "shapes")), shape_count - 3L)
+})
+# END tests to accompany new behaviour introduced with the switch to casting
+# with as_pois()
+
+# b0025 - regression test agains Issue #25.
+test_that("drop_poi() removes the label of a POI just marked", {
+  on.exit(close3d(rgl.dev.list()))
+  withr::local_envvar(TESTTHAT = "false") # let the marking loop run
+  clicks <- list(c(0.5, 0.5, 0.5, 0.5)) # one click, then ESC
+  local_mocked_bindings(
+    rgl.select = function(...) {
+      if (length(clicks) == 0) return(NULL)
+      k <- clicks[[1]]; clicks <<- clicks[-1]; k
+    },
+    proj_poi = function(...) c(0, 0, -1), # the click lands at the bottom
+    .package = "Lithics3D"# needed once TESTTHAT is "false"
+  )
+
+  mesh <- Rvcg::vcgUpdateNormals(demoSphere) # labels need vertex normals
+  p <- mesh_mark_pois(mesh, data.frame(x = 0, y = 0, z = 1,
+                                       Tag = 1L), show_tags = TRUE)
+  expect_identical(nrow(p), 2L) # the click added a POI
+  n <- nrow(ids3d(type = "shapes"))
+  drop_poi(p)
+  expect_identical(nrow(ids3d(type = "shapes")), n - 3L) # point, stalk, label
+})
 
 test_that("mesh_mark_pois works as expected", {
 
@@ -42,10 +98,12 @@ test_that("mesh_mark_pois works as expected", {
   # Invalid - Input not a mesh:
   expect_error(mesh_mark_pois(mesh = data.frame()),
                "Invalid input. 'mesh' must be a mesh3d object.")
+  
   # Invalid - Wrong columns in pois input:
+  n_windows <- length(rgl.dev.list())
   expect_error(mesh_mark_pois(mesh = demoSphere,
-                              pois = data.frame(X=c(1), Y=c(1), Z=c(1))),
-               "Input POIs should be a previous output of this function")
+                              pois = data.frame(x=c(1), y=c(1))),
+               "at least 3 columns")
   
   # Valid - since running in a test environment, it should skip the loop
   # and return an empty data frame, leaving the scene open with nothing but
@@ -57,7 +115,8 @@ test_that("mesh_mark_pois works as expected", {
   expect_s3_class(res, "data.frame")
   expect_equal(nrow(res), 0)
 
-  # Valid - with input POIs, which should be returned unchanged since we
+  # Valid - with input POIs, which should be returned unchanged (apart from the
+  # empty Uid column) since we
   # are skipping the loop. Note that this also implicitly checks the documented
   # column names for the output
   # The following are valid POIs on the demoSphere object:
@@ -73,7 +132,7 @@ test_that("mesh_mark_pois works as expected", {
   # Remove the attributes for testing, since they are temporary
   expect_identical(structure(res, scene_id = NULL,
                              rgl_device = NULL, scene_style = NULL),
-                   pois_valid)
+                   cbind(pois_valid, Uid = NA))
   
   # b0035_p Ensure we can run with 1 POI without generating error:
   res <- mesh_mark_pois(mesh = demoSphere, pois = pois_valid[1, ])
@@ -87,7 +146,7 @@ test_that("mesh_mark_pois works as expected", {
   # Remove the attributes for testing, since they are temporary
   expect_identical(structure(res, scene_id = NULL,
                              rgl_device = NULL, scene_style = NULL),
-                   pois_valid[1, ])
+                   cbind(pois_valid[1, ], Uid = NA))
 })
 
 test_that("proj_poi works as expected", {
@@ -117,4 +176,132 @@ test_that("proj_poi works as expected", {
   expect_equal(nrow(proj_poi(as.matrix(ray), demoSurface)), 0)
 
 })
+
+# Tests to accompany new behaviour introduced with the switch to casting with
+# as_pois()
+test_that("mesh_mark_pois() casts its input", {
+  on.exit(close3d(rgl.dev.list()))
+  p <- mesh_mark_pois(demoSphere, matrix(c(0, 0, 1), ncol = 3))
+  expect_identical(names(p), c("x", "y", "z", "Tag", "Uid"))
+  q <- mesh_mark_pois(demoSphere, data.frame(x = 0, y = 0, z = 1, Tag = 1L,
+                                             Uid = NA, note = "tip"))
+  expect_identical(q$note, "tip")
+  expect_identical(names(mesh_mark_pois(demoSphere)), names(p))  # empty start
+})
+
+test_that("a set that isn't live gets its own window", {
+  on.exit(close3d(rgl.dev.list()))
+  other <- open3d()
+  p <- mesh_mark_pois(demoSphere, data.frame(x = 0, y = 0, z = 1, Tag = 1L))
+  expect_false(attr(p, "rgl_device") == other)
+  expect_true("triangles" %in% ids3d(type = "shapes")$type)  # mesh drawn
+  # A saved set whose device number now belongs to another window:
+  attr(p, "rgl_device") <- other
+  q <- mesh_mark_pois(demoSphere, p)
+  expect_false(attr(q, "rgl_device") == other)
+})
+
+test_that("a live set keeps its window and isn't drawn twice", {
+  on.exit(close3d(rgl.dev.list()))
+  p <- mesh_mark_pois(demoSphere, data.frame(x = 0, y = 0, z = 1, Tag = 1L))
+  n <- nrow(ids3d(type = "shapes"))
+  q <- mesh_mark_pois(demoSphere, p)
+  expect_identical(attr(q, "rgl_device"), attr(p, "rgl_device"))
+  expect_identical(nrow(ids3d(type = "shapes")), n)
+})
+
+test_that("an empty start marks in the window that's already open", {
+  on.exit(close3d(rgl.dev.list()))
+  w <- open3d()
+  p <- mesh_mark_pois(demoSphere)
+  expect_equal(unname(attr(p, "rgl_device")), unname(w))
+})
+
+test_that("a new POI gets NA in Uid and the user's columns", {
+  on.exit(close3d(rgl.dev.list()))
+  withr::local_envvar(TESTTHAT = "false")  # let the marking loop run
+  clicks <- list(c(0.5, 0.5, 0.5, 0.5))    # one click at the window centre
+  local_mocked_bindings(rgl.select = function(...) {
+    if (length(clicks) == 0) return(NULL)  # then ESC
+    k <- clicks[[1]]; clicks <<- clicks[-1]; k
+  }, .package = "Lithics3D")
+
+  p <- mesh_mark_pois(demoSphere, data.frame(x = 0, y = 0, z = 1, Tag = 1L,
+                                             Uid = NA, note = "tip"))
+  expect_equal(p$Tag, 1:2)
+  expect_true(is.na(p$Uid[2]))
+  expect_identical(p$note, c("tip", NA))
+})
+# END tests to accompany new behaviour introduced with the switch to casting
+# with as_pois()
+
+# Basic tests for the other POI editors:
+test_that("move_poi casts plain coordinates before selection", {
+  local_mocked_bindings(mesh_mark_pois = function(mesh, pois, ...) pois)
+  res <- move_poi(matrix(c(1, 2, 3), nrow = 1), id = 1, mesh = NULL)
+  expect_equal(lapply(res, identity),
+               list(x = 1, y = 2, z = 3, Tag = 1, Uid = NA))
+})
+
+test_that("insert_poi casts plain coordinates before selection", {
+  local_mocked_bindings(mesh_mark_pois = function(mesh, pois, ...) pois)
+  res <- insert_poi(matrix(c(1, 2, 3), nrow = 1), id = 1, mesh = NULL)
+  expect_equal(lapply(res, identity),
+               list(x = 1, y = 2, z = 3, Tag = 1, Uid = NA))
+})
+
+test_that("drop_poi_ids casts plain coordinates before deletion", {
+  res <- drop_poi_ids(matrix(1:6, nrow = 2, byrow = TRUE), ids = 1)
+  expect_equal(lapply(res, identity),
+               list(x = 4, y = 5, z = 6, Tag = 1, Uid = NA))
+})
+
+# Mock point selection/projection, but run the real marking and editing code
+test_that("moves and insertions preserve user columns", {
+  on.exit(close3d(rgl.dev.list()))
+  withr::local_envvar(TESTTHAT = "false")
+  local_mocked_bindings(
+    rgl.select = function(...) c(.5, .5, .5, .5),
+    proj_poi = function(...) c(0, 0, -1), .package = "Lithics3D")
+
+  p <- data.frame(x = 0, y = 0, z = 1, Tag = 1L, Uid = NA, note = "tip")
   
+  # Moving changes coordinates but keeps the existing row's metadata.
+  moved <- move_poi(p, 1, demoSphere)
+  expect_equal(as.numeric(moved[1, 1:3]), c(0, 0, -1))
+  expect_identical(moved$note, "tip")
+  
+  # Inserting before that row gives only the new row missing metadata.
+  inserted <- insert_poi(p, 1, demoSphere)
+  expect_equal(inserted$z, c(-1, 1))
+  expect_equal(inserted$Tag, 1:2)
+  expect_identical(inserted$note, c(NA_character_, "tip"))
+})
+
+test_that("deletions preserve user columns", {
+  p <- data.frame(x = 0, y = 0, z = c(1, -1), Tag = 1:2,
+                  Uid = NA, note = c("tip", "base"))
+  expect_identical(drop_poi(p, tt_override = TRUE)$note, "tip")
+  expect_identical(drop_poi_ids(p, 1)$note, "base")
+})
+
+test_that("marking and editing rebuild closed scenes in their own window", {
+  withr::local_envvar(TESTTHAT = "true")
+  on.exit(close3d(rgl.dev.list()))
+  p <- mesh_mark_pois(demoSphere, data.frame(x = 0, y = 0, z = 1))
+  close3d(attr(p, "rgl_device"))
+  other <- open3d()
+
+  for (edit in list(
+    function(p) mesh_mark_pois(demoSphere, p),
+    function(p) move_poi(p, 1, demoSphere),
+    function(p) insert_poi(p, 1, demoSphere))) {
+    set3d(other)
+    q <- edit(p)
+    # Recreate the mesh in a new window, leaving the unrelated one alone.
+    expect_true(attr(q, "rgl_device") %in% rgl.dev.list())
+    expect_false(attr(q, "rgl_device") == other)
+    expect_true("triangles" %in% ids3d(type = "shapes")$type)
+    close3d(attr(q, "rgl_device"))
+  }
+})

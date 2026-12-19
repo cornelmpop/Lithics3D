@@ -62,8 +62,8 @@ proj_poi <- function(ray, mesh) {
 #'
 #' @return A reduced data frame
 #'
-#' @examples
-#' \dontrun{
+#' @examplesIf interactive()
+
 #' # Example usage:
 #' # Create a dataset with marked POIs
 #' mesh <- mesh_recenter(demoFlake2$mesh)$mesh
@@ -71,48 +71,54 @@ proj_poi <- function(ray, mesh) {
 #'
 #' # Drop the last POI and update the 3D scene
 #' pois <- drop_poi(pois)
-#' }
 #'
 #' @keywords 3D landmark interactive
 #' @seealso [mesh_mark_pois()] for interactive POI selection
 #' @export
 drop_poi <- function(pois, tt_override = FALSE) {
 
-  if (!is.data.frame(pois) || nrow(pois) == 0) {
+  # Cast to ensure compliance with current POI specs.
+  pois <- .as_pois(pois)
+
+  if (nrow(pois) == 0) {
     stop("Invalid input. 'pois' must be a non-empty data frame.")
   }
 
   poi_tag <- pois[nrow(pois), "Tag"] # Get the tag of the last POI
-  if (is.null(poi_tag)) {
-    stop("Invalid input: Could not find a tag for the last POI.")
-  }
+  #if (is.null(poi_tag)) {
+  #  stop("Invalid input: Could not find a tag for the last POI.")
+  #}
 
   #if (cur3d() == 0 || !(length(tagged3d(tags = poi_tag)) == 1)) {
   #  if (tt_override == FALSE) {
   if (tt_override == FALSE) {
-    if (cur3d() == 0) {
+    #if (cur3d() == 0) {
+    rgl_device <- attr(pois, "rgl_device")
+    scene_id <- attr(pois, "scene_id")
+    if(length(rgl_device) != 1 || !rgl_device %in% rgl::rgl.dev.list() || length(scene_id) != 1) {
       stop("Error: 3D scene closed, modified, or out of sync with POI list.")
     }
 
-    # Find point objects with the expected tag:
+    rgl::set3d(rgl_device)
+    scene_tag <- paste0(scene_id, "/poi/", poi_tag)
+    # Find the last POI within its own layer and device:
     scene_ids <- ids3d(type = "shapes")
     point_ids <- scene_ids$id[scene_ids$type == "points"]
-    point_ids <- intersect(tagged3d(tags = poi_tag), point_ids)
+    point_ids <- intersect(tagged3d(tags = scene_tag), point_ids)
     
-    # Distinguish points with duplicate tags using their coordinates.
+    # Verify that the scene point still matches the supplied POI.
     poi_xyz <- as.numeric(pois[nrow(pois), c("x", "y", "z")])
     coord_matches <- logical(length(point_ids))
     for (i in seq_along(point_ids)) {
       point_xyz <- rgl.attrib(point_ids[i], "vertices")[1, 1:3]
-      coord_matches[i] <- isTRUE(all.equal(point_xyz, poi_xyz,
+      coord_matches[i] <- isTRUE(all.equal(unname(point_xyz), poi_xyz,
                                            tolerance = 1e-7))
     }
     point_ids <- point_ids[coord_matches]
-    
+
     if (length(point_ids) != 1) {
       stop("Error: 3D scene closed, modified, or out of sync with POI list.")
     }
-    point_id <- point_ids[[1]]
   }
 
   pois <- pois[-nrow(pois), ] # Drop last POI.
@@ -120,10 +126,7 @@ drop_poi <- function(pois, tt_override = FALSE) {
   # If not in a test environment, and we got this far, drop the tag and any
   # associated label and connector objs.
   if (tt_override == FALSE) {
-    scene_tag <- paste0("Lithics3D-poi-", point_id)
-    auxiliary_ids <- tagged3d(tags = scene_tag)
-    pop3d(id = c(point_id, auxiliary_ids))
-    #pop3d(id = tagged3d(tags = poi_tag)) # Remove POI from current 3D scene
+    pop3d(id = tagged3d(tags = scene_tag)) # Remove POI from current 3D scene
   }
 
   return(pois) # Return modified input
@@ -173,15 +176,60 @@ drop_poi <- function(pois, tt_override = FALSE) {
 #' @details
 #' This function uses the 'rgl' package to provide an interactive 3D environment
 #' for marking POIs. It requires an open RGL window to function properly. If no
-#' window is open, it plots the mesh and previously marked POIs, if any.
+#' window is open, it opens one to plot the mesh and previously marked
+#' POIs, if any.
 #'
 #' Users can mark new POIs by clicking on the mesh surface and hitting the ESC
 #' button on the keyboard when done (note: the RGL window should not be closed
 #' while the function is running). The marked POIs are displayed as colored
 #' markers, and their coordinates are stored in the returned data frame.
 #'
-#' @examples
-#' \dontrun{
+#' @section POI data:
+#' 
+#' Points of Interest (POIs), which may be homologous landmarks,
+#' semi-landmarks, or other surface points that are of analytical interest, are
+#' stored as NxM data.frame objects, with the first five (5) columns reserved
+#' and the rest (arbitrary number) available for general use.
+#' This data.frame object also has a set of extended attributes, which are
+#' set by an internal caster. These attributes, described below, allow the
+#' edit functions to work across multiple scenes.
+#'
+#' The reserved data.frame columns (first 5), which should not be reordered
+#' by users and whose names are re-set by the internal caster, are:
+#' 
+#' - `x`, `y`, `z` (cols 1 - 3): The coordinates of the POI, in mesh units.
+#'
+#' - `Tag` (col 4): The current order of the POIs, 1 to N. The `id` argument of
+#'   the editing function refers to the value stored in this column. Note that
+#'   operations that modify POI order, such as the `insert_poi()` and
+#'   `drop_poi_ids()` change the values in this column.
+#'
+#' - `Uid` (col 5): Reserved for internal permanent POI IDs. Do not modify.
+#'  
+#' The extended attributes should never be modified directly by users. As these
+#' are internal, they may change between releases, so the following list
+#' pertains only to the current version of this function:
+#' 
+#' - scene_id: A unique name for this POI set, with the name prefixed by
+#'   "Lithics3D-pois-". Needed to distinguish this POI set within an `rgl`
+#'   scene.
+#'   
+#' - rgl_device: An integer identifying the (`rgl`) window the set is currently
+#'   drawn in. This number only has meaning within a given R session.
+#'   
+#' - scene_style: A list of scene style attributes used for redrawing the
+#'   scenes with consistent properties. The values are:
+#'   
+#'   + prev_color: the colour of the previously marked POIs, or NA (default).
+#'     NA means a blue-to-red gradient by order, which is useful for
+#'     increasing the salience of ordering errors even when labels shown (i.e.,
+#'     when `show_tags` is set to TRUE).
+#'     
+#'   + size: the size of the drawn spheres that mark the POI position.
+#'   
+#'   + show_tags: logical value indicating whether tags should be displayed.
+#' 
+#' @examplesIf interactive()
 #' # Example usage:
 #' # Create a dataset with marked POIs
 #' mesh <- mesh_recenter(demoFlake2$mesh)$mesh # Ensure the mesh is centered
@@ -198,10 +246,9 @@ drop_poi <- function(pois, tt_override = FALSE) {
 #'
 #' # Close the 3D scene
 #' rgl::close3d()
-#' }
 #'
-#'
-#' @keywords 'digitization' '3D scanning' 'points of interest' 'interactive' 'rgl' 'mesh marking' 'POI tagging' 'mesh digitization' 'landmark capture' 'interactive 3D' 'mesh annotation' 'surface digitization'
+#' @concept landmark/semilandmark
+#' @keywords 'landmark' 'digitization' '3D scanning' 'points of interest' 'interactive' 'rgl' 'mesh marking' 'POI tagging' 'mesh digitization' 'landmark capture' 'interactive 3D' 'mesh annotation' 'surface digitization'
 #' @seealso [drop_poi()] for removing bad POIs; [show_poi_tags()] for displaying
 #' POI labels; [rgl::material3d()] for details on the prev_color, color, and
 #' size parameters.
@@ -211,7 +258,7 @@ mesh_mark_pois <- function(mesh, pois = data.frame(), button = "right",
                            window_size = NULL, show_tags = FALSE,
                            max_new_pois = Inf) {
 
-  poi_vnames <- c("x", "y", "z", "Tag")
+  #poi_vnames <- c("x", "y", "z", "Tag")
 
   # Validate max_new_pois:
   if (max_new_pois <= 0 ||
@@ -219,10 +266,12 @@ mesh_mark_pois <- function(mesh, pois = data.frame(), button = "right",
     stop("'max_new_pois' must be a positive whole number or Inf.")
   }
   
-  # Check input pois:
-  if (nrow(pois) > 0 && !identical(names(pois), poi_vnames)) {
-    stop("Input POIs should be a previous output of this function")
-  }
+  # Cast with as_pois to validate and set required attributes
+  pois <- .as_pois(pois)
+  ## Check input pois:
+  #if (nrow(pois) > 0 && !identical(names(pois), poi_vnames)) {
+  #  stop("Input POIs should be a previous output of this function")
+  #}
   # Check that the mesh is... a mesh.
   if (!inherits(mesh, "mesh3d")) {
     stop("Invalid input. 'mesh' must be a mesh3d object.")
@@ -231,7 +280,7 @@ mesh_mark_pois <- function(mesh, pois = data.frame(), button = "right",
   # Check the rgl device associated with the poi data:
   rgl_device <- attr(pois, "rgl_device")
   rebuild_scene <- FALSE
-  if (!is.null(rgl_device)) {
+  if (!is.null(rgl_device) && nrow(pois) > 0) {
     if (rgl_device %in% rgl.dev.list()) {
         set3d(rgl_device)
       } else {
@@ -243,9 +292,9 @@ mesh_mark_pois <- function(mesh, pois = data.frame(), button = "right",
   # belonging to this POI set:
   initial_n <- nrow(pois)
   scene_id <- attr(pois, "scene_id")
-  if (is.null(scene_id)) {
-    scene_id <- basename(tempfile("Lithics3D-pois-"))
-  }
+  #if (is.null(scene_id)) {
+  #  scene_id <- basename(tempfile("Lithics3D-pois-"))
+  #}
 
   # Set display size for previous POIs at 80% of POIs to be marked.
   ppoi_size <- round(size * 0.8)
@@ -281,13 +330,14 @@ mesh_mark_pois <- function(mesh, pois = data.frame(), button = "right",
       for (i in seq_len(nrow(pois))) {
         #point_id <- points3d(pois[i, 1:3], tag = pois[i, "Tag"],
         #                     color = poi_col[i], size = ppoi_size)
-        points3d(pois[i, 1:3], tag = scene_id,
+        poi_scene_tag <- paste0(scene_id, "/poi/", pois$Tag[i])
+        points3d(pois[i, 1:3], tag = poi_scene_tag,
                  color = poi_col[i], size = ppoi_size)
         
         # Add support for show_tags
         if (show_tags) {
           #scene_tag <- paste0("Lithics3D-poi-", point_id)
-          show_poi_tags(pois[i, ], mesh, scene_tag = scene_id)
+          show_poi_tags(pois[i, ], mesh, scene_tag = poi_scene_tag)
         }
       }
     }
@@ -324,17 +374,22 @@ mesh_mark_pois <- function(mesh, pois = data.frame(), button = "right",
     poi_coord <- proj_poi(ray, mesh)
 
     if (length(poi_coord) > 0) {
-      tag <- nrow(pois) + 1
+      tag <- nrow(pois) + 1L # Keep as integer
       #points3d(rbind(poi_coord, poi_coord), tag = tag,
-      points3d(matrix(poi_coord, nrow = 1), tag = scene_id,
+      poi_scene_tag <- paste0(scene_id, "/poi/", tag)
+      points3d(matrix(poi_coord, nrow = 1), tag = poi_scene_tag,
                col = color, size = size)
-      pois <- rbind(pois, c(poi_coord, tag))
-      names(pois) <- poi_vnames
+      ##pois <- rbind(pois, c(poi_coord, tag))
+      # as.list to keep poi_coord as double AND tag as int
+      pois[nrow(pois) + 1, 1:4] <- c(as.list(poi_coord), tag)
+       
+      # No longer needed because pois are now cast 
+      #names(pois) <- poi_vnames
       
       # Enable support for show_tags
       if (show_tags) {
         #scene_tag <- paste0("Lithics3D-poi-", point_id)
-        show_poi_tags(pois[nrow(pois), ], mesh, scene_tag = scene_id)
+        show_poi_tags(pois[nrow(pois), ], mesh, scene_tag = poi_scene_tag)
       }
       
       if (nrow(pois) - initial_n >= max_new_pois) {
@@ -348,9 +403,10 @@ mesh_mark_pois <- function(mesh, pois = data.frame(), button = "right",
     rm(poi_coord)
   }
 
-  if (nrow(pois) > 0) {
-    names(pois) <- poi_vnames
-  }
+  # No longer needed, since .as_pois ensures correctness above.
+  #if (nrow(pois) > 0) {
+  #  names(pois) <- poi_vnames
+  #}
 
   # Attach scene-specific attributes:
   attr(pois, "scene_id") <- scene_id

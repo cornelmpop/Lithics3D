@@ -60,15 +60,60 @@ mesh surface. The function returns a data frame containing the marked POIs.
 
 This function uses the 'rgl' package to provide an interactive 3D environment
 for marking POIs. It requires an open RGL window to function properly. If no
-window is open, it plots the mesh and previously marked POIs, if any.
+window is open, it opens one to plot the mesh and previously marked
+POIs, if any.
 
 Users can mark new POIs by clicking on the mesh surface and hitting the ESC
 button on the keyboard when done (note: the RGL window should not be closed
 while the function is running). The marked POIs are displayed as colored
 markers, and their coordinates are stored in the returned data frame.
 }
+\section{POI data}{
+
+
+Points of Interest (POIs), which may be homologous landmarks,
+semi-landmarks, or other surface points that are of analytical interest, are
+stored as NxM data.frame objects, with the first five (5) columns reserved
+and the rest (arbitrary number) available for general use.
+This data.frame object also has a set of extended attributes, which are
+set by an internal caster. These attributes, described below, allow the
+edit functions to work across multiple scenes.
+
+The reserved data.frame columns (first 5), which should not be reordered
+by users and whose names are re-set by the internal caster, are:
+\itemize{
+\item \code{x}, \code{y}, \code{z} (cols 1 - 3): The coordinates of the POI, in mesh units.
+\item \code{Tag} (col 4): The current order of the POIs, 1 to N. The \code{id} argument of
+the editing function refers to the value stored in this column. Note that
+operations that modify POI order, such as the \code{insert_poi()} and
+\code{drop_poi_ids()} change the values in this column.
+\item \code{Uid} (col 5): Reserved for internal permanent POI IDs. Do not modify.
+}
+
+The extended attributes should never be modified directly by users. As these
+are internal, they may change between releases, so the following list
+pertains only to the current version of this function:
+\itemize{
+\item scene_id: A unique name for this POI set, with the name prefixed by
+"Lithics3D-pois-". Needed to distinguish this POI set within an \code{rgl}
+scene.
+\item rgl_device: An integer identifying the (\code{rgl}) window the set is currently
+drawn in. This number only has meaning within a given R session.
+\item scene_style: A list of scene style attributes used for redrawing the
+scenes with consistent properties. The values are:
+\itemize{
+\item prev_color: the colour of the previously marked POIs, or NA (default).
+NA means a blue-to-red gradient by order, which is useful for
+increasing the salience of ordering errors even when labels shown (i.e.,
+when \code{show_tags} is set to TRUE).
+\item size: the size of the drawn spheres that mark the POI position.
+\item show_tags: logical value indicating whether tags should be displayed.
+}
+}
+}
+
 \examples{
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 # Example usage:
 # Create a dataset with marked POIs
 mesh <- mesh_recenter(demoFlake2$mesh)$mesh # Ensure the mesh is centered
@@ -85,21 +130,21 @@ pois <- mesh_mark_pois(mesh, pois)
 
 # Close the 3D scene
 rgl::close3d()
-}
-
-
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=drop_poi]{drop_poi()}} for removing bad POIs; \code{\link[=show_poi_tags]{show_poi_tags()}} for displaying
 POI labels; \code{\link[rgl:material3d]{rgl::material3d()}} for details on the prev_color, color, and
 size parameters.
 }
+\concept{landmark/semilandmark}
 \keyword{'3D}
 \keyword{'POI}
 \keyword{'digitization'}
 \keyword{'interactive}
 \keyword{'interactive'}
 \keyword{'landmark}
+\keyword{'landmark'}
 \keyword{'mesh}
 \keyword{'points}
 \keyword{'rgl'}
