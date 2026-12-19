@@ -167,8 +167,9 @@
 #' point.
 #' @param button,color,window_size Arguments passed directly to
 #' [mesh_mark_pois()].
-#' @param prev_color,size,show_tags Optional display arguments. If `NULL`, the
-#' existing POI display settings are retained.
+#' @param prev_color,size,show_tags Optional display arguments. If `NULL`,
+#'   the current display settings are used when the associated scene is still
+#'   open; otherwise, the defaults of [mesh_mark_pois()] are used.
 #' @return A data frame containing the updated POIs, with columns "x", "y",
 #' "z", and "Tag". If no new point is selected, `pois` data are returned
 #' unchanged.
@@ -243,8 +244,9 @@ move_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
 #' point.
 #' @param button,color,window_size Arguments passed directly to
 #' [mesh_mark_pois()].
-#' @param prev_color,size,show_tags Optional display arguments. If `NULL`, the
-#' existing POI display settings are retained.
+#' @param prev_color,size,show_tags Optional display arguments. If `NULL`,
+#'   the current display settings are used when the associated scene is still
+#'   open; otherwise, the defaults of [mesh_mark_pois()] are used.
 #'
 #' @return A data frame containing the updated POIs, with columns "x", "y",
 #' "z", and "Tag". If no new point is selected, `pois` data are returned
@@ -368,4 +370,56 @@ drop_poi_ids <- function(pois, ids, mesh = NULL, refresh_scene = FALSE) {
   }
   
   return(pois)
+}
+
+
+#' Show stored Points of Interest (POIs) on a mesh
+#'
+#' `r lifecycle::badge("experimental")`
+#'
+#' Displays previously recorded POIs on a mesh without entering interactive
+#' point selection mode. If the associated 3D scene is still available,
+#' it is updated; otherwise, a new scene is created.
+#'
+#' @inheritParams mesh_mark_pois mesh
+#' @param pois A data.frame-like object containing at least three columns
+#'   representing the X, Y, and Z coordinates of points of interest, in
+#'   mesh units. Any additional columns must conform to the POI data structure
+#'   described in [mesh_mark_pois()].
+#' @param show_tags Logical. If `TRUE`, display POI identifiers using
+#'   [show_poi_tags()]. If `FALSE`, hide them. If `NULL` (the default),
+#'   retain the current setting when the associated scene is still open;
+#'   otherwise, default to `FALSE`.
+#'
+#' @return The updated POI data frame, invisibly, including the attributes
+#'   associating it with the current 3D scene.
+#'   
+#' @seealso [mesh_mark_pois()], [move_poi()], [drop_poi_ids()], [insert_poi()]
+#'
+#' @examplesIf interactive()
+#' # Recenter the mesh and its saved POIs/landmarks
+#' res <- mesh_recenter(mesh = demoFlake2$mesh, coords = demoFlake2$lms)
+#' # Make sure normals are updated so tags can be shown
+#' mesh <- Rvcg::vcgUpdateNormals(res$mesh)
+#' pois <- mesh_show_pois(mesh = mesh, pois = res$coords, show_tags = TRUE)
+#'
+#' @export
+mesh_show_pois <- function(mesh, pois, show_tags = NULL) {
+  if (!inherits(mesh, "mesh3d")) {
+    stop("'mesh' must be a mesh3d object.")
+  }
+
+  pois <- .as_pois(pois)
+
+  if (!is.null(show_tags)) {
+    attr(pois, "scene_style")$show_tags <- show_tags
+  }
+
+  # Create a new scene only if the original is unavailable.
+  if (is.na(attr(pois, "rgl_device"))) {
+    attr(pois, "rgl_device") <- rgl::open3d()
+    rgl::shade3d(mesh, color = "green")
+  }
+
+  .refresh_poi_scene(pois, mesh)
 }

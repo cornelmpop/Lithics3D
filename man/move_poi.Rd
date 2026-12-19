@@ -29,8 +29,9 @@ point.}
 \item{button, color, window_size}{Arguments passed directly to
 \code{\link[=mesh_mark_pois]{mesh_mark_pois()}}.}
 
-\item{prev_color, size, show_tags}{Optional display arguments. If \code{NULL}, the
-existing POI display settings are retained.}
+\item{prev_color, size, show_tags}{Optional display arguments. If \code{NULL},
+the current display settings are used when the associated scene is still
+open; otherwise, the defaults of \code{\link[=mesh_mark_pois]{mesh_mark_pois()}} are used.}
 }
 \value{
 A data frame containing the updated POIs, with columns "x", "y",

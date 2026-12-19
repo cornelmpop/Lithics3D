@@ -7,6 +7,7 @@ New features:
 * mesh_tmap_plot: The function can now take the output of mesh_rasterize for higher-resolution thickness maps.
 * mesh_mark_pois: The function now takes an optional 'show_tags' argument to display POI tags, an optional 'max_new_pois' argument to specify the maximum number of new POIs to record, and keeps track of scene and RGL device id as attributes of the returned value.
 * move_poi, insert_poi, drop_poi_ids: Functions to modify POIs.
+* mesh_show_pois: A function for showing stored POIs on a mesh.
 
 Other changes:
 * Documentation enhancements to mesh_mark_pois() and drop_poi().
