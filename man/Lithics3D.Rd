@@ -3,11 +3,115 @@
 \name{Lithics3D}
 \alias{Lithics3D}
 \alias{Lithics3D-package}
-\title{A toolbox for 3D analysis of archaeological lithics}
+\title{Lithics3D overview and function index by topic}
 \description{
-A collection of functions for working with and analyzing 3D scans of
-archaeological lithics
+A collection of functions for working with and analyzing 3D scans.
+Developed primarily for archaeological lithic analysis, Lithics3D
+provides general-purpose tools for analyzing triangular meshes and
+performing geometric operations on 2D and 3D data.
 }
+\section{Core package functionality}{
+
+
+Lithics3D offers a range of functions that are grouped thematically
+below. Consult each section for an overview.
+\enumerate{
+\item \href{#landmarking}{Landmarking and semilandmarks}: Interactive recording,
+editing and visualization of landmarks and other points of interest on
+3D meshes, and generation of equidistant semilandmarks along surface
+curves useful for geometric morphometrics.
+\item \href{#angles}{Automatic edge angle measurements}: Automated measurement of
+edge angles on 3D meshes using independent methods, allowing measurements
+obtained at the same locations to be compared.
+\item \href{#meshseg}{Surface paths, curves mesh segmentation}: Compute shortest
+paths between points on a mesh, optionally favouring ridges or valleys,
+measure and resample curves, and segment meshes along closed paths.
+\item \href{#meshorient}{Orientation and alignment of 3D data}: Recenter and orient
+meshes and associated coordinates using reference vectors or principal
+component analysis of a contour. These functions are also helpful for
+reducing 3D problems to 2D.
+\item \href{#meshtmap}{Rasterization, thickness mapping and outline tracing}:
+Generate thickness maps and extract outlines from oriented meshes,
+providing the basis for automated measurements of artifact dimensions
+such as maximum length, midpoint width and thickness.
+\item \href{#meshmeasure}{Surface area and volume}: Compute mesh surface area and
+enclosed volume using double-precision arithmetic.
+\item \href{#meshgeom}{Ray tracing and mesh geometry}: Compute ray–mesh
+intersections for surface sampling and point projection, identify mesh
+intersections with planes and spheres, and extract triangle coordinates.
+\item \href{#gengeom}{General-purpose 2D and 3D geometry}: Perform general-purpose
+geometric calculations involving points, lines, curves, planes, polygons
+and spheres.
+}
+}
+
+\section{Landmarking, point-of-interest (POI) editing and semilandmarks}{
+
+\if{html}{\out{<a id="landmarking"></a>}}
+
+Functions for recording, editing and displaying landmarks and other
+points of interest (POIs):
+\itemize{
+\item \code{\link[=mesh_mark_pois]{mesh_mark_pois()}}: Record landmarks and other POIs interactively.
+\item \code{\link[=mesh_show_pois]{mesh_show_pois()}}: Display previously recorded POIs.
+\item \code{\link[=move_poi]{move_poi()}}: Reposition an existing POI.
+\item \code{\link[=insert_poi]{insert_poi()}}: Insert a POI at a specified position.
+\item \code{\link[=drop_poi]{drop_poi()}}: Remove the last POI.
+\item \code{\link[=drop_poi_ids]{drop_poi_ids()}}: Remove POIs by identifier.
+\item \code{\link[=show_poi_tags]{show_poi_tags()}}: Display POI labels.
+}
+
+Curve-based semilandmark generation
+\itemize{
+\item \code{\link[=sPathConnect]{sPathConnect()}}: Connect landmarks along the mesh surface.
+\item \code{\link[=pathResample]{pathResample()}}: Generate equally spaced points along a path/curve.
+}
+
+Preparation for patch-based semilandmark placement
+\itemize{
+\item \code{\link[=mesh_segment_by_path]{mesh_segment_by_path()}}: Segment meshes into individual surfaces for
+patch-based semilandmark placement.
+}
+}
+
+\section{Automatic edge angle measurements}{
+
+\if{html}{\out{<a id="angles"></a>}}
+
+Functions for automated measurement and visualization of edge angles on
+3D meshes
+\itemize{
+\item \code{\link[=edgeAngles]{edgeAngles()}}: Measure edge angles according to this package's internal
+algorithm.
+\item \code{\link[=edge_angles_yw]{edge_angles_yw()}}: Measure edge angles according to Yezzi-Woodley et
+al.'s (2021) algorithm.
+\item \code{\link[=edge_angles_vis2d]{edge_angles_vis2d()}}: Visualize output of \code{\link[=edgeAngles]{edgeAngles()}} in 2D.
+\item \code{\link[=edge_angles_vis3d]{edge_angles_vis3d()}}: Visualize output of \code{\link[=edgeAngles]{edgeAngles()}} in 3D.
+}
+}
+
+\section{Example datasets and worked examples}{
+
+
+Vignettes:
+\itemize{
+\item \href{../doc/Lithics3D.html}{Lithics3D feature overview}
+}
+
+Sample data:
+\itemize{
+\item \link{demoFlake1}: A sample flake scan (\code{demoFlake1$mesh}) and associated
+POIs (\code{demoFlake1$lms}).
+\item \link{demoFlake2}: Another sample flake scan with the same attributes.
+\item \link{demoSphere}: A simple synthetic sphere mesh.
+\item \link{demoSurface}: A simple open mesh surface.
+}
+}
+
 \author{
 Cornel M. Pop
 }
+\concept{angles}
+\concept{landmarks}
+\concept{points of interest}
+\concept{pois}

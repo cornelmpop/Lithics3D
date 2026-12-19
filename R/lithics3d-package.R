@@ -1,10 +1,69 @@
-#' A collection of functions for working with and analyzing 3D scans of
-#' archaeological lithics
+#' A collection of functions for working with and analyzing 3D scans.
+#' Developed primarily for archaeological lithic analysis, Lithics3D
+#' provides general-purpose tools for analyzing triangular meshes and
+#' performing geometric operations on 2D and 3D data.
 #' 
 #' @name Lithics3D
 #' @aliases Lithics3D-package
-#' @title A toolbox for 3D analysis of archaeological lithics
+#' @title Lithics3D overview and function index by topic
 #' @author Cornel M. Pop
+#'
+#' @section Core package functionality:
+#' 
+#' Lithics3D offers a range of functions that are grouped thematically
+#' below. Consult each section for an overview.
+#' 
+#' 1. [Landmarking and semilandmarks](#landmarking): Interactive recording,
+#'    editing and visualization of landmarks and other points of interest on
+#'    3D meshes, and generation of equidistant semilandmarks along surface
+#'    curves useful for geometric morphometrics.
+#'    
+#' 2. [Automatic edge angle measurements](#angles): Automated measurement of
+#'    edge angles on 3D meshes using independent methods, allowing measurements
+#'    obtained at the same locations to be compared.
+#'    
+#' 3. [Surface paths, curves mesh segmentation](#meshseg): Compute shortest
+#'    paths between points on a mesh, optionally favouring ridges or valleys,
+#'    measure and resample curves, and segment meshes along closed paths.
+#'    
+#' 4. [Orientation and alignment of 3D data](#meshorient): Recenter and orient
+#'    meshes and associated coordinates using reference vectors or principal
+#'    component analysis of a contour. These functions are also helpful for
+#'    reducing 3D problems to 2D.
+#' 
+#' 5. [Rasterization, thickness mapping and outline tracing](#meshtmap):
+#'    Generate thickness maps and extract outlines from oriented meshes,
+#'    providing the basis for automated measurements of artifact dimensions
+#'    such as maximum length, midpoint width and thickness.
+#'    
+#' 6. [Surface area and volume](#meshmeasure): Compute mesh surface area and
+#'    enclosed volume using double-precision arithmetic.
+#'
+#' 7. [Ray tracing and mesh geometry](#meshgeom): Compute ray–mesh
+#'    intersections for surface sampling and point projection, identify mesh
+#'    intersections with planes and spheres, and extract triangle coordinates.
+#'    
+#' 8. [General-purpose 2D and 3D geometry](#gengeom): Perform general-purpose
+#'    geometric calculations involving points, lines, curves, planes, polygons
+#'    and spheres.
+#' 
+#' @template pois_pkg
+#' @template edge_angles_pkg
+#' 
+#' @section Example datasets and worked examples:
+#' 
+#' Vignettes:
+#' 
+#' - [Lithics3D feature overview](../doc/Lithics3D.html)
+#' 
+#' Sample data:
+#' 
+#' - [demoFlake1]: A sample flake scan (`demoFlake1$mesh`) and associated
+#'   POIs (`demoFlake1$lms`).
+#' - [demoFlake2]: Another sample flake scan with the same attributes.
+#' - [demoSphere]: A simple synthetic sphere mesh.
+#' - [demoSurface]: A simple open mesh surface.
+#' 
 NULL
 
 ## usethis namespace: start
