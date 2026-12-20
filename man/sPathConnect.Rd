@@ -2,9 +2,18 @@
 % Please edit documentation in R/surf_shortestPath.R
 \name{sPathConnect}
 \alias{sPathConnect}
+\alias{path_connect}
 \title{Connect landmarks by the shortest geodesic path}
 \usage{
 sPathConnect(
+  coords,
+  mesh,
+  path.choice = "any",
+  closed = FALSE,
+  skip_winding_check = FALSE
+)
+
+path_connect(
   coords,
   mesh,
   path.choice = "any",
@@ -51,11 +60,12 @@ function. The following example assumes your mesh is called ply:
 
 ply <- vcgUniformRemesh(ply, voxelSize=median(vcgMeshres(ply)$edgelength))
 
-Note also that, internally, this function uses sPathQuerry and mapOnMesh, so
+Note also that, internally, this function uses \code{\link[=path_between_vertices]{path_between_vertices()}} and
+\code{\link[=coords_to_mesh]{coords_to_mesh()}}, so
 note that the input coordinates are not mapped onto the closest surface
 point, but to the nearest mesh vertex. This may lead to small
 discrepancies with input landmarks that are already mapped onto the mesh
-surface. See mapOnMesh documentation for more information.
+surface. See \code{\link[=coords_to_mesh]{coords_to_mesh()}} documentation for more information.
 
 Finally, note that this function can return duplicated vertex ID sequences
 (i.e. path tracks back on itself near input coordinates), which may cause
@@ -64,7 +74,7 @@ problems with, for example, geomorph::digit.curves
 \section{Related surface path, curve and mesh segmentation functions}{
 
 \itemize{
-\item \code{\link[=sPathConnect]{sPathConnect()}}: Connect ordered landmarks along the mesh surface
+\item \code{\link[=sPathConnect]{sPathConnect()}}: Connect ordered points along the mesh surface
 using successive calls to \code{\link[=sPathQuery]{sPathQuery()}}, optionally favouring
 ridges or valleys.
 \item \code{\link[=sPathQuery]{sPathQuery()}}: Compute the shortest path between two mesh vertices

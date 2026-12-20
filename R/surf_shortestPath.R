@@ -14,7 +14,8 @@
 #' @param mesh a mesh3d object
 #' @param check_winding An optional logical parameter defaulting to TRUE and
 #' specifying whether an outward mesh winding check should be performed. Useful
-#' for skipping the test on open meshes, so functions such as [sPathConnect()]
+#' for skipping the test on open meshes, so functions such as
+#' [path_connect()]
 #' can still run.
 #' @return A list containing a) "graph", an igraph object; b) "gVertices", a
 #' numeric vector of graph vertices; and c) "edge.curv", a numeric vector
@@ -23,8 +24,8 @@
 #' This is a very simple function which creates an igraph object from a mesh
 #' and computes edge weights on the basis of vertex curvature values. The only
 #' reason this has been implemented as a separate function is that it is cached,
-#' meaning that repeated calls on the same object (e.g. from sPathQuery) are
-#' fast. 
+#' meaning that repeated calls on the same object (e.g. from
+#' [path_between_vertices()]) are fast. 
 #' 
 #' Note also: RMS curvature is computed but not returned. A future version
 #' could attempt to combine both, or at least export both, as RMS may have
@@ -106,13 +107,13 @@ mesh_to_graph <- memoise::memoise(function(mesh, check_winding = TRUE) {
 #' 
 #' # Map some arbitrary coordinates onto the mesh surface
 #' coords_df<-data.frame(x=c(0,10,-3), y=c(0,10,3), z=c(5,10,10))
-#' targets<-mapOnMesh(coords_df, alignedMesh)
+#' targets<-coords_to_mesh(coords_df, alignedMesh)
 #' 
 #' # Get the vertex IDs of the mapped coordinates
 #' targetIDs <- targets$vertex
 #' 
 #' # Get vertices that form the path between the first two mapped coordinates
-#' pathVertices<-sPathQuery(targetIDs[1], targetIDs[2], alignedMesh)
+#' pathVertices<-path_between_vertices(targetIDs[1], targetIDs[2], alignedMesh)
 #' \dontrun{
 #' library(rgl)
 #' shade3d(alignedMesh, col="green")
@@ -122,7 +123,6 @@ mesh_to_graph <- memoise::memoise(function(mesh, check_winding = TRUE) {
 #' @section TODO: Write unit tests and change code to use only one algorithm
 #' @template mesh_seg
 #' @export
-
 sPathQuery <- function(sv_id, ev_id, mesh, path.choice="any",
                        skip_winding_check = FALSE){
 
@@ -166,6 +166,10 @@ sPathQuery <- function(sv_id, ev_id, mesh, path.choice="any",
   return(as.numeric(g_res$gVertices[s_path]))
 }
 
+#' @rdname sPathQuery
+#' @export
+path_between_vertices <- sPathQuery
+
 #' Connect landmarks by the shortest geodesic path
 #' @description Projects the given set of ordered coordinates onto the mesh and
 #' connects them following the shortest path (weighted or unweighted) along
@@ -187,11 +191,12 @@ sPathQuery <- function(sv_id, ev_id, mesh, path.choice="any",
 #' 
 #' ply <- vcgUniformRemesh(ply, voxelSize=median(vcgMeshres(ply)$edgelength))
 #' 
-#' Note also that, internally, this function uses sPathQuerry and mapOnMesh, so
+#' Note also that, internally, this function uses [path_between_vertices()] and
+#' [coords_to_mesh()], so
 #' note that the input coordinates are not mapped onto the closest surface
 #' point, but to the nearest mesh vertex. This may lead to small
 #' discrepancies with input landmarks that are already mapped onto the mesh
-#' surface. See mapOnMesh documentation for more information.
+#' surface. See [coords_to_mesh()] documentation for more information.
 #' 
 #' Finally, note that this function can return duplicated vertex ID sequences
 #' (i.e. path tracks back on itself near input coordinates), which may cause
@@ -219,3 +224,7 @@ sPathConnect <- function(coords, mesh, path.choice = "any", closed = FALSE,
   }
   return(m.path)
 }
+
+#' @rdname sPathConnect
+#' @export
+path_connect <- sPathConnect

@@ -2,9 +2,12 @@
 % Please edit documentation in R/edgeAngles.R
 \name{edgeAngles}
 \alias{edgeAngles}
+\alias{edge_angles_cp}
 \title{Compute edge angles}
 \usage{
 edgeAngles(mesh, c.lms, m.d)
+
+edge_angles_cp(mesh, c.lms, m.d)
 }
 \arguments{
 \item{mesh}{A clean mesh3d object}
@@ -101,12 +104,12 @@ and their locations in 3D.
 
 \examples{
 data(demoFlake2)
-e.curve = sPathConnect(demoFlake2$lms[1:4, ], demoFlake2$mesh,
+e.curve = path_connect(demoFlake2$lms[1:4, ], demoFlake2$mesh,
                        path.choice = "ridges")
 meshVertices<-data.frame(t(demoFlake2$mesh$vb))
 path.res <- pathResample(as.matrix(meshVertices[e.curve,1:3]), 30,
                          method = "npts")
-res = edgeAngles(demoFlake2$mesh, path.res, m.d = 3)
+res = edge_angles_cp(demoFlake2$mesh, path.res, m.d = 3)
 
 }
 \author{

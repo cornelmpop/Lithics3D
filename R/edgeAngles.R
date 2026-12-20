@@ -71,12 +71,12 @@
 #' algorithm, the points should be co-planar).
 #' @examples
 #' data(demoFlake2)
-#' e.curve = sPathConnect(demoFlake2$lms[1:4, ], demoFlake2$mesh,
+#' e.curve = path_connect(demoFlake2$lms[1:4, ], demoFlake2$mesh,
 #'                        path.choice = "ridges")
 #' meshVertices<-data.frame(t(demoFlake2$mesh$vb))
 #' path.res <- pathResample(as.matrix(meshVertices[e.curve,1:3]), 30,
 #'                          method = "npts")
-#' res = edgeAngles(demoFlake2$mesh, path.res, m.d = 3)
+#' res = edge_angles_cp(demoFlake2$mesh, path.res, m.d = 3)
 #'
 #' @template edge_angles
 #' 
@@ -129,3 +129,7 @@ edgeAngles <- function(mesh, c.lms, m.d) {
   }
   return(res)
 }
+
+#' @rdname edgeAngles
+#' @export
+edge_angles_cp <- edgeAngles

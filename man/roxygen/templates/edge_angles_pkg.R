@@ -6,8 +6,8 @@
 #' Functions for automated measurement and visualization of edge angles on
 #' 3D meshes
 #'
-#' * [edgeAngles()]: Measure edge angles according to this package's internal
-#'   algorithm.
+#' * [edgeAngles()] (alias [edge_angles_cp()]): Measure edge angles according
+#'   to this package's internal algorithm, developed by Cornel M. Pop.
 #'   
 #' * [edge_angles_yw()]: Measure edge angles according to Yezzi-Woodley et
 #'   al.'s (2021) algorithm.

@@ -11,7 +11,8 @@ mesh_to_graph(mesh, check_winding = TRUE)
 
 \item{check_winding}{An optional logical parameter defaulting to TRUE and
 specifying whether an outward mesh winding check should be performed. Useful
-for skipping the test on open meshes, so functions such as \code{\link[=sPathConnect]{sPathConnect()}}
+for skipping the test on open meshes, so functions such as
+\code{\link[=path_connect]{path_connect()}}
 can still run.}
 }
 \value{
@@ -29,8 +30,8 @@ shortest paths and other queries.
 This is a very simple function which creates an igraph object from a mesh
 and computes edge weights on the basis of vertex curvature values. The only
 reason this has been implemented as a separate function is that it is cached,
-meaning that repeated calls on the same object (e.g. from sPathQuery) are
-fast.
+meaning that repeated calls on the same object (e.g. from
+\code{\link[=path_between_vertices]{path_between_vertices()}}) are fast.
 
 Note also: RMS curvature is computed but not returned. A future version
 could attempt to combine both, or at least export both, as RMS may have
@@ -39,7 +40,7 @@ some advantages over the mean curvature in some cases.
 \section{Related surface path, curve and mesh segmentation functions}{
 
 \itemize{
-\item \code{\link[=sPathConnect]{sPathConnect()}}: Connect ordered landmarks along the mesh surface
+\item \code{\link[=sPathConnect]{sPathConnect()}}: Connect ordered points along the mesh surface
 using successive calls to \code{\link[=sPathQuery]{sPathQuery()}}, optionally favouring
 ridges or valleys.
 \item \code{\link[=sPathQuery]{sPathQuery()}}: Compute the shortest path between two mesh vertices

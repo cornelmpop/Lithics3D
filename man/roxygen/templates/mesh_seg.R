@@ -5,7 +5,7 @@
 #'
 #' @section Related surface path, curve and mesh segmentation functions:
 #'
-#' * [sPathConnect()]: Connect ordered landmarks along the mesh surface
+#' * [sPathConnect()]: Connect ordered points along the mesh surface
 #'   using successive calls to [sPathQuery()], optionally favouring
 #'   ridges or valleys.
 #'   

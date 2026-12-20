@@ -63,7 +63,8 @@ points of interest (POIs):
 
 Curve-based semilandmark generation
 \itemize{
-\item \code{\link[=sPathConnect]{sPathConnect()}}: Connect landmarks along the mesh surface.
+\item \code{\link[=sPathConnect]{sPathConnect()}} (alias \code{\link[=path_connect]{path_connect()}}): Connect ordered points along
+the mesh surface to define a curve for semilandmark placement.
 \item \code{\link[=trace_outline]{trace_outline()}}: Extract a closed, clockwise 2D outline for
 semilandmark placement.
 \item \code{\link[=pathResample]{pathResample()}}: Generate equally spaced points along a path/curve.
@@ -83,8 +84,8 @@ patch-based semilandmark placement.
 Functions for automated measurement and visualization of edge angles on
 3D meshes
 \itemize{
-\item \code{\link[=edgeAngles]{edgeAngles()}}: Measure edge angles according to this package's internal
-algorithm.
+\item \code{\link[=edgeAngles]{edgeAngles()}} (alias \code{\link[=edge_angles_cp]{edge_angles_cp()}}): Measure edge angles according
+to this package's internal algorithm, developed by Cornel M. Pop.
 \item \code{\link[=edge_angles_yw]{edge_angles_yw()}}: Measure edge angles according to Yezzi-Woodley et
 al.'s (2021) algorithm.
 \item \code{\link[=edge_angles_vis2d]{edge_angles_vis2d()}}: Visualize output of \code{\link[=edgeAngles]{edgeAngles()}} in 2D.
@@ -98,10 +99,12 @@ al.'s (2021) algorithm.
 
 Surface paths:
 \itemize{
-\item \code{\link[=sPathConnect]{sPathConnect()}}: Connect ordered landmarks along the mesh surface,
-optionally favouring ridges or valleys.
-\item \code{\link[=sPathQuery]{sPathQuery()}}: Compute the shortest path between two mesh vertices.
-\item \code{\link[=mapOnMesh]{mapOnMesh()}}: Map coordinates onto their nearest mesh vertices.
+\item \code{\link[=sPathConnect]{sPathConnect()}} (alias \code{\link[=path_connect]{path_connect()}}): Connect ordered points along
+the mesh surface, optionally favouring ridges or valleys.
+\item \code{\link[=sPathQuery]{sPathQuery()}} (alias \code{\link[=path_between_vertices]{path_between_vertices()}}): Compute the shortest
+path between two mesh vertices.
+\item \code{\link[=mapOnMesh]{mapOnMesh()}} (alias \code{\link[=coords_to_mesh]{coords_to_mesh()}}): Map coordinates onto their
+nearest mesh vertices.
 \item \code{\link[=mesh_to_graph]{mesh_to_graph()}}: Convert a triangular mesh into an undirected
 graph for shortest-path and other graph-based queries, caching the
 result to significantly accelerate repeated queries.
@@ -188,9 +191,9 @@ Measuring thickness and locating landmarks:
 to measure thickness at selected positions and in chosen directions.
 \item \code{\link[=poi_proj]{poi_proj()}}: Project a selected point onto a mesh surface, e.g.,
 when recording landmarks interactively.
-\item \code{\link[=mapOnMesh]{mapOnMesh()}}: Match recorded landmarks or other POIs to the nearest mesh
-vertices. Useful, for example, in tracing paths along an artifact's
-surface.
+\item \code{\link[=mapOnMesh]{mapOnMesh()}} (alias \code{\link[=coords_to_mesh]{coords_to_mesh()}}): Match recorded landmarks or
+other POIs to the nearest mesh vertices. Useful, for example, in tracing
+paths along an artifact's surface.
 }
 
 Cross-sections and edge angles:

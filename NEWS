@@ -1,6 +1,7 @@
 Lithics3D v0.6.0 (Release date: 2026-12-24)
 
 New features:
+
 * mesh_rasterize: A function to rasterize an oriented triangular mesh
 * trace_outline: A function to trace the outline of a raster-like object, producing a closed curve with ordered coordinates
 * show_poi_tags: A function to show POI identifiers/tags on a mesh
@@ -8,6 +9,12 @@ New features:
 * mesh_mark_pois: The function now takes an optional 'show_tags' argument to display POI tags, an optional 'max_new_pois' argument to specify the maximum number of new POIs to record, and keeps track of scene and RGL device id as attributes of the returned value.
 * move_poi, insert_poi, drop_poi_ids: Functions to modify POIs.
 * mesh_show_pois: A function for showing stored POIs on a mesh.
+* Added permanent aliases for four functions. Both names remain available
+  without deprecation warnings.
+  - edge_angles_cp() for edgeAngles()
+  - coords_to_mesh() for mapOnMesh()
+  - path_connect() for sPathConnect()
+  - path_between_vertices() for sPathQuery()
 
 Other changes:
 

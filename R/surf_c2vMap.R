@@ -20,7 +20,7 @@
 #' alignedMesh<-pcAlign(demoFlake1$mesh)
 #' # Note that the first coordinate is "inside" the object
 #' coords<-data.frame(x=c(0,10,-3), y=c(0,10,3), z=c(5,10,10))
-#' targets<-mapOnMesh(coords, alignedMesh)
+#' targets<-coords_to_mesh(coords, alignedMesh)
 #' 
 #' require(rgl)
 #' shade3d(alignedMesh, col="green")
@@ -45,3 +45,7 @@ mapOnMesh <- function(coords, mesh){
   vertices$vertex <- nearest
   return(vertices)
 }
+
+#' @rdname mapOnMesh
+#' @export
+coords_to_mesh <- mapOnMesh

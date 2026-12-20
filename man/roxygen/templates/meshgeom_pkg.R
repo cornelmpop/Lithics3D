@@ -13,9 +13,9 @@
 #' * [poi_proj()]: Project a selected point onto a mesh surface, e.g.,
 #'   when recording landmarks interactively.
 #'
-#' * [mapOnMesh()]: Match recorded landmarks or other POIs to the nearest mesh
-#'   vertices. Useful, for example, in tracing paths along an artifact's
-#'   surface.
+#' * [mapOnMesh()] (alias [coords_to_mesh()]): Match recorded landmarks or
+#'   other POIs to the nearest mesh vertices. Useful, for example, in tracing
+#'   paths along an artifact's surface.
 #'
 #' Cross-sections and edge angles:
 #'

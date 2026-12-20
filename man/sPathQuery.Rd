@@ -2,9 +2,18 @@
 % Please edit documentation in R/surf_shortestPath.R
 \name{sPathQuery}
 \alias{sPathQuery}
+\alias{path_between_vertices}
 \title{Computes shortest geodesic path between two mesh vertices}
 \usage{
 sPathQuery(sv_id, ev_id, mesh, path.choice = "any", skip_winding_check = FALSE)
+
+path_between_vertices(
+  sv_id,
+  ev_id,
+  mesh,
+  path.choice = "any",
+  skip_winding_check = FALSE
+)
 }
 \arguments{
 \item{sv_id}{numeric ID of the "from" vertex, corresponding to the row number
@@ -64,7 +73,7 @@ of calls
 \section{Related surface path, curve and mesh segmentation functions}{
 
 \itemize{
-\item \code{\link[=sPathConnect]{sPathConnect()}}: Connect ordered landmarks along the mesh surface
+\item \code{\link[=sPathConnect]{sPathConnect()}}: Connect ordered points along the mesh surface
 using successive calls to \code{\link[=sPathQuery]{sPathQuery()}}, optionally favouring
 ridges or valleys.
 \item \code{\link[=sPathQuery]{sPathQuery()}}: Compute the shortest path between two mesh vertices
@@ -90,13 +99,13 @@ meshVertices<-data.frame(t(alignedMesh$vb))
 
 # Map some arbitrary coordinates onto the mesh surface
 coords_df<-data.frame(x=c(0,10,-3), y=c(0,10,3), z=c(5,10,10))
-targets<-mapOnMesh(coords_df, alignedMesh)
+targets<-coords_to_mesh(coords_df, alignedMesh)
 
 # Get the vertex IDs of the mapped coordinates
 targetIDs <- targets$vertex
 
 # Get vertices that form the path between the first two mapped coordinates
-pathVertices<-sPathQuery(targetIDs[1], targetIDs[2], alignedMesh)
+pathVertices<-path_between_vertices(targetIDs[1], targetIDs[2], alignedMesh)
 \dontrun{
 library(rgl)
 shade3d(alignedMesh, col="green")

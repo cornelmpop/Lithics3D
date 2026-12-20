@@ -8,12 +8,14 @@
 #'
 #' Surface paths:
 #' 
-#' * [sPathConnect()]: Connect ordered landmarks along the mesh surface,
-#'   optionally favouring ridges or valleys.
+#' * [sPathConnect()] (alias [path_connect()]): Connect ordered points along
+#'   the mesh surface, optionally favouring ridges or valleys.
 #'   
-#' * [sPathQuery()]: Compute the shortest path between two mesh vertices.
+#' * [sPathQuery()] (alias [path_between_vertices()]): Compute the shortest
+#'   path between two mesh vertices.
 #' 
-#' * [mapOnMesh()]: Map coordinates onto their nearest mesh vertices.
+#' * [mapOnMesh()] (alias [coords_to_mesh()]): Map coordinates onto their
+#'   nearest mesh vertices.
 #' 
 #' * [mesh_to_graph()]: Convert a triangular mesh into an undirected
 #'   graph for shortest-path and other graph-based queries, caching the

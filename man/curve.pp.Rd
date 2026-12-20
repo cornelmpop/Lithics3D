@@ -76,7 +76,7 @@ historical reasons. I am not sure it ever makes sense to use it.
 \section{Related surface path, curve and mesh segmentation functions}{
 
 \itemize{
-\item \code{\link[=sPathConnect]{sPathConnect()}}: Connect ordered landmarks along the mesh surface
+\item \code{\link[=sPathConnect]{sPathConnect()}}: Connect ordered points along the mesh surface
 using successive calls to \code{\link[=sPathQuery]{sPathQuery()}}, optionally favouring
 ridges or valleys.
 \item \code{\link[=sPathQuery]{sPathQuery()}}: Compute the shortest path between two mesh vertices

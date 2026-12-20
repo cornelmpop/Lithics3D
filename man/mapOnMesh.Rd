@@ -2,9 +2,12 @@
 % Please edit documentation in R/surf_c2vMap.R
 \name{mapOnMesh}
 \alias{mapOnMesh}
+\alias{coords_to_mesh}
 \title{Map coordinates onto a target mesh surface (nearest mesh vertex)}
 \usage{
 mapOnMesh(coords, mesh)
+
+coords_to_mesh(coords, mesh)
 }
 \arguments{
 \item{coords}{a data.frame-like object with 3D coordinates (1 per row). Only
@@ -29,7 +32,7 @@ closest point on the mesh surface (e.g. shortest distance to a mesh face)
 \section{Related surface path, curve and mesh segmentation functions}{
 
 \itemize{
-\item \code{\link[=sPathConnect]{sPathConnect()}}: Connect ordered landmarks along the mesh surface
+\item \code{\link[=sPathConnect]{sPathConnect()}}: Connect ordered points along the mesh surface
 using successive calls to \code{\link[=sPathQuery]{sPathQuery()}}, optionally favouring
 ridges or valleys.
 \item \code{\link[=sPathQuery]{sPathQuery()}}: Compute the shortest path between two mesh vertices
@@ -53,7 +56,7 @@ data(demoFlake1)
 alignedMesh<-pcAlign(demoFlake1$mesh)
 # Note that the first coordinate is "inside" the object
 coords<-data.frame(x=c(0,10,-3), y=c(0,10,3), z=c(5,10,10))
-targets<-mapOnMesh(coords, alignedMesh)
+targets<-coords_to_mesh(coords, alignedMesh)
 
 require(rgl)
 shade3d(alignedMesh, col="green")
