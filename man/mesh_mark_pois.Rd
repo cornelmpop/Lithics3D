@@ -46,8 +46,9 @@ pixels: \code{c(left, top, right, bottom)}.}
 Defaults to \code{Inf}.}
 }
 \value{
-A data frame containing the marked POIs with columns "x", "y", "z",
-and "Tag".
+A data frame with columns \code{x}, \code{y}, \code{z}, \code{Tag} and \code{Uid}, followed
+by any user-defined columns in \code{pois}. New POIs have \code{NA} in \code{Uid} and
+any user-defined columns.
 }
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}

@@ -19,8 +19,8 @@ when its associated RGL device is open. If \code{FALSE}, the default,
 modify only the POI data.}
 }
 \value{
-A data frame containing the remaining POIs, with columns "x", "y",
-"z", and "Tag".
+A data frame containing the remaining POIs in their original
+order. Each remaining POI retains its \code{Uid} and any user-defined values.
 }
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}

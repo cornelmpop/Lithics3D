@@ -33,8 +33,8 @@ the current display settings are used when the associated scene is still
 open; otherwise, the defaults of \code{\link[=mesh_mark_pois]{mesh_mark_pois()}} are used.}
 }
 \value{
-A data frame containing the updated POIs, with columns "x", "y",
-"z", and "Tag". If no new point is selected, \code{pois} data are returned
+The updated POI data frame. The new POI has \code{NA} in \code{Uid} and
+any user-defined columns. If no point is selected, the POI data are
 unchanged.
 }
 \description{

@@ -170,9 +170,10 @@
 #' @param prev_color,size,show_tags Optional display arguments. If `NULL`,
 #'   the current display settings are used when the associated scene is still
 #'   open; otherwise, the defaults of [mesh_mark_pois()] are used.
-#' @return A data frame containing the updated POIs, with columns "x", "y",
-#' "z", and "Tag". If no new point is selected, `pois` data are returned
-#' unchanged.
+#'
+#' @return The updated POI data frame. Only the selected POI's coordinates
+#' change. Its `Tag`, `Uid` and any user-defined values are preserved.
+#' If no point is selected, the POI data are unchanged.
 #'
 #' @details
 #' Only the scene objects belonging to this POI set are redrawn. Other objects
@@ -266,8 +267,8 @@ move_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
 #'   the current display settings are used when the associated scene is still
 #'   open; otherwise, the defaults of [mesh_mark_pois()] are used.
 #'
-#' @return A data frame containing the updated POIs, with columns "x", "y",
-#' "z", and "Tag". If no new point is selected, `pois` data are returned
+#' @return The updated POI data frame. The new POI has `NA` in `Uid` and
+#' any user-defined columns. If no point is selected, the POI data are
 #' unchanged.
 #'
 #' @details
@@ -362,8 +363,8 @@ insert_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
 #' when its associated RGL device is open. If `FALSE`, the default,
 #' modify only the POI data.
 #'
-#' @return A data frame containing the remaining POIs, with columns "x", "y",
-#' "z", and "Tag".
+#' @return A data frame containing the remaining POIs in their original
+#' order. Each remaining POI retains its `Uid` and any user-defined values.
 #'
 #' @details
 #' Refreshing with `refresh_scene = TRUE` redraws only the objects belonging to

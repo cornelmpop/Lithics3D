@@ -34,9 +34,9 @@ the current display settings are used when the associated scene is still
 open; otherwise, the defaults of \code{\link[=mesh_mark_pois]{mesh_mark_pois()}} are used.}
 }
 \value{
-A data frame containing the updated POIs, with columns "x", "y",
-"z", and "Tag". If no new point is selected, \code{pois} data are returned
-unchanged.
+The updated POI data frame. Only the selected POI's coordinates
+change. Its \code{Tag}, \code{Uid} and any user-defined values are preserved.
+If no point is selected, the POI data are unchanged.
 }
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}

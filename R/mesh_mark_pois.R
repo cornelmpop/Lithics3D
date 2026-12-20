@@ -209,8 +209,9 @@ poi_drop_last <- function(pois) {
 #' @param max_new_pois Maximum number of new POIs to record before returning.
 #' Defaults to `Inf`.
 #'
-#' @return A data frame containing the marked POIs with columns "x", "y", "z",
-#' and "Tag".
+#' @return A data frame with columns `x`, `y`, `z`, `Tag` and `Uid`, followed
+#' by any user-defined columns in `pois`. New POIs have `NA` in `Uid` and
+#' any user-defined columns.
 #'
 #' @details
 #' This function uses the 'rgl' package to provide an interactive 3D environment

@@ -11,6 +11,9 @@ New features:
 
 Other changes:
 
+* Clarified the return values of mesh_mark_pois(), poi_move(),
+  poi_insert() and poi_drop(), including the handling of Uid
+  and user-defined columns.
 * Renamed several POI functions to group them together in the package
   index and facilitate discovery:
   - drop_poi() to poi_drop_last()
