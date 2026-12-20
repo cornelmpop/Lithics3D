@@ -61,6 +61,19 @@ ypos columns centered on (x = 0, y = 0) and normalized to a maximum
 distance of 1 from the origin (i.e., x = 0, y = 0).
 }
 }
+\section{Related thickness mapping and outline tracing functions}{
+
+\itemize{
+\item \code{\link[=mesh_rasterize]{mesh_rasterize()}}: Generate binary masks, thickness maps or depth
+maps from oriented meshes at a user-specified resolution.
+\item \code{\link[=mesh_tmap]{mesh_tmap()}}: Estimate thickness distributions across oriented
+meshes using a grid resolution adapted to vertex density.
+\item \code{\link[=mesh_tmap_plot]{mesh_tmap_plot()}}: Visualize thickness maps.
+\item \code{\link[=trace_outline]{trace_outline()}}: Extract a closed, clockwise outline from a
+rasterized mesh, thickness map or binary mask.
+}
+}
+
 \examples{
 data(demoFlake1)
 
@@ -75,9 +88,10 @@ head(tm$tmap) # Cell locations and thickness estimates
 }
 \seealso{
 \itemize{
-\item \code{\link[=mesh_tmap_plot]{mesh_tmap_plot()}} for a plotting function.
-\item \code{\link[=mesh_rasterize]{mesh_rasterize()}} for an exact but computationally more expensive
-alternative, when using \code{thickness = TRUE}.
 \item \code{\link[=addGridInfo]{addGridInfo()}} for details on grid indexing.
 }
 }
+\concept{depth mapping}
+\concept{outline tracing}
+\concept{rasterization}
+\concept{thickness mapping}

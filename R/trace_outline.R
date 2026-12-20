@@ -218,7 +218,7 @@
 #' coordinates form a closed path (an isolated occupied cell produces a one-row
 #' result)
 #'
-#' @seealso [mesh_tmap()] [mesh_rasterize()]
+#' @template rasterize
 #' @export
 trace_outline <- function(object) {
 

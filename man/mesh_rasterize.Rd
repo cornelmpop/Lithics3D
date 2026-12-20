@@ -82,6 +82,19 @@ passing the mesh to this function, as this function simply ignores the 4th
 row.
 }
 }
+\section{Related thickness mapping and outline tracing functions}{
+
+\itemize{
+\item \code{\link[=mesh_rasterize]{mesh_rasterize()}}: Generate binary masks, thickness maps or depth
+maps from oriented meshes at a user-specified resolution.
+\item \code{\link[=mesh_tmap]{mesh_tmap()}}: Estimate thickness distributions across oriented
+meshes using a grid resolution adapted to vertex density.
+\item \code{\link[=mesh_tmap_plot]{mesh_tmap_plot()}}: Visualize thickness maps.
+\item \code{\link[=trace_outline]{trace_outline()}}: Extract a closed, clockwise outline from a
+rasterized mesh, thickness map or binary mask.
+}
+}
+
 \examples{
 library(ggplot2)
 # Generate a binary mask for the demoSphere mesh and plot the result
@@ -104,6 +117,7 @@ ggplot(plot_data, aes(x = xpos, y = ypos, fill = thickness)) +
        geom_raster() + coord_fixed()
 
 }
-\seealso{
-\code{\link[=mesh_tmap]{mesh_tmap()}} \code{\link[=mesh_tmap_plot]{mesh_tmap_plot()}} \code{\link[=trace_outline]{trace_outline()}}
-}
+\concept{depth mapping}
+\concept{outline tracing}
+\concept{rasterization}
+\concept{thickness mapping}

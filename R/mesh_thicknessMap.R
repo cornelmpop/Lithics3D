@@ -59,11 +59,9 @@
 #'
 #' tm$res # Final grid-cell width
 #' head(tm$tmap) # Cell locations and thickness estimates
+#' @template rasterize
 #' @seealso
-#' - [mesh_tmap_plot()] for a plotting function.
-#' - [mesh_rasterize()] for an exact but computationally more expensive
-#'   alternative, when using `thickness = TRUE`.
-#' - [addGridInfo()] for details on grid indexing.
+#' * [addGridInfo()] for details on grid indexing.
 #' @export
 mesh_tmap <- function(mesh.o, base.res, ld.cutoff) {
 
@@ -157,6 +155,7 @@ mesh_tmap <- function(mesh.o, base.res, ld.cutoff) {
 #' mesh_tmap_plot(raster, font_size = 12, x.label = "x-axis",
 #'                y.label = "y-axis",
 #'                annot = paste("res:", round(raster$res, 2)))
+#' @template rasterize
 #' @export
 mesh_tmap_plot <- function(tmap, font_size,
                            y.label = "PC2 (mm)",

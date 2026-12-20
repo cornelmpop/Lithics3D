@@ -51,6 +51,7 @@
 #' @template edge_angles_pkg
 #' @template mesh_seg_pkg
 #' @template orient_pkg
+#' @template rasterize_pkg
 #'
 #' @section Example datasets and worked examples:
 #' 

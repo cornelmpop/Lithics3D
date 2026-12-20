@@ -47,6 +47,19 @@ they are drawn as filled cells, with NA and NaN cells being omitted.
 Colour scales are fitted independently for each plot, so identical colours
 can indicate different thicknesses across different plots.
 }
+\section{Related thickness mapping and outline tracing functions}{
+
+\itemize{
+\item \code{\link[=mesh_rasterize]{mesh_rasterize()}}: Generate binary masks, thickness maps or depth
+maps from oriented meshes at a user-specified resolution.
+\item \code{\link[=mesh_tmap]{mesh_tmap()}}: Estimate thickness distributions across oriented
+meshes using a grid resolution adapted to vertex density.
+\item \code{\link[=mesh_tmap_plot]{mesh_tmap_plot()}}: Visualize thickness maps.
+\item \code{\link[=trace_outline]{trace_outline()}}: Extract a closed, clockwise outline from a
+rasterized mesh, thickness map or binary mask.
+}
+}
+
 \examples{
 # Plot the data frame produced by mesh_tmap()
 tmap <- mesh_tmap(demoSphere, base.res = 1, ld.cutoff = 0.2)
@@ -63,3 +76,7 @@ mesh_tmap_plot(raster, font_size = 12, x.label = "x-axis",
 \author{
 Cornel M. Pop
 }
+\concept{depth mapping}
+\concept{outline tracing}
+\concept{rasterization}
+\concept{thickness mapping}

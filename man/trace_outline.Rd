@@ -47,6 +47,19 @@ object.
 \item interior holes or additional objects are not traced
 }
 }
+\section{Related thickness mapping and outline tracing functions}{
+
+\itemize{
+\item \code{\link[=mesh_rasterize]{mesh_rasterize()}}: Generate binary masks, thickness maps or depth
+maps from oriented meshes at a user-specified resolution.
+\item \code{\link[=mesh_tmap]{mesh_tmap()}}: Estimate thickness distributions across oriented
+meshes using a grid resolution adapted to vertex density.
+\item \code{\link[=mesh_tmap_plot]{mesh_tmap_plot()}}: Visualize thickness maps.
+\item \code{\link[=trace_outline]{trace_outline()}}: Extract a closed, clockwise outline from a
+rasterized mesh, thickness map or binary mask.
+}
+}
+
 \examples{
 # Example 1 - plot based on a thickness map:
 data(demoFlake1)
@@ -90,6 +103,7 @@ image(x = 0:(ncol(mask) - 1), y = 0:(nrow(mask) - 1), z = t(mask),
 lines(res$xpos, res$ypos, col = "red", lwd = 2)
 
 }
-\seealso{
-\code{\link[=mesh_tmap]{mesh_tmap()}} \code{\link[=mesh_rasterize]{mesh_rasterize()}}
-}
+\concept{depth mapping}
+\concept{outline tracing}
+\concept{rasterization}
+\concept{thickness mapping}

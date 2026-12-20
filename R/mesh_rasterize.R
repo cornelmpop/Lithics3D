@@ -43,7 +43,7 @@
 #' with watertight meshes, and with non-watertight meshes you may get strange
 #' values for raster cells where only one surface is visible.
 #'
-#' @seealso [mesh_tmap()] [mesh_tmap_plot()] [trace_outline()]
+#' @template rasterize
 #' @examples
 #' library(ggplot2)
 #' # Generate a binary mask for the demoSphere mesh and plot the result
