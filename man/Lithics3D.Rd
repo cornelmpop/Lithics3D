@@ -168,6 +168,16 @@ morphometrics and automated measurement of artifact dimensions.
 }
 }
 
+\section{Surface area and volume}{
+
+\if{html}{\out{<a id="meshmeasure"></a>}}
+\itemize{
+\item \code{\link[=mesh_area]{mesh_area()}}: Measure the surface area of an open or closed triangular
+mesh, such as an isolated flake surface or an entire artifact.
+\item \code{\link[=mesh_volume]{mesh_volume()}}: Measure the volume enclosed by a closed triangular mesh.
+}
+}
+
 \section{Example datasets and worked examples}{
 
 
@@ -202,6 +212,8 @@ Cornel M. Pop
 \concept{rasterization}
 \concept{rotation}
 \concept{shortest paths}
+\concept{surface area}
 \concept{surface paths}
 \concept{thickness mapping}
 \concept{translation}
+\concept{volume}

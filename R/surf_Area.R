@@ -40,6 +40,8 @@ getTArea <- function(coords){
 #' mesh_area(demoSurface)
 #' # Parallel execution with a maximum of 2 cores.
 #' mesh_area(demoSurface, par_exec = TRUE, max_cores = 2)
+#' @template areavol
+#' @seealso [mesh_volume()]
 #' @export
 mesh_area <- function(mesh, par_exec = FALSE, max_cores = NA){
   dt <- mesh_translate_it(mesh)

@@ -35,3 +35,8 @@ mesh_area(demoSurface)
 # Parallel execution with a maximum of 2 cores.
 mesh_area(demoSurface, par_exec = TRUE, max_cores = 2)
 }
+\seealso{
+\code{\link[=mesh_volume]{mesh_volume()}}
+}
+\concept{surface area}
+\concept{volume}

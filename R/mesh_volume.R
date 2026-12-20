@@ -35,6 +35,8 @@ getTVol <- function(coords){
 #' @examples
 #' data(demoFlake1)
 #' mesh_volume(demoFlake1$mesh)
+#' @template areavol
+#' @seealso [mesh_area()]
 #' @export
 mesh_volume <- function(mesh, par_exec = FALSE, max_cores = NA){
   # Make sure we're not operating on open meshes (= bad volume, no warning)

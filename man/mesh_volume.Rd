@@ -32,3 +32,8 @@ overhead associated with starting the processing cluster.
 data(demoFlake1)
 mesh_volume(demoFlake1$mesh)
 }
+\seealso{
+\code{\link[=mesh_area]{mesh_area()}}
+}
+\concept{surface area}
+\concept{volume}
