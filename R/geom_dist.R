@@ -148,6 +148,7 @@ coords_onseg <- function(coords, seg, tol = 0) {
 #' @return A boolean vector indicating, for each input coordinate, whether they
 #' lie on the given line segment
 #' @keywords internal
+#' @export
 ptOnSeg <- function(coords, l, d.t = 0) {
   .Deprecated("coords_onseg")
   
