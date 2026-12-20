@@ -18,6 +18,7 @@ New features:
 
 Other changes:
 
+* Added mesh_to_graph() to the help index.
 * Updated README with information on aliased functions (see New features)
 * Restored the export of the deprecated ptOnSeg() function to
   maintain backward compatibility until its removal in version

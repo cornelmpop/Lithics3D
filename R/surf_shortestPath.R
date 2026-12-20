@@ -10,7 +10,6 @@
 #' `r lifecycle::badge("stable")`
 #'
 #' @author Cornel M. Pop
-#' @keywords internal
 #' @param mesh a mesh3d object
 #' @param check_winding An optional logical parameter defaulting to TRUE and
 #' specifying whether an outward mesh winding check should be performed. Useful
@@ -32,7 +31,7 @@
 #' some advantages over the mean curvature in some cases.
 #' @examples
 #' data(demoSphere)
-#' graphObj <- Lithics3D:::mesh_to_graph(demoSphere)
+#' graphObj <- mesh_to_graph(demoSphere)
 #'
 #' @template mesh_seg
 #' @export
