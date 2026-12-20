@@ -86,6 +86,20 @@ functions.
 that their intersection point corresponds to the input POI.
 }
 }
+\section{Related functions}{
+
+\itemize{
+\item \code{\link[=edgeAngles]{edgeAngles()}}: Measure edge angles along a path using cross-sections
+perpendicular to the edge.
+\item \code{\link[=edge_angles_yw]{edge_angles_yw()}}: Measure edge angles at a single point using a partial
+implementation of Yezzi-Woodley et al.'s (2021) algorithm.
+\item \code{\link[=edge_angles_vis2d]{edge_angles_vis2d()}}: Plot the cross-sections and measurement lines
+used by \code{\link[=edgeAngles]{edgeAngles()}}.
+\item \code{\link[=edge_angles_vis3d]{edge_angles_vis3d()}}: Show the angles measured by \code{\link[=edgeAngles]{edgeAngles()}}
+and their locations in 3D.
+}
+}
+
 \examples{
 # Load demo data
 library(rgl)
@@ -136,3 +150,5 @@ points3d(rbind(res$seg_1[2, ], res$seg_2[2, ]), col = "black", size = 10)
 Cornel M. Pop, and
 \href{https://amaaze.umn.edu/software}{AMAAZE} (original Meshlab implementation)
 }
+\concept{angles}
+\concept{edge angles}

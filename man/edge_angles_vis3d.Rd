@@ -45,6 +45,20 @@ computed (see the \code{show_mesh} parameter).
 Loops through the output of \code{\link[=edgeAngles]{edgeAngles()}} plotting key parameters for each
 angle measurement in a new RGL window.
 }
+\section{Related functions}{
+
+\itemize{
+\item \code{\link[=edgeAngles]{edgeAngles()}}: Measure edge angles along a path using cross-sections
+perpendicular to the edge.
+\item \code{\link[=edge_angles_yw]{edge_angles_yw()}}: Measure edge angles at a single point using a partial
+implementation of Yezzi-Woodley et al.'s (2021) algorithm.
+\item \code{\link[=edge_angles_vis2d]{edge_angles_vis2d()}}: Plot the cross-sections and measurement lines
+used by \code{\link[=edgeAngles]{edgeAngles()}}.
+\item \code{\link[=edge_angles_vis3d]{edge_angles_vis3d()}}: Show the angles measured by \code{\link[=edgeAngles]{edgeAngles()}}
+and their locations in 3D.
+}
+}
+
 \examples{
 \dontrun{
 library(rgl)
@@ -65,11 +79,10 @@ window_id <- edge_angles_vis3d(res,
 # Close the window:
 close3d(window_id)
 }
-}
-\seealso{
-\link{edge_angles_vis2d} - generate figures with 2D plots of the edge angle
-measurements.
+
 }
 \author{
 Cornel M. Pop
 }
+\concept{angles}
+\concept{edge angles}

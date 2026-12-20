@@ -69,6 +69,7 @@
 #'    angle (i.e., YW2021).
 #'      b. `timestamp`: a string with the time when the angle was measured.
 #'
+#' @template edge_angles
 #' @seealso [mesh_mark_pois()], [drop_poi()]
 #'
 #' @note

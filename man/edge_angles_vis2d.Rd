@@ -53,6 +53,20 @@ parameters. If individual figures for each sub-plot are needed, simply set
 both \code{ncol} and \code{nrow} to 1.
 }
 }
+\section{Related functions}{
+
+\itemize{
+\item \code{\link[=edgeAngles]{edgeAngles()}}: Measure edge angles along a path using cross-sections
+perpendicular to the edge.
+\item \code{\link[=edge_angles_yw]{edge_angles_yw()}}: Measure edge angles at a single point using a partial
+implementation of Yezzi-Woodley et al.'s (2021) algorithm.
+\item \code{\link[=edge_angles_vis2d]{edge_angles_vis2d()}}: Plot the cross-sections and measurement lines
+used by \code{\link[=edgeAngles]{edgeAngles()}}.
+\item \code{\link[=edge_angles_vis3d]{edge_angles_vis3d()}}: Show the angles measured by \code{\link[=edgeAngles]{edgeAngles()}}
+and their locations in 3D.
+}
+}
+
 \examples{
 \dontrun{
 # Compute edge angles using included demo data:
@@ -71,9 +85,8 @@ angle_plots <- edge_angles_vis2d(res,
 angle_plots[[1]]
 }
 }
-\seealso{
-\link{edge_angles_vis3d} - visualize the edge angle measurements in 3D.
-}
 \author{
 Cornel M. Pop
 }
+\concept{angles}
+\concept{edge angles}

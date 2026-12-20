@@ -78,11 +78,8 @@
 #'                          method = "npts")
 #' res = edgeAngles(demoFlake2$mesh, path.res, m.d = 3)
 #'
-#' @seealso
-#' * [edge_angles_vis3d()] and [edge_angles_vis2d()] to visualize the
-#' measurement process in 3D and 2D respectively.
-#'
-#' * [edge_angles_yw()] for an alternative way of computing edge angles.
+#' @template edge_angles
+#' 
 #' @export
 edgeAngles <- function(mesh, c.lms, m.d) {
   mvb <- t(mesh$vb)

@@ -57,9 +57,8 @@
 #' # Close the window:
 #' close3d(window_id)
 #'}
-#' @seealso
-#' [edge_angles_vis2d] - generate figures with 2D plots of the edge angle
-#' measurements.
+#'
+#' @template edge_angles
 #' @export
 edge_angles_vis3d <- function(ea_output, show_mesh = NULL, show_pois = NULL) {
 
@@ -175,8 +174,8 @@ edge_angles_vis3d <- function(ea_output, show_mesh = NULL, show_pois = NULL) {
 #' # See the first figure:
 #' angle_plots[[1]]
 #'}
-#' @seealso
-#' [edge_angles_vis3d] - visualize the edge angle measurements in 3D.
+#' @template edge_angles
+#' 
 #' @export
 edge_angles_vis2d <- function(ea_output, mesh, ncol = 2, nrow = 2) {
 

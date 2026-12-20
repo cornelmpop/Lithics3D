@@ -85,6 +85,20 @@ unevenly spaced points can cause problems. If using non-equidistant points
 make sure you understand how the algorithm works.
 }
 }
+\section{Related functions}{
+
+\itemize{
+\item \code{\link[=edgeAngles]{edgeAngles()}}: Measure edge angles along a path using cross-sections
+perpendicular to the edge.
+\item \code{\link[=edge_angles_yw]{edge_angles_yw()}}: Measure edge angles at a single point using a partial
+implementation of Yezzi-Woodley et al.'s (2021) algorithm.
+\item \code{\link[=edge_angles_vis2d]{edge_angles_vis2d()}}: Plot the cross-sections and measurement lines
+used by \code{\link[=edgeAngles]{edgeAngles()}}.
+\item \code{\link[=edge_angles_vis3d]{edge_angles_vis3d()}}: Show the angles measured by \code{\link[=edgeAngles]{edgeAngles()}}
+and their locations in 3D.
+}
+}
+
 \examples{
 data(demoFlake2)
 e.curve = sPathConnect(demoFlake2$lms[1:4, ], demoFlake2$mesh,
@@ -95,13 +109,8 @@ path.res <- pathResample(as.matrix(meshVertices[e.curve,1:3]), 30,
 res = edgeAngles(demoFlake2$mesh, path.res, m.d = 3)
 
 }
-\seealso{
-\itemize{
-\item \code{\link[=edge_angles_vis3d]{edge_angles_vis3d()}} and \code{\link[=edge_angles_vis2d]{edge_angles_vis2d()}} to visualize the
-measurement process in 3D and 2D respectively.
-\item \code{\link[=edge_angles_yw]{edge_angles_yw()}} for an alternative way of computing edge angles.
-}
-}
 \author{
 Cornel M. Pop
 }
+\concept{angles}
+\concept{edge angles}
