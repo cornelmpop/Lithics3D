@@ -10,6 +10,7 @@ New features:
 * mesh_show_pois: A function for showing stored POIs on a mesh.
 
 Other changes:
+* Updated ray tracing and mesh geometry documentation at both the function and package levels to use shared templates for related functions and concepts.
 * Updated surface area and volume documentation at both the function and package levels to use shared templates for related functions and concepts.
 * Updated rasterization, thickness mapping and outline tracing documentation at both the function and package levels to use shared templates for related functions and concepts.
 * Updated orientation and alignment documentation at both the function and package levels to use shared templates for related functions and concepts.

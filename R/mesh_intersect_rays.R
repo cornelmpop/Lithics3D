@@ -48,7 +48,9 @@
 #' # Set epsilon value:
 #' epsilon <- .Machine$double.eps
 #' trace_ray(o, d, v0, v1, v2, epsilon)
-#'
+#' 
+#' @concept ray tracing
+#' @template meshgeom
 #' @export
 trace_ray <- function(o, d, v0, v1, v2, epsilon) {
 
@@ -138,6 +140,10 @@ trace_ray <- function(o, d, v0, v1, v2, epsilon) {
 #' rays$z2 <- rays$z1 - 1
 #'
 #' mesh_intersect_rays(rays[1:3,], alignedMesh, parExec = FALSE)
+#' 
+#' @concept ray tracing
+#' @template meshgeom
+#' 
 #' @export
 mesh_intersect_rays <- function(rays, mesh, parExec = FALSE, maxCores = NA) {
 

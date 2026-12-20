@@ -33,6 +33,22 @@ ends are on opposite sides of the sphere's surface (i.e., one end is within
 the sphere, the other end is outside of it). In this implementation no
 intersections are returned for edges that cut across the sphere.
 }
+\section{Related ray tracing and mesh geometry functions}{
+
+\itemize{
+\item \code{\link[=mesh_intersect_rays]{mesh_intersect_rays()}}: Find all intersections between a mesh and
+each input line, in both directions from its origin.
+\item \code{\link[=trace_ray]{trace_ray()}}: Find where a measurement line intersects a selected
+set of triangles.
+\item \code{\link[=proj_poi]{proj_poi()}}: Find the mesh intersection closest to the ray's origin.
+\item \code{\link[=mapOnMesh]{mapOnMesh()}}: Match landmarks and other POIs to their nearest mesh
+vertices.
+\item \code{\link[=edgesOnPlane]{edgesOnPlane()}}: Identify mesh edges cut by a cross-section plane.
+\item \code{\link[=e2sIntersect]{e2sIntersect()}}: Locate points on mesh edges at a fixed distance
+from a POI.
+}
+}
+
 \examples{
 data(demoSphere) # Use the included demoSphere object for this example
 t_edges <- Rvcg::vcgGetEdge(demoSphere, unique = TRUE)
@@ -57,3 +73,5 @@ close3d()
 \author{
 Cornel M. Pop
 }
+\concept{mesh geometry}
+\concept{mesh intersections}

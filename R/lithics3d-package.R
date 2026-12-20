@@ -40,8 +40,8 @@
 #'    enclosed volume using double-precision arithmetic.
 #'
 #' 7. [Ray tracing and mesh geometry](#meshgeom): Compute ray–mesh
-#'    intersections for surface sampling and point projection, identify mesh
-#'    intersections with planes and spheres, and extract triangle coordinates.
+#'    intersections for surface sampling and point projection and identify mesh
+#'    intersections with planes and spheres.
 #'    
 #' 8. [General-purpose 2D and 3D geometry](#gengeom): Perform general-purpose
 #'    geometric calculations involving points, lines, curves, planes, polygons
@@ -53,6 +53,7 @@
 #' @template orient_pkg
 #' @template rasterize_pkg
 #' @template areavol_pkg
+#' @template meshgeom_pkg
 #'
 #' @section Example datasets and worked examples:
 #' 

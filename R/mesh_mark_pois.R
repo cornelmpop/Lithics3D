@@ -17,10 +17,9 @@
 #' mesh surface and finds the closest intersection point. If the ray does not
 #' intersect with the mesh, an empty object is returned.
 #'
-#' @template pois
-#'
-#' @seealso
-#' [mesh_intersect_rays()] for the ray tracing implementation.
+#' @concept ray tracing
+#' @concept points of interest
+#' @seealso [mesh_intersect_rays()] for the ray tracing implementation.
 #' @export
 proj_poi <- function(ray, mesh) {
 

@@ -37,6 +37,22 @@ non-directional rays
 Parallel processing only starts making sense with 20 or more rays;
 otherwise, it's faster to run with parallel processing disabled.
 }
+\section{Related ray tracing and mesh geometry functions}{
+
+\itemize{
+\item \code{\link[=mesh_intersect_rays]{mesh_intersect_rays()}}: Find all intersections between a mesh and
+each input line, in both directions from its origin.
+\item \code{\link[=trace_ray]{trace_ray()}}: Find where a measurement line intersects a selected
+set of triangles.
+\item \code{\link[=proj_poi]{proj_poi()}}: Find the mesh intersection closest to the ray's origin.
+\item \code{\link[=mapOnMesh]{mapOnMesh()}}: Match landmarks and other POIs to their nearest mesh
+vertices.
+\item \code{\link[=edgesOnPlane]{edgesOnPlane()}}: Identify mesh edges cut by a cross-section plane.
+\item \code{\link[=e2sIntersect]{e2sIntersect()}}: Locate points on mesh edges at a fixed distance
+from a POI.
+}
+}
+
 \examples{
 data(demoFlake1)
 alignedMesh <- Morpho::pcAlign(demoFlake1$mesh)
@@ -49,4 +65,8 @@ rays$y2 <- rays$y1
 rays$z2 <- rays$z1 - 1
 
 mesh_intersect_rays(rays[1:3,], alignedMesh, parExec = FALSE)
+
 }
+\concept{mesh geometry}
+\concept{mesh intersections}
+\concept{ray tracing}

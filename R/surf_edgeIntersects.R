@@ -58,7 +58,7 @@
 #'}
 #'
 #' @author Cornel M. Pop
-#' @seealso [Morpho::meshPlaneIntersect]
+#' @template meshgeom
 #' @export
 edgesOnPlane <- function(p, mpts, medges){
   ppos = split_pts(mpts, p)
@@ -122,6 +122,7 @@ edgesOnPlane <- function(p, mpts, medges){
 #' close3d()
 #'}
 #'
+#' @template meshgeom
 #' @author Cornel M. Pop
 #' @export
 e2sIntersect <- function(e_ids, s, mpts, medges) {

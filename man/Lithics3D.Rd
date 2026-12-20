@@ -37,8 +37,8 @@ such as maximum length, midpoint width and thickness.
 \item \href{#meshmeasure}{Surface area and volume}: Compute mesh surface area and
 enclosed volume using double-precision arithmetic.
 \item \href{#meshgeom}{Ray tracing and mesh geometry}: Compute ray–mesh
-intersections for surface sampling and point projection, identify mesh
-intersections with planes and spheres, and extract triangle coordinates.
+intersections for surface sampling and point projection and identify mesh
+intersections with planes and spheres.
 \item \href{#gengeom}{General-purpose 2D and 3D geometry}: Perform general-purpose
 geometric calculations involving points, lines, curves, planes, polygons
 and spheres.
@@ -178,6 +178,30 @@ mesh, such as an isolated flake surface or an entire artifact.
 }
 }
 
+\section{Ray tracing and mesh geometry}{
+
+\if{html}{\out{<a id="meshgeom"></a>}}
+
+Measuring thickness and locating landmarks:
+\itemize{
+\item \code{\link[=mesh_intersect_rays]{mesh_intersect_rays()}}: Locate points on opposite faces of an object
+to measure thickness at selected positions and in chosen directions.
+\item \code{\link[=proj_poi]{proj_poi()}}: Project a selected point onto a mesh surface, e.g.,
+when recording landmarks interactively.
+\item \code{\link[=mapOnMesh]{mapOnMesh()}}: Match recorded landmarks or other POIs to the nearest mesh
+vertices. Useful, for example, in tracing paths along an artifact's
+surface.
+}
+
+Cross-sections and edge angles:
+\itemize{
+\item \code{\link[=edgesOnPlane]{edgesOnPlane()}}: Identify the mesh edges cut by a plane when
+examining a cross-section through an object.
+\item \code{\link[=e2sIntersect]{e2sIntersect()}}: Locate points on mesh edges at a fixed distance
+from an edge landmark (e.g., for measuring edge angles).
+}
+}
+
 \section{Example datasets and worked examples}{
 
 
@@ -204,12 +228,15 @@ Cornel M. Pop
 \concept{curves}
 \concept{depth mapping}
 \concept{landmarks}
+\concept{mesh geometry}
+\concept{mesh intersections}
 \concept{mesh segmentation}
 \concept{orientation}
 \concept{outline tracing}
 \concept{points of interest}
 \concept{pois}
 \concept{rasterization}
+\concept{ray tracing}
 \concept{rotation}
 \concept{shortest paths}
 \concept{surface area}
