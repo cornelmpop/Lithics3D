@@ -32,6 +32,8 @@
 #' @examples
 #' data(demoSphere)
 #' graphObj <- Lithics3D:::mesh_to_graph(demoSphere)
+#'
+#' @template mesh_seg
 #' @export
 mesh_to_graph <- memoise::memoise(function(mesh, check_winding = TRUE) {
   all_edges <- Rvcg::vcgGetEdge(mesh, unique = TRUE)[, 1:2]
@@ -118,6 +120,7 @@ mesh_to_graph <- memoise::memoise(function(mesh, check_winding = TRUE) {
 #' points3d(meshVertices[pathVertices,], col="blue")
 #' }
 #' @section TODO: Write unit tests and change code to use only one algorithm
+#' @template mesh_seg
 #' @export
 
 sPathQuery <- function(sv_id, ev_id, mesh, path.choice="any",
@@ -193,7 +196,7 @@ sPathQuery <- function(sv_id, ev_id, mesh, path.choice="any",
 #' Finally, note that this function can return duplicated vertex ID sequences
 #' (i.e. path tracks back on itself near input coordinates), which may cause
 #' problems with, for example, geomorph::digit.curves
-#' @seealso sPathQuery
+#' @template mesh_seg
 #' @examples
 #' # TODO!
 #' @export

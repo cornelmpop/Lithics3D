@@ -23,7 +23,7 @@ curves useful for geometric morphometrics.
 \item \href{#angles}{Automatic edge angle measurements}: Automated measurement of
 edge angles on 3D meshes using independent methods, allowing measurements
 obtained at the same locations to be compared.
-\item \href{#meshseg}{Surface paths, curves mesh segmentation}: Compute shortest
+\item \href{#meshseg}{Surface paths, curves and mesh segmentation}: Compute shortest
 paths between points on a mesh, optionally favouring ridges or valleys,
 measure and resample curves, and segment meshes along closed paths.
 \item \href{#meshorient}{Orientation and alignment of 3D data}: Recenter and orient
@@ -90,6 +90,35 @@ al.'s (2021) algorithm.
 }
 }
 
+\section{Surface paths, curves and mesh segmentation}{
+
+\if{html}{\out{<a id="meshseg"></a>}}
+
+Surface paths:
+\itemize{
+\item \code{\link[=sPathConnect]{sPathConnect()}}: Connect ordered landmarks along the mesh surface,
+optionally favouring ridges or valleys.
+\item \code{\link[=sPathQuery]{sPathQuery()}}: Compute the shortest path between two mesh vertices.
+\item \code{\link[=mapOnMesh]{mapOnMesh()}}: Map coordinates onto their nearest mesh vertices.
+\item \code{\link[=mesh_to_graph]{mesh_to_graph()}}: Convert a triangular mesh into an undirected
+graph for shortest-path and other graph-based queries, caching the
+result to significantly accelerate repeated queries.
+}
+
+Curve measurement and processing:
+\itemize{
+\item \code{\link[=pathLength]{pathLength()}}: Compute the length of a 2D or 3D path.
+\item \code{\link[=pathResample]{pathResample()}}: Generate equally spaced points along a curve.
+\item \code{\link[=curve.pp]{curve.pp()}}: Compute planes perpendicular to a 3D curve.
+}
+
+Mesh segmentation:
+\itemize{
+\item \code{\link[=mesh_segment_by_path]{mesh_segment_by_path()}}: Split a mesh into separate components along a
+closed surface path.
+}
+}
+
 \section{Example datasets and worked examples}{
 
 
@@ -112,6 +141,10 @@ POIs (\code{demoFlake1$lms}).
 Cornel M. Pop
 }
 \concept{angles}
+\concept{curves}
 \concept{landmarks}
+\concept{mesh segmentation}
 \concept{points of interest}
 \concept{pois}
+\concept{shortest paths}
+\concept{surface paths}

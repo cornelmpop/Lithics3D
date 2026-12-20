@@ -22,7 +22,7 @@
 #'    edge angles on 3D meshes using independent methods, allowing measurements
 #'    obtained at the same locations to be compared.
 #'    
-#' 3. [Surface paths, curves mesh segmentation](#meshseg): Compute shortest
+#' 3. [Surface paths, curves and mesh segmentation](#meshseg): Compute shortest
 #'    paths between points on a mesh, optionally favouring ridges or valleys,
 #'    measure and resample curves, and segment meshes along closed paths.
 #'    
@@ -49,6 +49,7 @@
 #' 
 #' @template pois_pkg
 #' @template edge_angles_pkg
+#' @template mesh_seg_pkg
 #' 
 #' @section Example datasets and worked examples:
 #' 

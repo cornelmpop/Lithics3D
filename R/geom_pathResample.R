@@ -57,6 +57,8 @@
 #' rgl::lines3d(edge_path, color = "blue", lwd = 3)
 #' rgl::points3d(sampled_by_count, color = "red", size = 6)
 #' }
+#' 
+#' @template mesh_seg
 #' @export
 pathResample <- function(coords, value, method="npts") {
   if (method == "npts"){

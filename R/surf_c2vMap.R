@@ -26,6 +26,7 @@
 #' shade3d(alignedMesh, col="green")
 #' points3d(coords, col="blue")
 #' points3d(targets, col="red")
+#' @template mesh_seg
 #' @export
 mapOnMesh <- function(coords, mesh){
   # Note: The following should be the responsibility of knn, but it happily

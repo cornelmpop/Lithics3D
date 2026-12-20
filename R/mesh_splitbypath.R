@@ -55,6 +55,8 @@
 #' from those produced by earlier versions (0.5.2 and earlier) due to the
 #' changes in the underlying algorithm. The differences, which should be minor,
 #' will be limited to which triangles are included in which mesh.
+#' @template mesh_seg
+#'
 #' @export
 mesh_segment_by_path <- function(mesh, lms = NULL, path.choice = "ridges",
                                  mesh.path = NULL, facenum = 3) {

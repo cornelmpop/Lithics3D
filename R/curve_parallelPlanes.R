@@ -82,6 +82,8 @@
 #' for (i in res_p) {
 #'   planes3d(i[1], i[2], i[3], i[4], color="yellow")
 #' }
+#' 
+#' @template mesh_seg
 #'
 #' @export
 
