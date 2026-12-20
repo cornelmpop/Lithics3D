@@ -24,6 +24,7 @@
 #' @author Cornel M. Pop
 #'
 #' @section TODO: Add tests
+#' @template orient
 #' @export
 mesh_recenter <- function(mesh, coords = NA) {
   # Calculate the center of the mesh

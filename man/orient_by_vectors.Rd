@@ -50,6 +50,19 @@ direction)
 \item If rebuilding a mesh (see example), don't forget to update its normals.
 }
 }
+\section{Related orientation and alignment functions}{
+
+\itemize{
+\item \code{\link[=mesh_recenter]{mesh_recenter()}}: Recenter a mesh and associated coordinates
+around the mesh's vertex centroid.
+\item \code{\link[=mesh_orient_by_contour_pca]{mesh_orient_by_contour_pca()}}: Orient a mesh using the principal
+components of a user-defined closed contour.
+\item \code{\link[=rotate_v2v]{rotate_v2v()}}: Rotate 3D coordinates to align one vector with another.
+\item \code{\link[=orient_by_vectors]{orient_by_vectors()}}: Orient 3D coordinates using two reference
+vectors.
+}
+}
+
 \examples{
 data(demoFlake2)
 len <- demoFlake2$lms[c(3,nrow(demoFlake2$lms)), ] # Tip to pt. percussion
@@ -71,9 +84,10 @@ if (interactive()) {
   points3d(res$e_coords[c(4, 4), ], col = "orange", size = 10)
 }
 }
-\seealso{
-\code{\link[=rotate_v2v]{rotate_v2v()}}, \code{\link[=mesh_orient_by_contour_pca]{mesh_orient_by_contour_pca()}}
-}
 \author{
 Cornel M. Pop
 }
+\concept{alignment}
+\concept{orientation}
+\concept{rotation}
+\concept{translation}

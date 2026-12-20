@@ -44,6 +44,19 @@ they are, create a surface path first (see the sPathConnect function), and
 re-sample that.
 }
 }
+\section{Related orientation and alignment functions}{
+
+\itemize{
+\item \code{\link[=mesh_recenter]{mesh_recenter()}}: Recenter a mesh and associated coordinates
+around the mesh's vertex centroid.
+\item \code{\link[=mesh_orient_by_contour_pca]{mesh_orient_by_contour_pca()}}: Orient a mesh using the principal
+components of a user-defined closed contour.
+\item \code{\link[=rotate_v2v]{rotate_v2v()}}: Rotate 3D coordinates to align one vector with another.
+\item \code{\link[=orient_by_vectors]{orient_by_vectors()}}: Orient 3D coordinates using two reference
+vectors.
+}
+}
+
 \examples{
 \dontrun{
 library(rgl)
@@ -56,8 +69,12 @@ points3d(m.rot$contour, color="red", size=5)
 }
 }
 \seealso{
-\code{\link[=sPathConnect]{sPathConnect()}}, \code{\link[=orient_by_vectors]{orient_by_vectors()}}
+\code{\link[=sPathConnect]{sPathConnect()}}
 }
 \author{
 Cornel M. Pop
 }
+\concept{alignment}
+\concept{orientation}
+\concept{rotation}
+\concept{translation}

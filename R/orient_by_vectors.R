@@ -9,7 +9,6 @@
 #'
 #' `r lifecycle::badge("stable")`
 #'
-#' @seealso [rotate_v2v()], [mesh_orient_by_contour_pca()]
 #' @note
 #' - This function will orient objects consistently in 3D. In other words,
 #' if landmarks are placed in the same order at homologous points, the oriented
@@ -55,6 +54,7 @@
 #'   points3d(res$e_coords[c(3, 3), ], col = "purple", size = 15)
 #'   points3d(res$e_coords[c(4, 4), ], col = "orange", size = 10)
 #' }
+#' @template orient
 #' @export
 orient_by_vectors <- function(l1, l2, coords, e_coords = NULL) {
   # Cast as matrices for consistent output:

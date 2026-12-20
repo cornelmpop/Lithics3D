@@ -39,6 +39,7 @@
 #' class(m.rot) <- "mesh3d"
 #' shade3d(m.rot, color="blue")
 #' points3d(al.res$l, color="purple", size=10)
+#' @template orient
 #' @export
 rotate_v2v <- function(l1, l2, coords){
   # Cast as matrices for consistent output:

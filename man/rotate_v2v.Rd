@@ -30,6 +30,19 @@ both endpoints), then this will simply align the 3D data with that axis.
 
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
+\section{Related orientation and alignment functions}{
+
+\itemize{
+\item \code{\link[=mesh_recenter]{mesh_recenter()}}: Recenter a mesh and associated coordinates
+around the mesh's vertex centroid.
+\item \code{\link[=mesh_orient_by_contour_pca]{mesh_orient_by_contour_pca()}}: Orient a mesh using the principal
+components of a user-defined closed contour.
+\item \code{\link[=rotate_v2v]{rotate_v2v()}}: Rotate 3D coordinates to align one vector with another.
+\item \code{\link[=orient_by_vectors]{orient_by_vectors()}}: Orient 3D coordinates using two reference
+vectors.
+}
+}
+
 \examples{
 # Simple example
 l1 = data.frame(x=c(0,1), y=c(0,1), z=c(0,1))
@@ -51,3 +64,7 @@ class(m.rot) <- "mesh3d"
 shade3d(m.rot, color="blue")
 points3d(al.res$l, color="purple", size=10)
 }
+\concept{alignment}
+\concept{orientation}
+\concept{rotation}
+\concept{translation}

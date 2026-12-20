@@ -50,7 +50,8 @@
 #' @template pois_pkg
 #' @template edge_angles_pkg
 #' @template mesh_seg_pkg
-#' 
+#' @template orient_pkg
+#'
 #' @section Example datasets and worked examples:
 #' 
 #' Vignettes:

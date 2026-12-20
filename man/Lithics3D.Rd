@@ -119,6 +119,31 @@ closed surface path.
 }
 }
 
+\section{Orientation and alignment of 3D data}{
+
+\if{html}{\out{<a id="meshorient"></a>}}
+
+Mesh orientation and centering:
+\itemize{
+\item \code{\link[=mesh_recenter]{mesh_recenter()}}: Translate a mesh so that its vertex centroid is at
+the origin, optionally applying the same transformation to associated
+coordinates.
+\item \code{\link[=mesh_orient_by_contour_pca]{mesh_orient_by_contour_pca()}}: Orient a mesh using the principal
+components of a user-defined closed contour. Applications range from
+orienting flake surfaces by their edge outlines (see the overview
+\href{../doc/Lithics3D.html}{vignette}) to orienting
+3D scans of caves by the sediment line to estimate excavation depths.
+}
+
+Vector-based alignment:
+\itemize{
+\item \code{\link[=rotate_v2v]{rotate_v2v()}}: Rotate 3D coordinates to align one vector with another.
+\item \code{\link[=orient_by_vectors]{orient_by_vectors()}}: Orient 3D coordinates using two reference
+vectors to define the X axis and the orientation of the XY plane.
+Useful for reducing 3D measurement problems to 2D.
+}
+}
+
 \section{Example datasets and worked examples}{
 
 
@@ -140,11 +165,15 @@ POIs (\code{demoFlake1$lms}).
 \author{
 Cornel M. Pop
 }
+\concept{alignment}
 \concept{angles}
 \concept{curves}
 \concept{landmarks}
 \concept{mesh segmentation}
+\concept{orientation}
 \concept{points of interest}
 \concept{pois}
+\concept{rotation}
 \concept{shortest paths}
 \concept{surface paths}
+\concept{translation}

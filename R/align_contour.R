@@ -39,7 +39,8 @@
 #' they are, create a surface path first (see the sPathConnect function), and
 #' re-sample that.
 #'
-#' @seealso [sPathConnect()], [orient_by_vectors()]
+#' @template orient
+#' @seealso [sPathConnect()]
 #' @export
 mesh_orient_by_contour_pca <- function(coords.o, mesh, npts = 100) {
 
