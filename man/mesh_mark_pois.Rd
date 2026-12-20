@@ -86,7 +86,7 @@ by users and whose names are re-set by the internal caster, are:
 \item \code{Tag} (col 4): The current order of the POIs, 1 to N. The \code{id} argument of
 the editing function refers to the value stored in this column. Note that
 operations that modify POI order, such as the \code{insert_poi()} and
-\code{drop_poi_ids()} change the values in this column.
+\code{poi_drop()} change the values in this column.
 \item \code{Uid} (col 5): Reserved for internal permanent POI IDs. Do not modify.
 }
 
@@ -123,7 +123,7 @@ points of interest (POIs):
 \item \code{\link[=move_poi]{move_poi()}} — Reposition an existing POI.
 \item \code{\link[=insert_poi]{insert_poi()}} — Insert a POI at a specified position.
 \item \code{\link[=poi_drop_last]{poi_drop_last()}} — Remove the last POI.
-\item \code{\link[=drop_poi_ids]{drop_poi_ids()}} — Remove POIs by identifier.
+\item \code{\link[=poi_drop]{poi_drop()}} — Remove POIs by identifier.
 \item \code{\link[=show_poi_tags]{show_poi_tags()}} — Display POI labels.
 }
 }

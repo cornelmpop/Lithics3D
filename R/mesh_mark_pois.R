@@ -228,7 +228,7 @@ poi_drop_last <- function(pois) {
 #' - `Tag` (col 4): The current order of the POIs, 1 to N. The `id` argument of
 #'   the editing function refers to the value stored in this column. Note that
 #'   operations that modify POI order, such as the `insert_poi()` and
-#'   `drop_poi_ids()` change the values in this column.
+#'   `poi_drop()` change the values in this column.
 #'
 #' - `Uid` (col 5): Reserved for internal permanent POI IDs. Do not modify.
 #'  

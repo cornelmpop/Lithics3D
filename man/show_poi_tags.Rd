@@ -84,7 +84,7 @@ points of interest (POIs):
 \item \code{\link[=move_poi]{move_poi()}} — Reposition an existing POI.
 \item \code{\link[=insert_poi]{insert_poi()}} — Insert a POI at a specified position.
 \item \code{\link[=poi_drop_last]{poi_drop_last()}} — Remove the last POI.
-\item \code{\link[=drop_poi_ids]{drop_poi_ids()}} — Remove POIs by identifier.
+\item \code{\link[=poi_drop]{poi_drop()}} — Remove POIs by identifier.
 \item \code{\link[=show_poi_tags]{show_poi_tags()}} — Display POI labels.
 }
 }

@@ -15,6 +15,6 @@ attributes. An error is raised if \code{pois} is invalid.
 }
 \description{
 Checks that an object has the structure and scene information expected from
-POI editors such as \code{\link[=mesh_mark_pois]{mesh_mark_pois()}} and \code{\link[=drop_poi_ids]{drop_poi_ids()}}.
+POI editors such as \code{\link[=mesh_mark_pois]{mesh_mark_pois()}} and \code{\link[=poi_drop]{poi_drop()}}.
 }
 \keyword{internal}

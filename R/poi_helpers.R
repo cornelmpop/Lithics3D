@@ -3,7 +3,7 @@
 #' Cast and validate POI data
 #'
 #' Checks that an object has the structure and scene information expected from
-#' POI editors such as [mesh_mark_pois()] and [drop_poi_ids()].
+#' POI editors such as [mesh_mark_pois()] and [poi_drop()].
 #'
 #' @param pois A data.frame-like object to cast as POI data.
 #'
@@ -114,7 +114,7 @@
   rgl::pop3d(id = objects$id[which(in_layer)])
   
   
-  # Handle a refresh by drop_poi_ids where all pois have been dropped.  
+  # Handle a refresh by poi_drop where all pois have been dropped.
   if (nrow(pois) == 0) {
     return(invisible(pois))
   }
@@ -342,11 +342,11 @@ insert_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
 #' \dontrun{
 #' mesh <- mesh_recenter(demoFlake2$mesh)$mesh
 #' pois <- mesh_mark_pois(mesh)
-#' pois <- drop_poi_ids(pois, ids = c(2, 3))
+#' pois <- poi_drop(pois, ids = c(2, 3))
 #' }
 #'
 #' @export
-drop_poi_ids <- function(pois, ids, mesh = NULL, refresh_scene = FALSE) {
+poi_drop <- function(pois, ids, mesh = NULL, refresh_scene = FALSE) {
   
   # Verify the input
   pois <- .as_pois(pois)
@@ -372,6 +372,18 @@ drop_poi_ids <- function(pois, ids, mesh = NULL, refresh_scene = FALSE) {
   return(pois)
 }
 
+#' Remove points of interest by identifier (deprecated)
+#'
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Use [poi_drop()] instead. The arguments and behaviour are unchanged.
+#'
+#' @inherit poi_drop params return
+#' @export
+drop_poi_ids <- function(pois, ids, mesh = NULL, refresh_scene = FALSE) {
+  .Deprecated("poi_drop")
+  poi_drop(pois, ids, mesh = mesh, refresh_scene = refresh_scene)
+}
 
 #' Show stored Points of Interest (POIs) on a mesh
 #'

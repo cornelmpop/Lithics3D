@@ -2,7 +2,7 @@
 % Please edit documentation in R/poi_helpers.R
 \name{drop_poi_ids}
 \alias{drop_poi_ids}
-\title{Remove points of interest by identifier}
+\title{Remove points of interest by identifier (deprecated)}
 \usage{
 drop_poi_ids(pois, ids, mesh = NULL, refresh_scene = FALSE)
 }
@@ -23,42 +23,8 @@ A data frame containing the remaining POIs, with columns "x", "y",
 "z", and "Tag".
 }
 \description{
-\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
 }
 \details{
-Removes one or more points of interest (POIs) and reindexes the \code{Tag} column
-so that it contains consecutive values starting at 1. By default, the
-scene is not redrawn.
-
-Refreshing with \code{refresh_scene = TRUE} redraws only the objects belonging to
-this POI set. Other objects in the RGL scene are left unchanged. If the
-associated device is no longer open, the data are updated without opening a
-new scene.
+Use \code{\link[=poi_drop]{poi_drop()}} instead. The arguments and behaviour are unchanged.
 }
-\section{Other landmarking and POI editing functions}{
-
-
-Functions for recording, editing and displaying landmarks and other
-points of interest (POIs):
-\itemize{
-\item \code{\link[=mesh_mark_pois]{mesh_mark_pois()}} — Record landmarks and other POIs interactively.
-\item \code{\link[=mesh_show_pois]{mesh_show_pois()}} — Display previously recorded POIs.
-\item \code{\link[=move_poi]{move_poi()}} — Reposition an existing POI.
-\item \code{\link[=insert_poi]{insert_poi()}} — Insert a POI at a specified position.
-\item \code{\link[=poi_drop_last]{poi_drop_last()}} — Remove the last POI.
-\item \code{\link[=drop_poi_ids]{drop_poi_ids()}} — Remove POIs by identifier.
-\item \code{\link[=show_poi_tags]{show_poi_tags()}} — Display POI labels.
-}
-}
-
-\examples{
-\dontrun{
-mesh <- mesh_recenter(demoFlake2$mesh)$mesh
-pois <- mesh_mark_pois(mesh)
-pois <- drop_poi_ids(pois, ids = c(2, 3))
-}
-
-}
-\concept{landmarks}
-\concept{points of interest}
-\concept{pois}

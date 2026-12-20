@@ -265,10 +265,18 @@ test_that("insert_poi casts plain coordinates before selection", {
                list(x = 1, y = 2, z = 3, Tag = 1, Uid = NA))
 })
 
-test_that("drop_poi_ids casts plain coordinates before deletion", {
-  res <- drop_poi_ids(matrix(1:6, nrow = 2, byrow = TRUE), ids = 1)
+test_that("poi_drop casts plain coordinates before deletion", {
+  res <- poi_drop(matrix(1:6, nrow = 2, byrow = TRUE), ids = 1)
   expect_equal(lapply(res, identity),
                list(x = 4, y = 5, z = 6, Tag = 1, Uid = NA))
+})
+
+# Deprecation test - to be removed in version 1.0.0
+test_that("drop_poi_ids() warns users to switch to poi_drop()", {
+  p <- data.frame(x = 0, y = 0, z = 0)
+  w <- expect_warning(drop_poi_ids(p, ids = 1),
+                      class = "deprecatedWarning")
+  expect_identical(w$new, "poi_drop")
 })
 
 # Mock point selection/projection, but run the real marking and editing code
@@ -297,7 +305,7 @@ test_that("deletions preserve user columns", {
   p <- data.frame(x = 0, y = 0, z = c(1, -1), Tag = 1:2,
                   Uid = NA, note = c("tip", "base"))
   expect_identical(.poi_drop_last(p, tt_override = TRUE)$note, "tip")
-  expect_identical(drop_poi_ids(p, 1)$note, "base")
+  expect_identical(poi_drop(p, 1)$note, "base")
 })
 
 test_that("marking and editing rebuild closed scenes in their own window", {

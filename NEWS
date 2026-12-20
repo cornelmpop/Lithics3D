@@ -10,6 +10,7 @@ New features:
 * mesh_show_pois: A function for showing stored POIs on a mesh.
 
 Other changes:
+* Renamed drop_poi_ids() to poi_drop() so that POI related functions cluster together in the package index. drop_poi_ids() now gives a deprecation warning, and will be removed in version 1.0.0 of the package.
 * Renamed drop_poi() to poi_drop_last() so that POI related functions cluster together in the package index. drop_poi() now gives a deprecation warning, and will be removed in version 1.0.0 of the package.
 * Added a thematic index of general-purpose 2D and 3D geometry functions to the package-level documentation.
 * Updated ray tracing and mesh geometry documentation at both the function and package levels to use shared templates for related functions and concepts.

@@ -13,7 +13,7 @@
 #' * [move_poi()]: Reposition an existing POI.
 #' * [insert_poi()]: Insert a POI at a specified position.
 #' * [poi_drop_last()]: Remove the last POI.
-#' * [drop_poi_ids()]: Remove POIs by identifier.
+#' * [poi_drop()]: Remove POIs by identifier.
 #' * [show_poi_tags()]: Display POI labels.
 #' 
 #' Curve-based semilandmark generation
