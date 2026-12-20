@@ -178,7 +178,7 @@
 #' Only the scene objects belonging to this POI set are redrawn. Other objects
 #' in the RGL scene are left unchanged.
 #'
-#' @seealso [insert_poi()], [drop_poi_ids()], [mesh_mark_pois()]
+#' @template pois
 #'
 #' @examples
 #' \dontrun{
@@ -256,7 +256,7 @@ move_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
 #' Only the scene objects belonging to this POI set are redrawn. Other objects
 #' in the RGL scene are left unchanged.
 #'
-#' @seealso [move_poi()], [drop_poi_ids()], [mesh_mark_pois()]
+#' @template pois
 #'
 #' @examples
 #' \dontrun{
@@ -336,7 +336,7 @@ insert_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
 #' associated device is no longer open, the data are updated without opening a
 #' new scene.
 #'
-#' @seealso [move_poi()], [insert_poi()], [mesh_mark_pois()]
+#' @template pois
 #'
 #' @examples
 #' \dontrun{
@@ -394,7 +394,7 @@ drop_poi_ids <- function(pois, ids, mesh = NULL, refresh_scene = FALSE) {
 #' @return The updated POI data frame, invisibly, including the attributes
 #'   associating it with the current 3D scene.
 #'   
-#' @seealso [mesh_mark_pois()], [move_poi()], [drop_poi_ids()], [insert_poi()]
+#' @template pois
 #'
 #' @examplesIf interactive()
 #' # Recenter the mesh and its saved POIs/landmarks

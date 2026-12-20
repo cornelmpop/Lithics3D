@@ -17,10 +17,10 @@
 #' mesh surface and finds the closest intersection point. If the ray does not
 #' intersect with the mesh, an empty object is returned.
 #'
+#' @template pois
+#'
 #' @seealso
 #' [mesh_intersect_rays()] for the ray tracing implementation.
-#' [mesh_mark_pois()] for ray determination.
-#' @keywords internal
 #' @export
 proj_poi <- function(ray, mesh) {
 
@@ -73,7 +73,8 @@ proj_poi <- function(ray, mesh) {
 #' pois <- drop_poi(pois)
 #'
 #' @keywords 3D landmark interactive
-#' @seealso [mesh_mark_pois()] for interactive POI selection
+#' @template pois
+#' 
 #' @export
 drop_poi <- function(pois, tt_override = FALSE) {
 
@@ -247,10 +248,10 @@ drop_poi <- function(pois, tt_override = FALSE) {
 #' # Close the 3D scene
 #' rgl::close3d()
 #'
-#' @concept landmark/semilandmark
+#' @template pois
+#'
 #' @keywords 'landmark' 'digitization' '3D scanning' 'points of interest' 'interactive' 'rgl' 'mesh marking' 'POI tagging' 'mesh digitization' 'landmark capture' 'interactive 3D' 'mesh annotation' 'surface digitization'
-#' @seealso [drop_poi()] for removing bad POIs; [show_poi_tags()] for displaying
-#' POI labels; [rgl::material3d()] for details on the prev_color, color, and
+#' @seealso [rgl::material3d()] for details on the prev_color, color, and
 #' size parameters.
 #' @export
 mesh_mark_pois <- function(mesh, pois = data.frame(), button = "right",

@@ -2,7 +2,7 @@
 % Please edit documentation in R/show_poi_tags.R
 \name{show_poi_tags}
 \alias{show_poi_tags}
-\title{Display POI identifiers on a 3D mesh}
+\title{Display point of interest (POI) identifiers on a 3D mesh}
 \usage{
 show_poi_tags(
   pois,
@@ -73,6 +73,22 @@ inside the specimen, reverse the sign of \code{distance}.
 The function adds objects to the active \code{rgl} scene. It does not
 open a new scene, clear existing objects, or modify the mesh.
 }
+\section{Other landmarking and POI editing functions}{
+
+
+Functions for recording, editing and displaying landmarks and other
+points of interest (POIs):
+\itemize{
+\item \code{\link[=mesh_mark_pois]{mesh_mark_pois()}} — Record landmarks and other POIs interactively.
+\item \code{\link[=mesh_show_pois]{mesh_show_pois()}} — Display previously recorded POIs.
+\item \code{\link[=move_poi]{move_poi()}} — Reposition an existing POI.
+\item \code{\link[=insert_poi]{insert_poi()}} — Insert a POI at a specified position.
+\item \code{\link[=drop_poi]{drop_poi()}} — Remove the last POI.
+\item \code{\link[=drop_poi_ids]{drop_poi_ids()}} — Remove POIs by identifier.
+\item \code{\link[=show_poi_tags]{show_poi_tags()}} — Display POI labels.
+}
+}
+
 \examples{
 mesh <- Lithics3D::demoFlake1$mesh
 # Ensure normals are up to date:
@@ -95,7 +111,6 @@ ids <- show_poi_tags(
 rgl::pop3d(id = ids)
 rgl::close3d()
 }
-\seealso{
-\code{\link[=mapOnMesh]{mapOnMesh()}}, \code{\link[=mesh_mark_pois]{mesh_mark_pois()}}, \code{\link[rgl:segments3d]{rgl::segments3d()}},
-\code{\link[rgl:text3d]{rgl::text3d()}}, \code{\link[rgl:pop3d]{rgl::pop3d()}}
-}
+\concept{landmarks}
+\concept{points of interest}
+\concept{pois}

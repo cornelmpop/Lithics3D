@@ -1,4 +1,4 @@
-#' Display POI identifiers on a 3D mesh
+#' Display point of interest (POI) identifiers on a 3D mesh
 #'
 #' @description
 #' Displays point-of-interest (POI) identifiers as text labels offset
@@ -51,9 +51,7 @@
 #' segments and text labels, returned invisibly. The IDs can be
 #' passed to [rgl::pop3d()] to remove the objects from the scene.
 #'
-#' @seealso
-#' [Lithics3D::mapOnMesh()], [Lithics3D::mesh_mark_pois()], [rgl::segments3d()],
-#' [rgl::text3d()], [rgl::pop3d()]
+#' @template pois
 #'
 #' @examples
 #' mesh <- Lithics3D::demoFlake1$mesh

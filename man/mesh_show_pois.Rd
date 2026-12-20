@@ -31,6 +31,22 @@ Displays previously recorded POIs on a mesh without entering interactive
 point selection mode. If the associated 3D scene is still available,
 it is updated; otherwise, a new scene is created.
 }
+\section{Other landmarking and POI editing functions}{
+
+
+Functions for recording, editing and displaying landmarks and other
+points of interest (POIs):
+\itemize{
+\item \code{\link[=mesh_mark_pois]{mesh_mark_pois()}} — Record landmarks and other POIs interactively.
+\item \code{\link[=mesh_show_pois]{mesh_show_pois()}} — Display previously recorded POIs.
+\item \code{\link[=move_poi]{move_poi()}} — Reposition an existing POI.
+\item \code{\link[=insert_poi]{insert_poi()}} — Insert a POI at a specified position.
+\item \code{\link[=drop_poi]{drop_poi()}} — Remove the last POI.
+\item \code{\link[=drop_poi_ids]{drop_poi_ids()}} — Remove POIs by identifier.
+\item \code{\link[=show_poi_tags]{show_poi_tags()}} — Display POI labels.
+}
+}
+
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 # Recenter the mesh and its saved POIs/landmarks
@@ -40,6 +56,6 @@ mesh <- Rvcg::vcgUpdateNormals(res$mesh)
 pois <- mesh_show_pois(mesh = mesh, pois = res$coords, show_tags = TRUE)
 \dontshow{\}) # examplesIf}
 }
-\seealso{
-\code{\link[=mesh_mark_pois]{mesh_mark_pois()}}, \code{\link[=move_poi]{move_poi()}}, \code{\link[=drop_poi_ids]{drop_poi_ids()}}, \code{\link[=insert_poi]{insert_poi()}}
-}
+\concept{landmarks}
+\concept{points of interest}
+\concept{pois}
