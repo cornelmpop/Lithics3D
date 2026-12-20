@@ -202,6 +202,55 @@ from an edge landmark (e.g., for measuring edge angles).
 }
 }
 
+\section{General-purpose 2D and 3D geometry}{
+
+\if{html}{\out{<a id="gengeom"></a>}}
+
+2D outlines and cross-sections:
+\itemize{
+\item \code{\link[=poly_angles]{poly_angles()}}: Measure interior angles at the vertices of a closed
+polygon, such as a convex hull.
+\item \code{\link[=lineIntersect2D]{lineIntersect2D()}}: Find where two lines intersect in a profile view.
+\item \code{\link[=rotatePt_2D]{rotatePt_2D()}}: Rotate a point about the origin in the XY plane.
+}
+
+Measurements relative to a reference axis or plane:
+\itemize{
+\item \code{\link[=dist_pt2l]{dist_pt2l()}}: Measure perpendicular distances from 3D points to an
+axis.
+\item \code{\link[=proj_pt2l]{proj_pt2l()}}: Project 3D points orthogonally onto a reference axis
+to compare their positions along it.
+\item \code{\link[=coords_onseg]{coords_onseg()}}: Test whether 3D points lie on a line segment
+within a specified tolerance.
+\item \code{\link[=proj_pt2p]{proj_pt2p()}}: Project points orthogonally onto a reference plane
+and measure their signed distances from it.
+\item \code{\link[=split_pts]{split_pts()}}: Identify points on either side of a plane.
+}
+
+Planes, circles and spheres:
+\itemize{
+\item \code{\link[=planeCoefs]{planeCoefs()}}: Calculate the equation of a plane defined by three
+non-collinear points.
+\item \code{\link[=pc2pt]{pc2pt()}}: Obtain three points on a plane from its equation.
+\item \code{\link[=p2pIntersect]{p2pIntersect()}}: Find the point or lines of intersection of three
+planes.
+\item \code{\link[=circleCenter]{circleCenter()}}: Find the center of a circle through three
+non-collinear points that define its circumference in 3D.
+\item \code{\link[=l2sIntersect]{l2sIntersect()}}: Find where a line intersects a sphere, for example
+to locate points at a given distance from a landmark.
+}
+
+Working with individual triangles/mesh faces:
+\itemize{
+\item \code{\link[=mesh_translate_it]{mesh_translate_it()}}: Extract vertex coordinates as a data frame
+with one row per triangle for calculations across the mesh.
+\item \code{\link[=mesh_triangles]{mesh_triangles()}}: Extract a list of triangles to inspect their
+vertices individually.
+\item \code{\link[=trace_ray]{trace_ray()}}: Find where a measurement line intersects a selected
+set of triangles.
+}
+}
+
 \section{Example datasets and worked examples}{
 
 
@@ -223,15 +272,20 @@ POIs (\code{demoFlake1$lms}).
 \author{
 Cornel M. Pop
 }
+\concept{2D geometry}
+\concept{3D geometry}
 \concept{alignment}
 \concept{angles}
 \concept{curves}
 \concept{depth mapping}
+\concept{geometric intersections}
+\concept{geometry}
 \concept{landmarks}
 \concept{mesh geometry}
 \concept{mesh intersections}
 \concept{mesh segmentation}
 \concept{orientation}
+\concept{orthogonal projection}
 \concept{outline tracing}
 \concept{points of interest}
 \concept{pois}

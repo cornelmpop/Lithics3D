@@ -54,6 +54,7 @@
 #' @template rasterize_pkg
 #' @template areavol_pkg
 #' @template meshgeom_pkg
+#' @template geom_pkg
 #'
 #' @section Example datasets and worked examples:
 #' 
