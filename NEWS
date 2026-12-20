@@ -18,6 +18,7 @@ New features:
 
 Other changes:
 
+* Updated README with information on aliased functions (see New features)
 * Restored the export of the deprecated ptOnSeg() function to
   maintain backward compatibility until its removal in version
   1.0.0. Use coords_onseg() instead.
