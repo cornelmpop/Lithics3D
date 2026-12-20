@@ -64,6 +64,8 @@ points of interest (POIs):
 Curve-based semilandmark generation
 \itemize{
 \item \code{\link[=sPathConnect]{sPathConnect()}}: Connect landmarks along the mesh surface.
+\item \code{\link[=trace_outline]{trace_outline()}}: Extract a closed, clockwise 2D outline for
+semilandmark placement.
 \item \code{\link[=pathResample]{pathResample()}}: Generate equally spaced points along a path/curve.
 }
 

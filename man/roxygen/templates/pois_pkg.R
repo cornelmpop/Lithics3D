@@ -19,6 +19,8 @@
 #' Curve-based semilandmark generation
 #' 
 #' * [sPathConnect()]: Connect landmarks along the mesh surface.
+#' * [trace_outline()]: Extract a closed, clockwise 2D outline for
+#'   semilandmark placement.
 #' * [pathResample()]: Generate equally spaced points along a path/curve.
 #' 
 #' Preparation for patch-based semilandmark placement
