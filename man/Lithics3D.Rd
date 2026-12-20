@@ -54,11 +54,11 @@ points of interest (POIs):
 \itemize{
 \item \code{\link[=mesh_mark_pois]{mesh_mark_pois()}}: Record landmarks and other POIs interactively.
 \item \code{\link[=mesh_show_pois]{mesh_show_pois()}}: Display previously recorded POIs.
-\item \code{\link[=move_poi]{move_poi()}}: Reposition an existing POI.
-\item \code{\link[=insert_poi]{insert_poi()}}: Insert a POI at a specified position.
+\item \code{\link[=poi_move]{poi_move()}}: Reposition an existing POI.
+\item \code{\link[=poi_insert]{poi_insert()}}: Insert a POI at a specified position.
 \item \code{\link[=poi_drop_last]{poi_drop_last()}}: Remove the last POI.
 \item \code{\link[=poi_drop]{poi_drop()}}: Remove POIs by identifier.
-\item \code{\link[=show_poi_tags]{show_poi_tags()}}: Display POI labels.
+\item \code{\link[=poi_show_tags]{poi_show_tags()}}: Display POI labels.
 }
 
 Curve-based semilandmark generation
@@ -186,7 +186,7 @@ Measuring thickness and locating landmarks:
 \itemize{
 \item \code{\link[=mesh_intersect_rays]{mesh_intersect_rays()}}: Locate points on opposite faces of an object
 to measure thickness at selected positions and in chosen directions.
-\item \code{\link[=proj_poi]{proj_poi()}}: Project a selected point onto a mesh surface, e.g.,
+\item \code{\link[=poi_proj]{poi_proj()}}: Project a selected point onto a mesh surface, e.g.,
 when recording landmarks interactively.
 \item \code{\link[=mapOnMesh]{mapOnMesh()}}: Match recorded landmarks or other POIs to the nearest mesh
 vertices. Useful, for example, in tracing paths along an artifact's

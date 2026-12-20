@@ -21,7 +21,7 @@
 #' @concept points of interest
 #' @seealso [mesh_intersect_rays()] for the ray tracing implementation.
 #' @export
-proj_poi <- function(ray, mesh) {
+poi_proj <- function(ray, mesh) {
 
   # Basic input checking to make sure we don't do something silly
   stopifnot(identical(dim(ray), as.integer(c(2, 3))))
@@ -39,6 +39,19 @@ proj_poi <- function(ray, mesh) {
 
   return(res[[1]][res_i, ])
 }
+#' Project a point of interest onto a mesh (deprecated)
+#'
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Use [poi_proj()] instead. The arguments and behaviour are unchanged.
+#'
+#' @inherit poi_proj params return
+#' @export
+proj_poi <- function(ray, mesh) {
+  .Deprecated("poi_proj")
+  poi_proj(ray, mesh)
+}
+
 
 #' Drop the last point of interest (POI) (deprecated).
 #'
@@ -191,7 +204,7 @@ poi_drop_last <- function(pois) {
 #' pixels: `c(left, top, right, bottom)`.
 #'
 #' @param show_tags Logical. If `TRUE`, display each POI's `Tag` using
-#' [show_poi_tags()]. Defaults to `FALSE`.
+#' [poi_show_tags()]. Defaults to `FALSE`.
 #' 
 #' @param max_new_pois Maximum number of new POIs to record before returning.
 #' Defaults to `Inf`.
@@ -227,7 +240,7 @@ poi_drop_last <- function(pois) {
 #'
 #' - `Tag` (col 4): The current order of the POIs, 1 to N. The `id` argument of
 #'   the editing function refers to the value stored in this column. Note that
-#'   operations that modify POI order, such as the `insert_poi()` and
+#'   operations that modify POI order, such as the `poi_insert()` and
 #'   `poi_drop()` change the values in this column.
 #'
 #' - `Uid` (col 5): Reserved for internal permanent POI IDs. Do not modify.
@@ -363,7 +376,7 @@ mesh_mark_pois <- function(mesh, pois = data.frame(), button = "right",
         # Add support for show_tags
         if (show_tags) {
           #scene_tag <- paste0("Lithics3D-poi-", point_id)
-          show_poi_tags(pois[i, ], mesh, scene_tag = poi_scene_tag)
+          poi_show_tags(pois[i, ], mesh, scene_tag = poi_scene_tag)
         }
       }
     }
@@ -397,7 +410,7 @@ mesh_mark_pois <- function(mesh, pois = data.frame(), button = "right",
 
     # Find matching point on mesh surface (note: the function here could be
     # replaced with something better/faster):
-    poi_coord <- proj_poi(ray, mesh)
+    poi_coord <- poi_proj(ray, mesh)
 
     if (length(poi_coord) > 0) {
       tag <- nrow(pois) + 1L # Keep as integer
@@ -415,7 +428,7 @@ mesh_mark_pois <- function(mesh, pois = data.frame(), button = "right",
       # Enable support for show_tags
       if (show_tags) {
         #scene_tag <- paste0("Lithics3D-poi-", point_id)
-        show_poi_tags(pois[nrow(pois), ], mesh, scene_tag = poi_scene_tag)
+        poi_show_tags(pois[nrow(pois), ], mesh, scene_tag = poi_scene_tag)
       }
       
       if (nrow(pois) - initial_n >= max_new_pois) {

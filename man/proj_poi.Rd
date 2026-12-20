@@ -2,7 +2,7 @@
 % Please edit documentation in R/mesh_mark_pois.R
 \name{proj_poi}
 \alias{proj_poi}
-\title{Determine Point of Interest (POI) on a mesh surface using ray tracing}
+\title{Project a point of interest onto a mesh (deprecated)}
 \usage{
 proj_poi(ray, mesh)
 }
@@ -16,19 +16,8 @@ that define the ray.}
 A vector with the x, y, and z coordinates of the POI.
 }
 \description{
-\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
 }
 \details{
-Determines the location of a POI on the mesh surface based on a ray. This
-function is used internally by the \code{\link[=mesh_mark_pois]{mesh_mark_pois()}} function,
-and may not be very useful in other contexts.
-
-The function uses ray tracing to project the given ray onto the
-mesh surface and finds the closest intersection point. If the ray does not
-intersect with the mesh, an empty object is returned.
+Use \code{\link[=poi_proj]{poi_proj()}} instead. The arguments and behaviour are unchanged.
 }
-\seealso{
-\code{\link[=mesh_intersect_rays]{mesh_intersect_rays()}} for the ray tracing implementation.
-}
-\concept{points of interest}
-\concept{ray tracing}

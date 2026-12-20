@@ -7,7 +7,7 @@
 #'   each input line, in both directions from its origin.
 #' * [trace_ray()]: Find where a measurement line intersects a selected
 #'   set of triangles.
-#' * [proj_poi()]: Find the mesh intersection closest to the ray's origin.
+#' * [poi_proj()]: Find the mesh intersection closest to the ray's origin.
 #' * [mapOnMesh()]: Match landmarks and other POIs to their nearest mesh
 #'   vertices.
 #' * [edgesOnPlane()]: Identify mesh edges cut by a cross-section plane.

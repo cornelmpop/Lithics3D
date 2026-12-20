@@ -44,7 +44,7 @@ otherwise, it's faster to run with parallel processing disabled.
 each input line, in both directions from its origin.
 \item \code{\link[=trace_ray]{trace_ray()}}: Find where a measurement line intersects a selected
 set of triangles.
-\item \code{\link[=proj_poi]{proj_poi()}}: Find the mesh intersection closest to the ray's origin.
+\item \code{\link[=poi_proj]{poi_proj()}}: Find the mesh intersection closest to the ray's origin.
 \item \code{\link[=mapOnMesh]{mapOnMesh()}}: Match landmarks and other POIs to their nearest mesh
 vertices.
 \item \code{\link[=edgesOnPlane]{edgesOnPlane()}}: Identify mesh edges cut by a cross-section plane.

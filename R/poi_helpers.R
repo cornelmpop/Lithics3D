@@ -138,14 +138,14 @@
   #              color = point_color, size = point_size)
   #  
   #if (show_tags) {
-  #  show_poi_tags(pois, mesh, scene_tag = scene_id)
+  #  poi_show_tags(pois, mesh, scene_tag = scene_id)
   # Keep each POI independently removable after a refresh.
   for (i in seq_len(nrow(pois))) {
     poi_scene_tag <- paste0(scene_id, "/poi/", pois$Tag[i])
     rgl::points3d(pois[i, 1:3], tag = poi_scene_tag,
                   color = point_color[i], size = point_size)
     if (show_tags) {
-      show_poi_tags(pois[i, ], mesh, scene_tag = poi_scene_tag)
+      poi_show_tags(pois[i, ], mesh, scene_tag = poi_scene_tag)
     }  
   }
   invisible(pois)
@@ -161,7 +161,7 @@
 #'
 #' @param pois A data frame returned by [mesh_mark_pois()].
 #' @param id The value in the `Tag` column identifying the POI to move (which
-#' corresponds to the value displayed by [show_poi_tags()] or
+#' corresponds to the value displayed by [poi_show_tags()] or
 #' [mesh_mark_pois()] if run with `show_tags = TRUE`).
 #' @param mesh A triangular mesh object (`mesh3d`) on which to select the new
 #' point.
@@ -184,11 +184,11 @@
 #' \dontrun{
 #' mesh <- mesh_recenter(demoFlake2$mesh)$mesh
 #' pois <- mesh_mark_pois(mesh)
-#' pois <- move_poi(pois, id = 1, mesh = mesh)
+#' pois <- poi_move(pois, id = 1, mesh = mesh)
 #' }
 #'
 #' @export
-move_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
+poi_move <- function(pois, id, mesh, button = "right", prev_color = NULL,
                      color = "red", size = NULL, window_size = NULL,
                      show_tags = NULL) {
   # Check the input first
@@ -229,6 +229,24 @@ move_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
   return(pois)
 }
 
+#' Move a point of interest (deprecated)
+#'
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Use [poi_move()] instead. The arguments and behaviour are unchanged.
+#'
+#' @inherit poi_move params return
+#' @export
+move_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
+                       color = "red", size = NULL, window_size = NULL,
+                       show_tags = NULL) {
+  .Deprecated("poi_move")
+  poi_move(pois, id, mesh, button = button, prev_color = prev_color,
+             color = color, size = size, window_size = window_size,
+             show_tags = show_tags)
+}
+
+
 #' Insert a point of interest
 #'
 #' `r lifecycle::badge("experimental")`
@@ -262,11 +280,11 @@ move_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
 #' \dontrun{
 #' mesh <- mesh_recenter(demoFlake2$mesh)$mesh
 #' pois <- mesh_mark_pois(mesh)
-#' pois <- insert_poi(pois, id = 2, mesh = mesh)
+#' pois <- poi_insert(pois, id = 2, mesh = mesh)
 #' }
 #'
 #' @export
-insert_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
+poi_insert <- function(pois, id, mesh, button = "right", prev_color = NULL,
                        color = "red", size = NULL, window_size = NULL,
                        show_tags = NULL) {
   # Validate input
@@ -309,6 +327,23 @@ insert_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
   .refresh_poi_scene(pois, mesh)
   
   return(pois)
+}
+
+#' Insert a point of interest (deprecated)
+#'
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Use [poi_insert()] instead. The arguments and behaviour are unchanged.
+#'
+#' @inherit poi_insert params return
+#' @export
+insert_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
+                       color = "red", size = NULL, window_size = NULL,
+                       show_tags = NULL) {
+  .Deprecated("poi_insert")
+  poi_insert(pois, id, mesh, button = button, prev_color = prev_color,
+             color = color, size = size, window_size = window_size,
+             show_tags = show_tags)
 }
 
 #' Remove points of interest by identifier
@@ -399,7 +434,7 @@ drop_poi_ids <- function(pois, ids, mesh = NULL, refresh_scene = FALSE) {
 #'   mesh units. Any additional columns must conform to the POI data structure
 #'   described in [mesh_mark_pois()].
 #' @param show_tags Logical. If `TRUE`, display POI identifiers using
-#'   [show_poi_tags()]. If `FALSE`, hide them. If `NULL` (the default),
+#'   [poi_show_tags()]. If `FALSE`, hide them. If `NULL` (the default),
 #'   retain the current setting when the associated scene is still open;
 #'   otherwise, default to `FALSE`.
 #'

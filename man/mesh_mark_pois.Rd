@@ -40,7 +40,7 @@ vector of length 4 specifying the interactive window location in
 pixels: \code{c(left, top, right, bottom)}.}
 
 \item{show_tags}{Logical. If \code{TRUE}, display each POI's \code{Tag} using
-\code{\link[=show_poi_tags]{show_poi_tags()}}. Defaults to \code{FALSE}.}
+\code{\link[=poi_show_tags]{poi_show_tags()}}. Defaults to \code{FALSE}.}
 
 \item{max_new_pois}{Maximum number of new POIs to record before returning.
 Defaults to \code{Inf}.}
@@ -85,7 +85,7 @@ by users and whose names are re-set by the internal caster, are:
 \item \code{x}, \code{y}, \code{z} (cols 1 - 3): The coordinates of the POI, in mesh units.
 \item \code{Tag} (col 4): The current order of the POIs, 1 to N. The \code{id} argument of
 the editing function refers to the value stored in this column. Note that
-operations that modify POI order, such as the \code{insert_poi()} and
+operations that modify POI order, such as the \code{poi_insert()} and
 \code{poi_drop()} change the values in this column.
 \item \code{Uid} (col 5): Reserved for internal permanent POI IDs. Do not modify.
 }
@@ -120,11 +120,11 @@ points of interest (POIs):
 \itemize{
 \item \code{\link[=mesh_mark_pois]{mesh_mark_pois()}} — Record landmarks and other POIs interactively.
 \item \code{\link[=mesh_show_pois]{mesh_show_pois()}} — Display previously recorded POIs.
-\item \code{\link[=move_poi]{move_poi()}} — Reposition an existing POI.
-\item \code{\link[=insert_poi]{insert_poi()}} — Insert a POI at a specified position.
+\item \code{\link[=poi_move]{poi_move()}} — Reposition an existing POI.
+\item \code{\link[=poi_insert]{poi_insert()}} — Insert a POI at a specified position.
 \item \code{\link[=poi_drop_last]{poi_drop_last()}} — Remove the last POI.
 \item \code{\link[=poi_drop]{poi_drop()}} — Remove POIs by identifier.
-\item \code{\link[=show_poi_tags]{show_poi_tags()}} — Display POI labels.
+\item \code{\link[=poi_show_tags]{poi_show_tags()}} — Display POI labels.
 }
 }
 

@@ -2,7 +2,7 @@
 % Please edit documentation in R/show_poi_tags.R
 \name{show_poi_tags}
 \alias{show_poi_tags}
-\title{Display point of interest (POI) identifiers on a 3D mesh}
+\title{Display point of interest (POI) identifiers on a 3D mesh (deprecated)}
 \usage{
 show_poi_tags(
   pois,
@@ -48,69 +48,8 @@ segments and text labels, returned invisibly. The IDs can be
 passed to \code{\link[rgl:pop3d]{rgl::pop3d()}} to remove the objects from the scene.
 }
 \description{
-Displays point-of-interest (POI) identifiers as text labels offset
-from the surface of a 3D mesh. Each label is connected to the
-corresponding nearest mesh vertex by a line segment.
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
 }
 \details{
-Each POI is mapped to its nearest mesh vertex using
-\code{\link[=mapOnMesh]{mapOnMesh()}}. The corresponding vertex normal is
-normalized to unit length and multiplied by \code{distance} to
-determine the position of the label.
-
-A line segment is drawn from the selected mesh vertex to the
-displaced position, where the POI identifier is displayed.
-
-Label positions are therefore calculated relative to the nearest
-mesh vertices, rather than the original POI coordinates. The magnitude of
-resulting discrepancy depends on the spatial resolution of the
-mesh.
-
-The function assumes that the mesh contains valid vertex normals.
-Their orientation is not checked or modified. If labels appear
-inside the specimen, reverse the sign of \code{distance}.
-
-The function adds objects to the active \code{rgl} scene. It does not
-open a new scene, clear existing objects, or modify the mesh.
+Use \code{\link[=poi_show_tags]{poi_show_tags()}} instead. The arguments and behaviour are unchanged.
 }
-\section{Other landmarking and POI editing functions}{
-
-
-Functions for recording, editing and displaying landmarks and other
-points of interest (POIs):
-\itemize{
-\item \code{\link[=mesh_mark_pois]{mesh_mark_pois()}} — Record landmarks and other POIs interactively.
-\item \code{\link[=mesh_show_pois]{mesh_show_pois()}} — Display previously recorded POIs.
-\item \code{\link[=move_poi]{move_poi()}} — Reposition an existing POI.
-\item \code{\link[=insert_poi]{insert_poi()}} — Insert a POI at a specified position.
-\item \code{\link[=poi_drop_last]{poi_drop_last()}} — Remove the last POI.
-\item \code{\link[=poi_drop]{poi_drop()}} — Remove POIs by identifier.
-\item \code{\link[=show_poi_tags]{show_poi_tags()}} — Display POI labels.
-}
-}
-
-\examples{
-mesh <- Lithics3D::demoFlake1$mesh
-# Ensure normals are up to date:
-mesh <- Rvcg::vcgUpdateNormals(mesh)
-
-pois <- data.frame(Lithics3D::demoFlake1$lms)
-pois$Tag <- rownames(pois)
-
-# Display the mesh and landmark labels (unless not in an interactive mode)
-rgl::open3d(useNULL = !interactive())
-rgl::shade3d(mesh, col = "green")
-rgl::points3d(pois, col="red", size = 10)
-ids <- show_poi_tags(
-  pois, mesh,
-  distance = 10,
-  text_size = 1.2
-)
-
-# Remove the labels and their connecting lines
-rgl::pop3d(id = ids)
-rgl::close3d()
-}
-\concept{landmarks}
-\concept{points of interest}
-\concept{pois}

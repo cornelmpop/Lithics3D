@@ -10,7 +10,7 @@
 #' * [mesh_intersect_rays()]: Locate points on opposite faces of an object
 #'   to measure thickness at selected positions and in chosen directions.
 #'
-#' * [proj_poi()]: Project a selected point onto a mesh surface, e.g.,
+#' * [poi_proj()]: Project a selected point onto a mesh surface, e.g.,
 #'   when recording landmarks interactively.
 #'
 #' * [mapOnMesh()]: Match recorded landmarks or other POIs to the nearest mesh

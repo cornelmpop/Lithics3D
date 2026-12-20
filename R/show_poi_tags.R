@@ -65,7 +65,7 @@
 #' rgl::open3d(useNULL = !interactive())
 #' rgl::shade3d(mesh, col = "green")
 #' rgl::points3d(pois, col="red", size = 10)
-#' ids <- show_poi_tags(
+#' ids <- poi_show_tags(
 #'   pois, mesh,
 #'   distance = 10,
 #'   text_size = 1.2
@@ -75,7 +75,7 @@
 #' rgl::pop3d(id = ids)
 #' rgl::close3d()
 #' @export
-show_poi_tags <- function(pois, mesh, distance = 10,
+poi_show_tags <- function(pois, mesh, distance = 10,
                           text_size = 1, line_col = "red", text_col = "black",
                           scene_tag = NULL) {
   
@@ -122,4 +122,23 @@ show_poi_tags <- function(pois, mesh, distance = 10,
   }
 
   invisible(c(seg_ids, label_ids))
+}
+
+
+#' Display point of interest (POI) identifiers on a 3D mesh (deprecated)
+#'
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Use [poi_show_tags()] instead. The arguments and behaviour are unchanged.
+#'
+#' @inherit poi_show_tags params return
+#' @export
+show_poi_tags <- function(pois, mesh, distance = 10,
+                          text_size = 1, line_col = "red", text_col = "black",
+                          scene_tag = NULL) {
+  
+  .Deprecated("poi_show_tags")
+  poi_show_tags(pois, mesh, distance = distance, text_size = text_size,
+                line_col = line_col, text_col = text_col,
+                scene_tag = scene_tag)
 }

@@ -72,7 +72,7 @@ test_that("poi_drop_last removes the label of a POI just marked", {
       if (length(clicks) == 0) return(NULL)
       k <- clicks[[1]]; clicks <<- clicks[-1]; k
     },
-    proj_poi = function(...) c(0, 0, -1), # the click lands at the bottom
+    poi_proj = function(...) c(0, 0, -1), # the click lands at the bottom
     .package = "Lithics3D"# needed once TESTTHAT is "false"
   )
 
@@ -164,32 +164,41 @@ test_that("mesh_mark_pois works as expected", {
                    cbind(pois_valid[1, ], Uid = NA))
 })
 
-test_that("proj_poi works as expected", {
+test_that("poi_proj works as expected", {
   
   # Check for conformity with documentation:
   # Bad ray input (should be 2x3)
-  expect_error(proj_poi(data.frame(), demoSphere))
-  expect_error(proj_poi(data.frame(x = c(1), y = c(1), z = c(1)),
+  expect_error(poi_proj(data.frame(), demoSphere))
+  expect_error(poi_proj(data.frame(x = c(1), y = c(1), z = c(1)),
                         demoSphere))
-  expect_error(proj_poi(data.frame(x = c(1), y = c(1), z = c(1), z1 = c(1)),
+  expect_error(poi_proj(data.frame(x = c(1), y = c(1), z = c(1), z1 = c(1)),
                         demoSphere))
   
   # Valid ray:
   ray <- data.frame(x = c(0, 0), y = c(0, 0), z = c(100, 99))
   
   # Multiple intersections:
-  res <- proj_poi(as.matrix(ray), demoSphere)
+  res <- poi_proj(as.matrix(ray), demoSphere)
   expect_true(is.numeric(res))
   expect_identical(round(as.numeric(res), 10), round(c(0, 0, 0.9690877984), 10))
   
   # Single intersection:
-  res <- proj_poi(as.matrix(ray), demoSurface)
+  res <- poi_proj(as.matrix(ray), demoSurface)
   expect_identical(round(as.numeric(res), 10), round(c(0, 0, 1.64354), 10))
   
   # No intersection:
   ray <- data.frame(x = c(0, 1), y = c(0, 0), z = c(100, 100))
-  expect_equal(nrow(proj_poi(as.matrix(ray), demoSurface)), 0)
+  expect_equal(nrow(poi_proj(as.matrix(ray), demoSurface)), 0)
 
+})
+
+# Deprecation test - to be removed in version 1.0.0
+test_that("proj_poi() warns users to switch to poi_proj()", {
+  ray <- rbind(c(0, 0, 2), c(0, 0, 1))
+  w <- expect_warning(result <- proj_poi(ray, demoSphere),
+                      class = "deprecatedWarning")
+  expect_identical(w$new, "poi_proj")
+  expect_identical(result, poi_proj(ray, demoSphere))
 })
 
 # Tests to accompany new behaviour introduced with the switch to casting with
@@ -251,16 +260,16 @@ test_that("a new POI gets NA in Uid and the user's columns", {
 # with as_pois()
 
 # Basic tests for the other POI editors:
-test_that("move_poi casts plain coordinates before selection", {
+test_that("poi_move casts plain coordinates before selection", {
   local_mocked_bindings(mesh_mark_pois = function(mesh, pois, ...) pois)
-  res <- move_poi(matrix(c(1, 2, 3), nrow = 1), id = 1, mesh = NULL)
+  res <- poi_move(matrix(c(1, 2, 3), nrow = 1), id = 1, mesh = NULL)
   expect_equal(lapply(res, identity),
                list(x = 1, y = 2, z = 3, Tag = 1, Uid = NA))
 })
 
-test_that("insert_poi casts plain coordinates before selection", {
+test_that("poi_insert casts plain coordinates before selection", {
   local_mocked_bindings(mesh_mark_pois = function(mesh, pois, ...) pois)
-  res <- insert_poi(matrix(c(1, 2, 3), nrow = 1), id = 1, mesh = NULL)
+  res <- poi_insert(matrix(c(1, 2, 3), nrow = 1), id = 1, mesh = NULL)
   expect_equal(lapply(res, identity),
                list(x = 1, y = 2, z = 3, Tag = 1, Uid = NA))
 })
@@ -279,23 +288,43 @@ test_that("drop_poi_ids() warns users to switch to poi_drop()", {
   expect_identical(w$new, "poi_drop")
 })
 
+# Deprecation tests - to be removed in version 1.0.0
+test_that("insert_poi() and move_poi() warn and forward arguments", {
+  local_mocked_bindings(
+    poi_insert = function(..., show_tags) show_tags,
+    poi_move = function(..., size) size
+  )
+  p <- matrix(1:3, nrow = 1)
+  
+  w <- expect_warning(inserted <- insert_poi(p, 1, NULL, show_tags = TRUE),
+                      class = "deprecatedWarning")
+  expect_identical(w$new, "poi_insert")
+  expect_true(inserted)
+  
+  w <- expect_warning(moved <- move_poi(p, 1, NULL, size = 2),
+                      class = "deprecatedWarning")
+  expect_identical(w$new, "poi_move")
+  expect_identical(moved, 2)
+})
+
+
 # Mock point selection/projection, but run the real marking and editing code
 test_that("moves and insertions preserve user columns", {
   on.exit(close3d(rgl.dev.list()))
   withr::local_envvar(TESTTHAT = "false")
   local_mocked_bindings(
     rgl.select = function(...) c(.5, .5, .5, .5),
-    proj_poi = function(...) c(0, 0, -1), .package = "Lithics3D")
+    poi_proj = function(...) c(0, 0, -1), .package = "Lithics3D")
 
   p <- data.frame(x = 0, y = 0, z = 1, Tag = 1L, Uid = NA, note = "tip")
   
   # Moving changes coordinates but keeps the existing row's metadata.
-  moved <- move_poi(p, 1, demoSphere)
+  moved <- poi_move(p, 1, demoSphere)
   expect_equal(as.numeric(moved[1, 1:3]), c(0, 0, -1))
   expect_identical(moved$note, "tip")
   
   # Inserting before that row gives only the new row missing metadata.
-  inserted <- insert_poi(p, 1, demoSphere)
+  inserted <- poi_insert(p, 1, demoSphere)
   expect_equal(inserted$z, c(-1, 1))
   expect_equal(inserted$Tag, 1:2)
   expect_identical(inserted$note, c(NA_character_, "tip"))
@@ -317,8 +346,8 @@ test_that("marking and editing rebuild closed scenes in their own window", {
 
   for (edit in list(
     function(p) mesh_mark_pois(demoSphere, p),
-    function(p) move_poi(p, 1, demoSphere),
-    function(p) insert_poi(p, 1, demoSphere))) {
+    function(p) poi_move(p, 1, demoSphere),
+    function(p) poi_insert(p, 1, demoSphere))) {
     set3d(other)
     q <- edit(p)
     # Recreate the mesh in a new window, leaving the unrelated one alone.

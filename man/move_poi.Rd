@@ -2,7 +2,7 @@
 % Please edit documentation in R/poi_helpers.R
 \name{move_poi}
 \alias{move_poi}
-\title{Move a point of interest}
+\title{Move a point of interest (deprecated)}
 \usage{
 move_poi(
   pois,
@@ -20,7 +20,7 @@ move_poi(
 \item{pois}{A data frame returned by \code{\link[=mesh_mark_pois]{mesh_mark_pois()}}.}
 
 \item{id}{The value in the \code{Tag} column identifying the POI to move (which
-corresponds to the value displayed by \code{\link[=show_poi_tags]{show_poi_tags()}} or
+corresponds to the value displayed by \code{\link[=poi_show_tags]{poi_show_tags()}} or
 \code{\link[=mesh_mark_pois]{mesh_mark_pois()}} if run with \code{show_tags = TRUE}).}
 
 \item{mesh}{A triangular mesh object (\code{mesh3d}) on which to select the new
@@ -39,39 +39,8 @@ A data frame containing the updated POIs, with columns "x", "y",
 unchanged.
 }
 \description{
-\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
 }
 \details{
-Replaces one existing point of interest (POI) with a newly selected point on
-the mesh.
-
-Only the scene objects belonging to this POI set are redrawn. Other objects
-in the RGL scene are left unchanged.
+Use \code{\link[=poi_move]{poi_move()}} instead. The arguments and behaviour are unchanged.
 }
-\section{Other landmarking and POI editing functions}{
-
-
-Functions for recording, editing and displaying landmarks and other
-points of interest (POIs):
-\itemize{
-\item \code{\link[=mesh_mark_pois]{mesh_mark_pois()}} — Record landmarks and other POIs interactively.
-\item \code{\link[=mesh_show_pois]{mesh_show_pois()}} — Display previously recorded POIs.
-\item \code{\link[=move_poi]{move_poi()}} — Reposition an existing POI.
-\item \code{\link[=insert_poi]{insert_poi()}} — Insert a POI at a specified position.
-\item \code{\link[=poi_drop_last]{poi_drop_last()}} — Remove the last POI.
-\item \code{\link[=poi_drop]{poi_drop()}} — Remove POIs by identifier.
-\item \code{\link[=show_poi_tags]{show_poi_tags()}} — Display POI labels.
-}
-}
-
-\examples{
-\dontrun{
-mesh <- mesh_recenter(demoFlake2$mesh)$mesh
-pois <- mesh_mark_pois(mesh)
-pois <- move_poi(pois, id = 1, mesh = mesh)
-}
-
-}
-\concept{landmarks}
-\concept{points of interest}
-\concept{pois}
