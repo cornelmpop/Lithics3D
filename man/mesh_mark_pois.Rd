@@ -20,7 +20,7 @@ mesh_mark_pois(
 \item{mesh}{A triangular mesh object (\code{mesh3d}) to be marked.}
 
 \item{pois}{(Optional) A data frame representing previously marked POIs. It
-should be the output of a previous run of this or the \code{\link[=drop_poi]{drop_poi()}} function.}
+should be the output of a previous run of this or the \code{\link[=poi_drop_last]{poi_drop_last()}} function.}
 
 \item{button}{The mouse button used for marking POIs. Defaults to "right".
 See \code{\link[rgl:rgl.select]{rgl::rgl.select()}} for details.}
@@ -122,7 +122,7 @@ points of interest (POIs):
 \item \code{\link[=mesh_show_pois]{mesh_show_pois()}} — Display previously recorded POIs.
 \item \code{\link[=move_poi]{move_poi()}} — Reposition an existing POI.
 \item \code{\link[=insert_poi]{insert_poi()}} — Insert a POI at a specified position.
-\item \code{\link[=drop_poi]{drop_poi()}} — Remove the last POI.
+\item \code{\link[=poi_drop_last]{poi_drop_last()}} — Remove the last POI.
 \item \code{\link[=drop_poi_ids]{drop_poi_ids()}} — Remove POIs by identifier.
 \item \code{\link[=show_poi_tags]{show_poi_tags()}} — Display POI labels.
 }
@@ -136,7 +136,7 @@ mesh <- mesh_recenter(demoFlake2$mesh)$mesh # Ensure the mesh is centered
 pois <- mesh_mark_pois(mesh)
 
 # Drop the last POI and update the 3D scene
-pois <- drop_poi(pois)
+pois <- poi_drop_last(pois)
 
 # Close the 3D scene
 rgl::close3d()

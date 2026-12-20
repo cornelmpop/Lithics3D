@@ -12,7 +12,7 @@
 #' * [mesh_show_pois()]: Display previously recorded POIs.
 #' * [move_poi()]: Reposition an existing POI.
 #' * [insert_poi()]: Insert a POI at a specified position.
-#' * [drop_poi()]: Remove the last POI.
+#' * [poi_drop_last()]: Remove the last POI.
 #' * [drop_poi_ids()]: Remove POIs by identifier.
 #' * [show_poi_tags()]: Display POI labels.
 #' 

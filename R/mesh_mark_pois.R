@@ -40,13 +40,14 @@ proj_poi <- function(ray, mesh) {
   return(res[[1]][res_i, ])
 }
 
-#' Drop the last point of interest (POI).
+#' Drop the last point of interest (POI) (deprecated).
 #'
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("deprecated")`
 #'
-#' Removes the last POI from the given dataset, updates the current 3D scene
-#' accordingly, and returns the modified dataset.
+#' Use [poi_drop_last()] instead. With the default arguments, both
+#' functions update the associated RGL scene in the same way.
 #'
+#' @inherit poi_drop_last return
 #' @note
 #' - The input is not modified in place
 #' - The function only performs minimal checks of whether the scene has been
@@ -59,23 +60,48 @@ proj_poi <- function(ray, mesh) {
 #' @param tt_override A boolean parameter used for internal testing. It should
 #' never be set to TRUE.
 #'
-#' @return A reduced data frame
-#'
 #' @examplesIf interactive()
-
 #' # Example usage:
 #' # Create a dataset with marked POIs
 #' mesh <- mesh_recenter(demoFlake2$mesh)$mesh
 #' pois <- mesh_mark_pois(mesh)
 #'
 #' # Drop the last POI and update the 3D scene
-#' pois <- drop_poi(pois)
+#' pois <- poi_drop_last(pois)
+#'
+#' @export
+drop_poi <- function(pois, tt_override = FALSE) {
+  .Deprecated("poi_drop_last")
+  .poi_drop_last(pois, tt_override = tt_override)
+}
+
+#' Drop the last point of interest (POI)
+#'
+#' `r lifecycle::badge("experimental")`
+#'
+#' Removes the last POI and any associated label and connector from
+#' the RGL scene. Assign the result back to `pois` to keep the data
+#' in sync with the scene.
+#'
+#' @param pois A non-empty POI data frame from [mesh_mark_pois()].
+#'   Its RGL scene must still be open and the last point must match.
+#'
+#' @return The POI data frame without its last row.
+#'
+#' @examplesIf interactive()
+#' mesh <- mesh_recenter(demoFlake2$mesh)$mesh
+#' pois <- mesh_mark_pois(mesh)
+#' if (nrow(pois) > 0) pois <- poi_drop_last(pois)
 #'
 #' @keywords 3D landmark interactive
 #' @template pois
-#' 
 #' @export
-drop_poi <- function(pois, tt_override = FALSE) {
+poi_drop_last <- function(pois) {
+  .poi_drop_last(pois)
+}
+
+#' @keywords internal
+.poi_drop_last <- function(pois, tt_override = FALSE) {
 
   # Cast to ensure compliance with current POI specs.
   pois <- .as_pois(pois)
@@ -145,7 +171,7 @@ drop_poi <- function(pois, tt_override = FALSE) {
 #' @param mesh A triangular mesh object (`mesh3d`) to be marked.
 #'
 #' @param pois (Optional) A data frame representing previously marked POIs. It
-#' should be the output of a previous run of this or the [drop_poi()] function.
+#' should be the output of a previous run of this or the [poi_drop_last()] function.
 #'
 #' @param button The mouse button used for marking POIs. Defaults to "right".
 #' See [rgl::rgl.select()] for details.
@@ -236,7 +262,7 @@ drop_poi <- function(pois, tt_override = FALSE) {
 #' pois <- mesh_mark_pois(mesh)
 #'
 #' # Drop the last POI and update the 3D scene
-#' pois <- drop_poi(pois)
+#' pois <- poi_drop_last(pois)
 #'
 #' # Close the 3D scene
 #' rgl::close3d()

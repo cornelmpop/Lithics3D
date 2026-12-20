@@ -1,4 +1,4 @@
-test_that("drop_poi works as expected", {
+test_that("poi_drop_last works as expected", {
 
   # Valid input (on recentered demoFlake2):
   pois_valid <- data.frame(x = c(-13.64775, -15.49624, -16.65366),
@@ -10,21 +10,20 @@ test_that("drop_poi works as expected", {
                            z = c(1.998031, 5.475765),
                            Tag = c(1, 2), Uid = NA)
   
-  expect_error(drop_poi(list(x = 1, y = 2, z = 3, Tag = 1)),
+  expect_error(poi_drop_last(list(x = 1, y = 2, z = 3, Tag = 1)),
           "'pois' needs to be a data.frame-like object with at least 3 columns")
-  expect_error(drop_poi(data.frame()),
+  expect_error(poi_drop_last(data.frame()),
                "Invalid input. 'pois' must be a non-empty data frame.")
   
   pois_invalid <- data.frame(x = c(1), y = c(1), z = c(1), tag = c("A"))
-  expect_error(drop_poi(pois_invalid),
+  expect_error(poi_drop_last(pois_invalid),
                "'Tag' must contain consecutive values starting at 1.")
 
   # Should pass all checks except for an active 3D scene
-  expect_error(drop_poi(pois_valid),
+  expect_error(poi_drop_last(pois_valid),
                "3D scene closed, modified, or out of sync with POI list.")
-  
-  # Bypass check for 3D scene to ensure output is valid.
-  expect_equal(structure(drop_poi(pois_valid, tt_override = TRUE),
+  # Bypass the scene check to check the returned data.
+  expect_equal(structure(.poi_drop_last(pois_valid, tt_override = TRUE),
                          scene_id = NULL, rgl_device = NULL,
                          scene_style = NULL),
                res_valid)
@@ -32,7 +31,7 @@ test_that("drop_poi works as expected", {
 
 # Tests to accompany new behaviour introduced with the switch to casting
 # with as_pois()
-test_that("drop_poi() removes the last POI from the data and the scene", {
+test_that("poi_drop_last removes the last POI from the data and the scene", {
   withr::local_options(rgl.useNULL = TRUE)
   withr::local_envvar(TESTTHAT = "true")
   start <- data.frame(x = 0, y = 0, z = c(1, -1), Tag = 1:2)
@@ -41,12 +40,12 @@ test_that("drop_poi() removes the last POI from the data and the scene", {
   on.exit(close3d(device_id))
   
   shape_count <- nrow(ids3d(type = "shapes"))
-  remaining_pois <- drop_poi(pois)
+  remaining_pois <- poi_drop_last(pois)
   expect_equal(remaining_pois$Tag, 1)
   expect_identical(nrow(ids3d(type = "shapes")), shape_count - 1L)
 })
 
-test_that("drop_poi() also removes the last POI's label", {
+test_that("poi_drop_last also removes the last POI's label", {
   withr::local_options(rgl.useNULL = TRUE)
   withr::local_envvar(TESTTHAT = "true")
   start <- data.frame(x = 0, y = 0, z = c(1, -1), Tag = 1:2)
@@ -56,7 +55,7 @@ test_that("drop_poi() also removes the last POI's label", {
   on.exit(close3d(device_id))
   
   shape_count <- nrow(ids3d(type = "shapes"))
-  drop_poi(pois)
+  poi_drop_last(pois)
   # Remove the point, connector and label.
   expect_identical(nrow(ids3d(type = "shapes")), shape_count - 3L)
 })
@@ -64,7 +63,7 @@ test_that("drop_poi() also removes the last POI's label", {
 # with as_pois()
 
 # b0025 - regression test agains Issue #25.
-test_that("drop_poi() removes the label of a POI just marked", {
+test_that("poi_drop_last removes the label of a POI just marked", {
   on.exit(close3d(rgl.dev.list()))
   withr::local_envvar(TESTTHAT = "false") # let the marking loop run
   clicks <- list(c(0.5, 0.5, 0.5, 0.5)) # one click, then ESC
@@ -82,8 +81,24 @@ test_that("drop_poi() removes the label of a POI just marked", {
                                        Tag = 1L), show_tags = TRUE)
   expect_identical(nrow(p), 2L) # the click added a POI
   n <- nrow(ids3d(type = "shapes"))
-  drop_poi(p)
+  poi_drop_last(p)
   expect_identical(nrow(ids3d(type = "shapes")), n - 3L) # point, stalk, label
+})
+
+# Deprecation test - to remove in version 1.0.0
+test_that("drop_poi() warns and still drops the last POI", {
+  withr::local_options(rgl.useNULL = TRUE)
+  withr::local_envvar(TESTTHAT = "true")
+  start <- data.frame(x = 0, y = 0, z = c(1, -1), Tag = 1:2)
+  pois <- mesh_mark_pois(demoSphere, start)
+  device_id <- attr(pois, "rgl_device")
+  on.exit(close3d(device_id))
+  
+  shape_count <- nrow(ids3d(type = "shapes"))
+  expect_warning(remaining_pois <- drop_poi(pois), "poi_drop_last",
+                 fixed = TRUE)
+  expect_equal(remaining_pois$Tag, 1)
+  expect_identical(nrow(ids3d(type = "shapes")), shape_count - 1L)
 })
 
 test_that("mesh_mark_pois works as expected", {
@@ -281,7 +296,7 @@ test_that("moves and insertions preserve user columns", {
 test_that("deletions preserve user columns", {
   p <- data.frame(x = 0, y = 0, z = c(1, -1), Tag = 1:2,
                   Uid = NA, note = c("tip", "base"))
-  expect_identical(drop_poi(p, tt_override = TRUE)$note, "tip")
+  expect_identical(.poi_drop_last(p, tt_override = TRUE)$note, "tip")
   expect_identical(drop_poi_ids(p, 1)$note, "base")
 })
 

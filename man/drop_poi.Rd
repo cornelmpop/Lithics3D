@@ -2,7 +2,7 @@
 % Please edit documentation in R/mesh_mark_pois.R
 \name{drop_poi}
 \alias{drop_poi}
-\title{Drop the last point of interest (POI).}
+\title{Drop the last point of interest (POI) (deprecated).}
 \usage{
 drop_poi(pois, tt_override = FALSE)
 }
@@ -14,14 +14,14 @@ function, containing information about points of interest (POIs).}
 never be set to TRUE.}
 }
 \value{
-A reduced data frame
+The POI data frame without its last row.
 }
 \description{
-\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
 }
 \details{
-Removes the last POI from the given dataset, updates the current 3D scene
-accordingly, and returns the modified dataset.
+Use \code{\link[=poi_drop_last]{poi_drop_last()}} instead. With the default arguments, both
+functions update the associated RGL scene in the same way.
 }
 \note{
 \itemize{
@@ -31,22 +31,6 @@ changed since the \code{\link[=mesh_mark_pois]{mesh_mark_pois()}} function was c
 \code{pois} object.
 }
 }
-\section{Other landmarking and POI editing functions}{
-
-
-Functions for recording, editing and displaying landmarks and other
-points of interest (POIs):
-\itemize{
-\item \code{\link[=mesh_mark_pois]{mesh_mark_pois()}} — Record landmarks and other POIs interactively.
-\item \code{\link[=mesh_show_pois]{mesh_show_pois()}} — Display previously recorded POIs.
-\item \code{\link[=move_poi]{move_poi()}} — Reposition an existing POI.
-\item \code{\link[=insert_poi]{insert_poi()}} — Insert a POI at a specified position.
-\item \code{\link[=drop_poi]{drop_poi()}} — Remove the last POI.
-\item \code{\link[=drop_poi_ids]{drop_poi_ids()}} — Remove POIs by identifier.
-\item \code{\link[=show_poi_tags]{show_poi_tags()}} — Display POI labels.
-}
-}
-
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 # Example usage:
@@ -55,12 +39,6 @@ mesh <- mesh_recenter(demoFlake2$mesh)$mesh
 pois <- mesh_mark_pois(mesh)
 
 # Drop the last POI and update the 3D scene
-pois <- drop_poi(pois)
+pois <- poi_drop_last(pois)
 \dontshow{\}) # examplesIf}
 }
-\concept{landmarks}
-\concept{points of interest}
-\concept{pois}
-\keyword{3D}
-\keyword{interactive}
-\keyword{landmark}

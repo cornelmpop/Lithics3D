@@ -144,7 +144,7 @@ points3d(rbind(res$seg_1[2, ], res$seg_2[2, ]), col = "black", size = 10)
 }
 }
 \seealso{
-\code{\link[=mesh_mark_pois]{mesh_mark_pois()}}, \code{\link[=drop_poi]{drop_poi()}}
+\code{\link[=mesh_mark_pois]{mesh_mark_pois()}}, \code{\link[=poi_drop_last]{poi_drop_last()}}
 }
 \author{
 Cornel M. Pop, and

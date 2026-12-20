@@ -70,7 +70,7 @@
 #'      b. `timestamp`: a string with the time when the angle was measured.
 #'
 #' @template edge_angles
-#' @seealso [mesh_mark_pois()], [drop_poi()]
+#' @seealso [mesh_mark_pois()], [poi_drop_last()]
 #'
 #' @note
 #' 1. Some of the information in the return value is redundant because it is
