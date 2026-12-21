@@ -18,9 +18,12 @@ measured; represented as a 1X3 matrix-like object containing x, y, and z
 coordinates. Please ensure the POI is on the mesh surface (see Details).}
 
 \item{radius}{A positive numeric value indicating the search radius from the
-\code{poi} for including \code{mesh} vertices in the angle measurements (see details)}
+\code{poi} for including \code{mesh} vertices in the angle measurements (see details).
+As in the original MeshLab implementation, the selected patch must contain
+at least 11 vertices. Additionally, each of the two identified surfaces
+must contain at least three non-collinear vertices.}
 
-\item{lambda}{A positive numeric value used as a tuning parameter for the
+\item{lambda}{A non-negative numeric value used as a tuning parameter for the
 underlying clustering algorithm (see details)}
 
 \item{skip_winding_check}{Logical. If \code{TRUE}, skip the face orientation
