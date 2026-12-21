@@ -56,6 +56,20 @@ to preferentially follow ridges or valleys is itself also sensitive to the
 choice of units.
 }
 
+\section{Mesh resolution and uniformity}{
+
+
+Several functions are sensitive to the resolution and uniformity of
+the mesh. For instance, \code{\link[=path_connect]{path_connect()}} may preferentially follow
+more sparsely sampled regions of a non-uniformly sampled mesh. Similarly,
+\code{\link[=edge_angles_cp]{edge_angles_cp()}} will generally return less accurate results for more
+sparsely sampled mesh regions, and the mean edge length may be a poor
+indication of the resolution in the region of interest.
+
+Mesh edge lengths can be examined using \code{\link[Rvcg:vcgMeshres]{Rvcg::vcgMeshres()}}.
+If necessary, consider remeshing using \code{\link[Rvcg:vcgIsotropicRemeshing]{Rvcg::vcgIsotropicRemeshing()}}.
+}
+
 \section{Working ranges and recommendations}{
 
 \itemize{
@@ -93,6 +107,8 @@ using it to measure an edge or segment a mesh with \code{\link[=mesh_segment_by_
 \seealso{
 \link{Lithics3D}
 }
+\concept{mesh resolution}
 \concept{numerical precision}
+\concept{remeshing}
 \concept{scale}
 \concept{units}

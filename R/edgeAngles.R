@@ -36,9 +36,12 @@
 #'   through this latter source will
 #'   depend mainly on the uniformity and resolution of the mesh (i.e.,
 #'   edge lengths) relative to the `m.d` parameter. When the ratio of `m.d` to
-#'   edge lengths is large (e.g., 10+), as is the case with the included
-#'   `demoFlake1` with `m.d = 5`, the errors will be minor (<< 1%); when the
-#'   ratio is small (e.g., 2.5), the errors can be more substantial (5+%)
+#'   mean edge length is large (e.g., 10+), as is the case with the included
+#'   `demoFlake1` with `m.d = 5`, the errors will generally be minor (typically
+#'   well below 1%); when the ratio is small (e.g., 2.5), the errors can
+#'   be more substantial (5+%). Note that mean edge lengths may not be
+#'   informative if the mesh is not uniformly sampled
+#'   (see the See Also section below).
 #' 
 #'   \item Note that the input points do not have to be equidistant, but
 #'   unevenly spaced points can cause problems. If using non-equidistant points
@@ -89,7 +92,7 @@ edgeAngles <- function(mesh, c.lms, m.d) {
   if (length(dim(c.lms)) != 2 || dim(c.lms)[1] < 3 || dim(c.lms)[2] < 3) {
     stop("c.lms must be a two-dimensional object and have at least three rows and three columns")
   }
-  c.lms <- as.matrix(c.lms)[, 1:3]
+  c.lms <- as.matrix(c.lms[, 1:3])
 
   # Compute planes perpendicular to the edge at given landmarks:
   e.p <- curve.pp(c.lms, cent.method = "circle")

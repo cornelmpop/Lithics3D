@@ -5,6 +5,8 @@
 #' @concept units
 #' @concept scale
 #' @concept numerical precision
+#' @concept mesh resolution
+#' @concept remeshing
 #'
 #' @description
 #' Lithics3D uses the units of the mesh coordinates. For lithic artifacts,
@@ -51,6 +53,18 @@
 #' none when expressed in millimeters. The weighting scheme used by Lithics3D
 #' to preferentially follow ridges or valleys is itself also sensitive to the
 #' choice of units.
+#'
+#' @section Mesh resolution and uniformity:
+#'
+#' Several functions are sensitive to the resolution and uniformity of
+#' the mesh. For instance, [path_connect()] may preferentially follow
+#' more sparsely sampled regions of a non-uniformly sampled mesh. Similarly,
+#' [edge_angles_cp()] will generally return less accurate results for more
+#' sparsely sampled mesh regions, and the mean edge length may be a poor
+#' indication of the resolution in the region of interest.
+#'
+#' Mesh edge lengths can be examined using [Rvcg::vcgMeshres()].
+#' If necessary, consider remeshing using [Rvcg::vcgIsotropicRemeshing()].
 #'
 #' @section Working ranges and recommendations:
 #'

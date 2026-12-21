@@ -79,9 +79,12 @@ points will often not be on the defined plane. Inaccuracies introduced
 through this latter source will
 depend mainly on the uniformity and resolution of the mesh (i.e.,
 edge lengths) relative to the \code{m.d} parameter. When the ratio of \code{m.d} to
-edge lengths is large (e.g., 10+), as is the case with the included
-\code{demoFlake1} with \code{m.d = 5}, the errors will be minor (<< 1\%); when the
-ratio is small (e.g., 2.5), the errors can be more substantial (5+\%)
+mean edge length is large (e.g., 10+), as is the case with the included
+\code{demoFlake1} with \code{m.d = 5}, the errors will generally be minor (typically
+well below 1\%); when the ratio is small (e.g., 2.5), the errors can
+be more substantial (5+\%). Note that mean edge lengths may not be
+informative if the mesh is not uniformly sampled
+(see the See Also section below).
 
 \item Note that the input points do not have to be equidistant, but
 unevenly spaced points can cause problems. If using non-equidistant points

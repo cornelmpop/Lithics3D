@@ -7,6 +7,12 @@ test_that("edgeAngles accepts matrix-like coordinates", {
                edgeAngles(demoSphere, path, 0.4))
   expect_equal(edgeAngles(demoSphere, as.data.table(path), 0.4),
                edgeAngles(demoSphere, path, 0.4))
+
+  # Additional non-numeric columns must not affect the measurements.
+  # This issue was discovered during code review for the v0.6.0 release.
+  labelled <- data.frame(path, label = c("a", "b", "c"))
+  expect_equal(edgeAngles(demoSphere, labelled, 0.4),
+               edgeAngles(demoSphere, path, 0.4))
 })
 
 # Test that the returned values match theoretical expectations:
