@@ -14,7 +14,8 @@ Set to FALSE by default}
 
 \item{max_cores}{maximum number of cores to use if parallel processing is
 requested. Requesting more cores than are physically available will simply
-result in all cores being used.}
+result in all cores being used. If the number of cores cannot be determined,
+processing will proceed sequentially.}
 }
 \value{
 Numeric value of the computed area or NA in case of bad input.

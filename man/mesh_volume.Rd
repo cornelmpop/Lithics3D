@@ -14,7 +14,8 @@ Default value is set to FALSE}
 
 \item{max_cores}{maximum number of cores to use if parallel processing is
 requested. Requesting more cores than are physically available will simply
-result in all cores being used.}
+result in all cores being used. If the number of cores cannot be determined,
+processing will proceed sequentially.}
 }
 \value{
 numeric value of the computed volume or NA in case of bad input

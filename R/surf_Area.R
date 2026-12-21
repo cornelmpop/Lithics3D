@@ -30,7 +30,8 @@ getTArea <- function(coords){
 #' Set to FALSE by default
 #' @param max_cores maximum number of cores to use if parallel processing is
 #' requested. Requesting more cores than are physically available will simply
-#' result in all cores being used.
+#' result in all cores being used. If the number of cores cannot be determined,
+#' processing will proceed sequentially.
 #' @return Numeric value of the computed area or NA in case of bad input.
 #' @note For small meshes it may be faster to use a single thread due to the 
 #' overhead associated with starting the processing cluster.
@@ -47,21 +48,17 @@ mesh_area <- function(mesh, par_exec = FALSE, max_cores = NA){
   dt <- mesh_translate_it(mesh)
 
   # Calculate and add triangle areas using one or multiple threads
-  if (par_exec == FALSE){
+  workers <- if (par_exec) .worker_count(max_cores) else 1
+  if (workers <= 1) {
     areas <- apply(dt, 1, FUN = getTArea)
     return(sum(areas))
   } else {
-    if (!is.na(max_cores) & max_cores > 0 & max_cores <= detectCores()){
-      cl <- makeCluster(max_cores)
-    } else {
-      cl <- makeCluster(detectCores())
-    }
-    clusterExport(cl = cl, varlist = c("dt"))
+    cl <- makeCluster(workers)
+    on.exit(stopCluster(cl), add = TRUE)
     clusterEvalQ(cl, {
       library(pracma)
       })
     areas <- parRapply(cl, dt, getTArea)
-    stopCluster(cl)
     return(sum(areas))
   }
 }

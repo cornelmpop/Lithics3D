@@ -20,7 +20,8 @@ Set to FALSE by default.}
 \item{maxCores}{integer specifying the maximum number of cores to use if
 parExec is set to TRUE. Requesting more cores than are physically available
 will simply result in all cores being used. The parameter is set to NA by
-default; if parExec is set to FALSE, this parameter will be ignored.}
+default; if parExec is set to FALSE, this parameter will be ignored. If the
+number of cores cannot be determined, processing will proceed sequentially.}
 }
 \value{
 A list of matrices (N' x 3, where N' is the number of intersections)

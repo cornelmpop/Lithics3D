@@ -128,6 +128,10 @@ New features:
   - path_between_vertices() for sPathQuery()
 
 Other changes:
+* mesh_area(), mesh_volume() and mesh_intersect_rays() now
+  fall back to sequential execution when parallel::detectCores()
+  returns NA. Worker clusters are now also stopped if an error
+  occurs during parallel execution.
 * Updated vignette to incorporate changes (e.g., aliases) introduced with this
   version and to do some basic clean-up.
 * Fixed a bug in edge_angles_yw() that could cause the visualization segments

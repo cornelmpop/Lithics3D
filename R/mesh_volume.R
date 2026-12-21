@@ -28,7 +28,8 @@ getTVol <- function(coords){
 #' Default value is set to FALSE
 #' @param max_cores maximum number of cores to use if parallel processing is
 #' requested. Requesting more cores than are physically available will simply
-#' result in all cores being used.
+#' result in all cores being used. If the number of cores cannot be determined,
+#' processing will proceed sequentially.
 #' @return numeric value of the computed volume or NA in case of bad input
 #' @note For small meshes it may be faster to use a single thread due to the 
 #' overhead associated with starting the processing cluster.
@@ -44,20 +45,15 @@ mesh_volume <- function(mesh, par_exec = FALSE, max_cores = NA){
 
   dt <- mesh_translate_it(mesh)
   # Get signed sum of tetrahedron volumes, using one or multiple threads
-  if (par_exec == FALSE){
+  workers <- if (par_exec) .worker_count(max_cores) else 1L
+  if (workers <= 1L) {
     signed_vol <- apply(dt, 1, FUN = getTVol)
     return(abs(sum(signed_vol)))
   } else {
-    # Ensure the right number of cores is used
-    if (!is.na(max_cores) & max_cores > 0 & max_cores <= detectCores()){
-      cl <- makeCluster(max_cores)
-    } else {
-      cl <- makeCluster(detectCores())
-    }
 
-    clusterExport(cl = cl, varlist = c("dt"))
+    cl <- makeCluster(workers)
+    on.exit(stopCluster(cl), add = TRUE)
     signed_vol <- parRapply(cl, dt, getTVol)
-    stopCluster(cl)
     return(abs(sum(signed_vol)))
   }
 }

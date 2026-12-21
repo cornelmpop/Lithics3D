@@ -122,7 +122,8 @@ trace_ray <- function(o, d, v0, v1, v2, epsilon) {
 #' @param maxCores integer specifying the maximum number of cores to use if
 #' parExec is set to TRUE. Requesting more cores than are physically available
 #' will simply result in all cores being used. The parameter is set to NA by
-#' default; if parExec is set to FALSE, this parameter will be ignored.
+#' default; if parExec is set to FALSE, this parameter will be ignored. If the
+#' number of cores cannot be determined, processing will proceed sequentially.
 #' @return A list of matrices (N' x 3, where N' is the number of intersections)
 #' containing the coordinates for the intersection points for each ray. Each
 #' list element corresponds to a ray, in input order.
@@ -155,20 +156,10 @@ mesh_intersect_rays <- function(rays, mesh, parExec = FALSE, maxCores = NA) {
     stop("Bad input: 'parExec' must be set to TRUE or FALSE.")
   }
 
-  if (parExec == TRUE) {
-    if (!is.na(maxCores)) {
-      stopifnot(is.numeric(maxCores))
-      
-      if (maxCores <= detectCores()) {
-        cl <- makeCluster(maxCores)
-      } else {
-        cl <- makeCluster(detectCores())
-      }
-    } else {
-      # Called wiht parExec == TRUE and maxCores set to NA, in which case
-      # we should use all cores, as documented.
-      cl <- makeCluster(detectCores())
-    }
+  workers <- 1
+  if (parExec) {
+    if (!is.na(maxCores)) stopifnot(is.numeric(maxCores), maxCores > 0)
+    workers <- .worker_count(maxCores)
   }
 
   # Prepare a ray list for parLapply
@@ -187,7 +178,7 @@ mesh_intersect_rays <- function(rays, mesh, parExec = FALSE, maxCores = NA) {
   epsilon <- .Machine$double.eps
 
   # Check if parallel processing was requested:
-  if (parExec == FALSE) {
+  if (workers <= 1) {
     inters <- lapply(raylist,
                      function(x) trace_ray(cbind(rep(as.numeric(x$o[1]),
                                                      nrow(v0)),
@@ -204,6 +195,8 @@ mesh_intersect_rays <- function(rays, mesh, parExec = FALSE, maxCores = NA) {
                                            v0, v1, v2, epsilon))
     return(inters)
   } else {
+    cl <- makeCluster(workers)
+    on.exit(stopCluster(cl), add = TRUE)
     clusterExport(cl = cl,
                   varlist = c("v0", "v1", "v2", "epsilon", "trace_ray",
                               "cross"),
@@ -222,7 +215,6 @@ mesh_intersect_rays <- function(rays, mesh, parExec = FALSE, maxCores = NA) {
                                                     rep(as.numeric(x$d[3]),
                                                         nrow(v0))),
                                               v0, v1, v2, epsilon))
-    stopCluster(cl)
     return(inters)
   }
 }
