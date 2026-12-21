@@ -51,8 +51,7 @@
     # Check if any of the POIs are here:
     scene_id <- attr(pois_obj, "scene_id")
     objects <- rgl::ids3d(type = "shapes", tags = TRUE)
-    in_layer <- objects$tag == scene_id |
-      startsWith(objects$tag, paste0(scene_id, "/poi/"))
+    in_layer <- startsWith(objects$tag, paste0(scene_id, "/poi/"))
     
     if (any(in_layer, na.rm = TRUE)) {
       return(pois_obj)
@@ -108,13 +107,9 @@
   
   rgl::set3d(attr(pois, "rgl_device"))
 
-  
-  #layer_ids <- rgl::tagged3d(scene_id)
-  #rgl::pop3d(id = layer_ids)
-  # Remove both legacy layer objects and individually tagged POIs.
+  # Remove all objects associated with this POI set.
   objects <- rgl::ids3d(type = "shapes", tags = TRUE)
-  in_layer <- objects$tag == scene_id |
-    startsWith(objects$tag, paste0(scene_id, "/poi/"))
+  in_layer <- startsWith(objects$tag, paste0(scene_id, "/poi/"))
   rgl::pop3d(id = objects$id[which(in_layer)])
   
   
