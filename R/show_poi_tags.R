@@ -22,9 +22,9 @@
 #' @param line_col Colour of the line segments connecting the mesh
 #'   vertices closest to the POIs to the labels. Default is `"red"`.
 #' @param text_col Colour of the text labels. Default is `"black"`.
-#' @param scene_tag An optional string used to associate the labels and
-#'   connector lines with a POI in the active `rgl` scene. Intended primarily
-#'   for internal use by [mesh_mark_pois()].
+#' @param scene_tag An optional string for the labels and connector lines
+#'   in the active `rgl` scene, or one string per POI to allow individual
+#'   removal. Intended primarily for internal use by [mesh_mark_pois()].
 #' @details
 #' Each POI is mapped to its nearest mesh vertex using
 #' [Lithics3D::mapOnMesh()]. The corresponding vertex normal is
@@ -103,6 +103,19 @@ poi_show_tags <- function(pois, mesh, distance = 10,
   start_pts <- as.matrix(mesh_vbs[, 1:3])
   end_pts <- start_pts + as.matrix(proj_pt[, 1:3])
   
+  # Keep each POI independently removable after a batch lookup:
+  if (length(scene_tag) > 1) {
+    stopifnot(length(scene_tag) == nrow(pois))
+
+    ids <- vapply(seq_len(nrow(pois)), function(i) {
+      c(rgl::segments3d(rbind(start_pts[i, ], end_pts[i, ]),
+                        col = line_col, lwd = 2, tag = scene_tag[i]),
+        rgl::text3d(end_pts[i, , drop = FALSE], texts = pois$Tag[i],
+                    cex = text_size, col = text_col, tag = scene_tag[i]))
+    }, numeric(2))
+    return(invisible(as.integer(ids)))
+  }
+
   # Interleaved:
   endpoints <- matrix(rbind(t(start_pts), t(end_pts)),
                       ncol = 3,

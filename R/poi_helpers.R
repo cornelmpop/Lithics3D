@@ -134,19 +134,13 @@
     point_color <- rep(prev_color, nrow(pois))
   }
   
-  #rgl::points3d(pois[, 1:3], tag = scene_id,
-  #              color = point_color, size = point_size)
-  #  
-  #if (show_tags) {
-  #  poi_show_tags(pois, mesh, scene_tag = scene_id)
-  # Keep each POI independently removable after a refresh.
+  scene_tags <- paste0(scene_id, "/poi/", pois$Tag)
   for (i in seq_len(nrow(pois))) {
-    poi_scene_tag <- paste0(scene_id, "/poi/", pois$Tag[i])
-    rgl::points3d(pois[i, 1:3], tag = poi_scene_tag,
+    rgl::points3d(pois[i, 1:3], tag = scene_tags[i],
                   color = point_color[i], size = point_size)
-    if (show_tags) {
-      poi_show_tags(pois[i, ], mesh, scene_tag = poi_scene_tag)
-    }  
+  }
+  if (show_tags) {
+    poi_show_tags(pois, mesh, scene_tag = scene_tags)
   }
   invisible(pois)
 }

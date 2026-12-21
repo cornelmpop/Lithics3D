@@ -367,18 +367,13 @@ mesh_mark_pois <- function(mesh, pois = data.frame(), button = "right",
         poi_col <- rep(prev_color, nrow(pois))
       }
 
+      scene_tags <- paste0(scene_id, "/poi/", pois$Tag)
       for (i in seq_len(nrow(pois))) {
-        #point_id <- points3d(pois[i, 1:3], tag = pois[i, "Tag"],
-        #                     color = poi_col[i], size = ppoi_size)
-        poi_scene_tag <- paste0(scene_id, "/poi/", pois$Tag[i])
-        points3d(pois[i, 1:3], tag = poi_scene_tag,
+        points3d(pois[i, 1:3], tag = scene_tags[i],
                  color = poi_col[i], size = ppoi_size)
-        
-        # Add support for show_tags
-        if (show_tags) {
-          #scene_tag <- paste0("Lithics3D-poi-", point_id)
-          poi_show_tags(pois[i, ], mesh, scene_tag = poi_scene_tag)
-        }
+      }
+      if (show_tags) {
+        poi_show_tags(pois, mesh, scene_tag = scene_tags)
       }
     }
   }

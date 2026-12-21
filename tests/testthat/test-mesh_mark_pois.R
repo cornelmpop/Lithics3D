@@ -357,3 +357,50 @@ test_that("marking and editing rebuild closed scenes in their own window", {
     close3d(attr(q, "rgl_device"))
   }
 })
+
+# Test POI rendering, scene refresh and independent removal.
+test_that("POI labels and connectors survive redraw and drop independently", {
+  withr::local_options(rgl.useNULL = TRUE)
+  withr::local_envvar(TESTTHAT = "true")
+
+  # A flat triangle with normals pointing along +Z.
+  mesh <- rgl::tmesh3d(rbind(c(0, 2, 0), c(0, 0, 2), 0),
+                       1:3, homogeneous = FALSE)
+  mesh <- Rvcg::vcgUpdateNormals(mesh)
+  start <- data.frame(x = c(0.25, 1.75), y = 0, z = 0)
+  pois <- mesh_mark_pois(mesh, start, show_tags = TRUE)
+  on.exit(rgl::close3d(attr(pois, "rgl_device")))
+
+  check_scene <- function(n) {
+    shapes <- rgl::ids3d(type = "shapes")
+    read_shapes <- function(type, attr = "vertices") {
+      ids <- shapes$id[shapes$type == type]
+      unname(do.call(rbind, lapply(ids, rgl::rgl.attrib, attrib = attr)))
+    }
+
+    # Compare from left to right, keeping each connector's endpoints paired.
+    points <- read_shapes("points")
+    lines <- read_shapes("lines")
+    labels <- read_shapes("text")
+    text <- read_shapes("text", "texts")
+    expect_equal(nrow(points), n)
+    expect_equal(nrow(lines), 2 * n)
+    expect_equal(nrow(labels), n)
+
+    x <- c(0, 2)[seq_len(n)]
+    expect_equal(points[order(points[, 1]), , drop = FALSE],
+                 cbind(start$x[seq_len(n)], 0, 0))
+    connectors <- matrix(t(lines), ncol = 6, byrow = TRUE)
+    expect_equal(connectors[order(connectors[, 1]), , drop = FALSE],
+                 unname(cbind(x, 0, 0, x, 0, 10)))
+    idx <- order(labels[, 1])
+    expect_equal(labels[idx, , drop = FALSE], unname(cbind(x, 0, 10)))
+    expect_identical(text[idx], as.character(seq_len(n)))
+  }
+
+  check_scene(2)
+  pois <- mesh_show_pois(mesh, pois, show_tags = TRUE)
+  check_scene(2)
+  pois <- poi_drop_last(pois)
+  check_scene(1)
+})
