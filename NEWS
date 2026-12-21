@@ -1,13 +1,115 @@
 Lithics3D v0.6.0 (Release date: 2026-12-24)
 
-IMPORTANT: This version (0.6.0) is the last release of the 0.x branch. The next
-release will be version 1.0.0, which will remove deprecated functions. In
-general, users should only expect minor cleanup with version 1.0.0 - no new
-features will be introduced, although there may be some bug fixes. Consequently,
-for all practical purposes you can treat this version as a functional equivalent
-> to version 1.0.0 (aside from deprecated functions, of course), designed to
-> give you the opportunity to safely upgrade existing scripts without having
-> to give up on functional improvements accrued over the last three years
+IMPORTANT: Compatibility and transition to version 1.0.0
+
+This version (0.6.0) is the last release of the 0.x branch. No further
+maintenance releases of the 0.x branch are planned. Subsequent bug fixes
+will be incorporated into the 1.x branch.
+
+The next release (1.0.0) will remove deprecated functions and parameters.
+No new features are planned for that release. Version 0.6.0 therefore
+provides an opportunity to update existing scripts while retaining access
+to deprecated functionality.
+
+Changes potentially affecting previous analyses:
+
+* Edge angle measurements: Users of edge_angles_yw() are strongly
+  encouraged to recompute previous measurements. A serious bug (#32)
+  could result in substantially incorrect measurements without warning.
+  The calculation of the fit diagnostic has also been corrected, and
+  vertex normals are now recomputed before measurement. A separate fix
+  to the visualization of measured angles does not affect numerical
+  results. Neither bug affects edgeAngles().
+
+* Mesh orientation: Earlier versions of mesh_orient_by_contour_pca()
+  (#28) and rotate_v2v() (#27, when aligning oppositely directed vectors)
+  could produce mirror images of the input geometry. Users should check
+  previously oriented meshes and, where applicable, repeat downstream
+  analyses, particularly those involving ridge and valley tracing, mesh
+  segmentation, edge_angles_yw() or geometric morphometrics. Note, however,
+  that errors in path tracing resulting from mirroring (i.e., following
+  valleys instead of ridges and vice versa) should generally have been
+  readily apparent upon visual inspection. The deprecated alignMesh.PCA()
+  remains susceptible to this problem.
+
+* Thickness mapping: mesh_tmap() may produce coarser thickness maps
+  than previous versions with otherwise identical settings (#26).
+  The proportion of cells with insufficient vertex density is now
+  calculated relative to the number of occupied cells.
+
+* Mesh segmentation: mesh_segment_by_path() previously discarded
+  a generally small number of mesh faces without warning. The
+  effect on surface area measurements should be negligible on
+  meshes of sufficient resolution relative to the features
+  being segmented.
+
+Changes potentially affecting existing scripts:
+
+* Mesh winding: sPathConnect(), sPathQuery() and edge_angles_yw()
+  now check face orientation and may stop with an error on meshes
+  previously accepted as input. The check does not apply to paths
+  computed with path.choice = "any". Correct the orientation of
+  inward-facing closed components individually. For open meshes whose
+  face orientation has been independently verified, the check can be
+  disabled with skip_winding_check = TRUE. When segmenting such meshes,
+  compute the path separately and supply it to mesh_segment_by_path()
+  via the mesh.path parameter.
+
+* Edge angle measurements: edge_angles_yw() now requires a patch of
+  at least 11 vertices, with at least three non-collinear vertices
+  on each of the two identified surfaces. Measurements that do not
+  meet these requirements will fail.
+
+* Edge intersections: The row names returned by e2sIntersect() now
+  correctly identify the corresponding mesh edges, as originally
+  documented (#31). The intersection coordinates were unaffected
+  by this bug. Scripts that previously used these row names to
+  index e_ids as a(n undocumented) workaround should be updated,
+  as doing so may now silently identify the wrong edges.
+
+* Saved POIs: mesh_mark_pois() now requires finite numeric
+  coordinates in the first three columns of the input. The fourth
+  column (Tag), if supplied, must contain consecutive numeric integers
+  from 1 to the number of POIs, in row order. Restore the original
+  row order before importing reordered data. The fifth column (Uid)
+  is reserved for internal use. Store custom labels and other
+  user-defined data in subsequent columns.
+
+* Sample data: demoFlake3 has been removed to reduce the package
+  size below the 5 MB CRAN limit. It remains available in version
+  0.5.2 and earlier releases.
+
+Functions deprecated in 0.6.0 or earlier and scheduled for removal
+in version 1.0.0:
+
+  Deprecated function       Recommended replacement
+  -----------------------   -------------------------
+  alignMesh.PCA()           Morpho::pcAlign()
+  alignAxis()               rotate_v2v()
+  ptOnSeg()                 coords_onseg()
+  drop_poi()                poi_drop_last()
+  drop_poi_ids()            poi_drop()
+  insert_poi()              poi_insert()
+  move_poi()                poi_move()
+  show_poi_tags()           poi_show_tags()
+  proj_poi()                poi_proj()
+
+Note that rotate_v2v() requires a second vector (along the positive
+X axis to reproduce the behaviour of alignAxis()). The l and d.t
+parameters of ptOnSeg() correspond to seg and tol, respectively,
+in coords_onseg().
+
+The lms and path.choice parameters of mesh_segment_by_path() will
+also be removed in version 1.0.0. Compute a closed path using
+path_connect() with closed = TRUE and the desired path.choice, and
+supply the resulting vertex IDs via mesh.path. Note that path_connect()
+defaults to path.choice = "any", whereas mesh_segment_by_path()
+defaults to "ridges".
+
+The original names of functions for which permanent aliases have
+been introduced (see New features below) are NOT deprecated and
+will remain available in version 1.0.0.
+
 
 New features:
 
