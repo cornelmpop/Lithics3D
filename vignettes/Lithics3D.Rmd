@@ -4,7 +4,7 @@ author: "Cornel M. Pop"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Lithics3D}
+  %\VignetteIndexEntry{Lithics3D: A 3D analysis toolbox}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -39,18 +39,32 @@ surfaces of flakes)
 
 - Functions for measuring edge angles and other object attributes (e.g. volume)
 
-- Three scans (and landmarks) used for test purposes
+- Two scans (and landmarks), a sphere and an open surface
 
 ## About this document
-Currently this is but a quick and dirty way of showcasing some of the
-functionality provided by this early version of the `Lithics3D` package.
-Hopefully it will be considerably more polished in the near future.
+The purpose of this document is to illustrate some of the ways in which
+the different functions provided by `Lithics3D` can be used together to
+answer questions of interest to lithic analysts. We will do so using the
+two flake scans and associated landmarks included in the package.
+For a more comprehensive overview of the functionality available,
+including functions not covered in this vignette, see `?Lithics3D`.
+
+I encourage you to follow along by running the code in the examples
+below, particularly since many of the intermediate results are best
+examined interactively in 3D.
+
+Before trying any of this on your own data, however, please familiarize
+yourself with the mesh quality requirements and limitations discussed
+in the Warnings and Disclaimers section of the package README. Both
+flakes used in the following examples are scaled in millimeters, and
+the choice of parameter values reflects this. For more information on
+measurement units, scale and working ranges, see `?Lithics3D_units`.
 
 ## Feature tours:
 
 ### 1. Measuring edge angles on a flake
 Automatic angle measurements can be made along an artifact's edge using the
-`edgeAngles` function and some landmarks (can be as few as two!) to define the
+`edge_angles_cp` function and some landmarks (can be as few as two!) to define the
 edge. The following demonstrates how this may be accomplished
 using one of the 3D scans and landmark sets included in the package.
 
@@ -72,9 +86,9 @@ points3d(lms, color="red", size=10)
 The landmarks we picked to identify an edge don't do a very good job of
 describing said edge. If we wanted to measure edge angles at 30 locations along
 this edge we would use the `pathResample` function to identify 30 equidistant
-points along the path, as shown below, but with so few landmarks we would be
-sampling points along two lines, which don't even run along the surface of the
-flake:
+points along the path, as shown below (commented out lines), but with so few
+landmarks we would be sampling points along two lines, which don't even run
+along the surface of the flake:
 
 ```{r}
 #edge.curve = pathResample(as.matrix(lms), 30, method="npts")
@@ -85,13 +99,13 @@ lines3d(lms, color="blue", lwd=3)
 This obviously does not work, because these resampled points do not follow the
 actual edge of the object. What we really want to do is to use the available
 landmarks to trace the actual edge of the object in 3D space. This can be
-accomplished using the `sPathConnect` connect function to trace the shortest
+accomplished using the `path_connect` function to trace the shortest
 path between the given landmarks on the surface of the flake and following
 ridges along the way. This function returns the IDs of the mesh vertices rather
 than actual coordinates, so an intermediary step is required. Let's try again:
 
 ```{r}
-edge.curve.ids = sPathConnect(lms, demoFlake1$mesh, path.choice="ridges")
+edge.curve.ids = path_connect(lms, demoFlake1$mesh, path.choice="ridges")
 edge.curve.path = t(demoFlake1$mesh$vb)[edge.curve.ids,1:3]
 lines3d(edge.curve.path, color="blue", size=6, lwd=4) # Let's see the actual path:
 edge.curve = pathResample(edge.curve.path, 30, method="npts")
@@ -100,11 +114,11 @@ points3d(edge.curve, color="purple", size=10)
 
 That certainly looks better! So, now we have sampling locations for edge angles,
 and all that's left to do is to actually measure them using the high-level
-`edgeAngles` function, at a distance of 3mm:
+`edge_angles_cp` function, at a distance of 3mm:
 
 ```{r}
 close3d()
-res = edgeAngles(demoFlake1$mesh, edge.curve, 3)
+res = edge_angles_cp(demoFlake1$mesh, edge.curve, 3)
 
 ```
 
@@ -155,34 +169,31 @@ surface ridges:
 ```{r}
 library(Morpho)
 close3d()
-m.seg = mesh_segment_by_path(demoFlake2$mesh, demoFlake2$lms)
+mesh.path = path_connect(demoFlake2$lms, demoFlake2$mesh,
+                         path.choice = "ridges", closed = TRUE)
+m.seg = mesh_segment_by_path(demoFlake2$mesh, mesh.path = mesh.path)
 shade3d(m.seg[[1]], color="green")
 shade3d(m.seg[[2]], color="blue")
 ```
 
-Done! But how? The `mesh_segment_by_path` function will first connect the
-landmarks using the `sPathConnect` function internally, and then it will use
-that path to section the mesh. Let's plot that path using the underlying
-function:
+Done! But how? The `path_connect` function traces a closed path through the
+landmarks, and then `mesh_segment_by_path` function uses that path
+to section the mesh. Let's plot the path used to section the mesh:
 ```{r}
-res = sPathConnect(demoFlake2$lms, demoFlake2$mesh, path.choice="ridges")
-res = c(res, sPathConnect(demoFlake2$lms[c(nrow(demoFlake2$lms), 1), ],
-                          demoFlake2$mesh, path.choice="ridges"))
-lines3d(t(demoFlake2$mesh$vb)[res, ], color="yellow", lwd=6)
-
+lines3d(t(demoFlake2$mesh$vb)[mesh.path, 1:3], color="yellow", lwd=6)
 ```
 
 Now we can take a closer look at the isolated ventral surface, but it makes
 sense to orient it first so that we can plot it in 2D as well. The surface can
 be oriented in many different ways, but here we will use the
-`mesh.orient_by_contour_pca` function with landmarks along the edges of the
+`mesh_orient_by_contour_pca` function with landmarks along the edges of the
 flake (i.e. without the landmark located by the point of percussion).
 
 Let's take a look at the data:
 
 ```{r}
 close3d()
-new.path = sPathConnect(demoFlake2$lms[-nrow(demoFlake2$lms),],
+new.path = path_connect(demoFlake2$lms[-nrow(demoFlake2$lms),],
                         demoFlake2$mesh, path.choice="ridges")
 shade3d(m.seg[[2]], color="blue")
 points3d(t(demoFlake2$mesh$vb)[new.path, 1:3], color="red", size=10)
@@ -211,7 +222,7 @@ sp3+scale_color_gradientn(colours=rainbow(5)) + xlab("X-axis (mm)") + ylab("Y-ax
 ```
 
 
-### 3. Map the thickness of a flake across its suface:
+### 3. Map the thickness of a flake across its surface:
 Thickness maps of 3D scans can be easily created and visualized using the
 `mesh_tmap` and `mesh_tmap_plot` functions, as demonstrated here with the
 included demoFlake2 data.
@@ -220,8 +231,8 @@ included demoFlake2 data.
 For thickness maps to be meaningful we must first orient the 3D scan in a
 meaningful way. What "meaningful" is will depend on the application. Here, we
 will orient the artifact using the `Morpho::pcAlign` function, although we could
-just as easily orient it as we did above with `mesh.orient_by_contour_pca`,
-with `alignAxis`, etc. `Morpho::pcAlign` provides a good way to automatically
+just as easily orient it as we did above with `mesh_orient_by_contour_pca`,
+`orient_by_vectors`, etc. `Morpho::pcAlign` provides a good way to automatically
 orient flat-ish and somewhat elongated objects such as blades, points, etc.
 
 ```{r}
@@ -230,24 +241,27 @@ mesh.rot = Morpho::pcAlign(demoFlake2$mesh)
 
 After this step, which requires some thought in real applications, we can
 produce a thickness map of the oriented object. The `mesh_tmap`
-function checks the thickness of the mesh by first overlying a grid, and then
-measuring the maximum distance between mesh vertices located in individual grid
-cells. If we request a high resolution grid on a low resolution mesh we
-may have no valid values, so the function will automatically lower the
-resolution of the grid until only a small number of cells, defined by the
-`ld.cutoff` parameter, have less than 10 vertices mapped to them. The starting
-resolution is defined by the `base.res` parameter.
+function estimates the thickness of the mesh by first overlaying a grid,
+and then taking the difference between the highest and lowest Z values
+of the mesh vertices located in individual grid cells. If we request a
+high resolution grid on a low resolution mesh we may end up with too
+few vertices in each cell to obtain meaningful estimates of thickness,
+so the function will automatically lower the resolution of the grid
+until only a small proportion of occupied cells, defined by the
+`ld.cutoff` parameter, contain fewer than five vertices. The starting
+resolution is defined by the `base.res` parameter, and the width of
+the grid cells is increased in increments of 0.1 mesh units as needed.
 
 OK, so with that clarification out of the way, let's proceed to create a
-thickness. We will try to obtain a resolution of 0.2mm, but we will specify that
-only 0.3% of the underlying grid cells may have less than 5 values. The actual
-resolution will be in the output plot.
+thickness map. We will try to obtain a resolution of 0.1mm, but we will specify
+that only 0.3% of the underlying occupied grid cells may have less than 5
+values. The actual resolution will be in the output plot.
 
 ```{r fig.width=7}
 library(ggplot2)
 
 ld.cutoff = 0.003 # 0.3% of grid cells with less than 5 values.
-base.res = 0.1 # Baseline resolution for thickness maps (0.2mm)
+base.res = 0.1 # Baseline resolution for thickness maps (0.1mm)
 tmap <- mesh_tmap(mesh.rot, base.res, ld.cutoff)
 g <- mesh_tmap_plot(tmap$tmap, 12, y.label="y-axis",
                x.label="x-axis", annot=paste("res:", tmap$res))
