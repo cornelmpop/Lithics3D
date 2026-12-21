@@ -7,11 +7,15 @@
 poi_drop_last(pois)
 }
 \arguments{
-\item{pois}{A non-empty POI data frame from \code{\link[=mesh_mark_pois]{mesh_mark_pois()}}.
-Its RGL scene must still be open and the last point must match.}
+\item{pois}{A non-empty POI data frame associated with an open RGL
+scene, e.g., one returned by \code{\link[=mesh_mark_pois]{mesh_mark_pois()}} or \code{\link[=mesh_show_pois]{mesh_show_pois()}}.
+The point representing the last POI must still be present in the
+associated scene, with matching coordinates and identifier, so make
+sure you don't edit the data manually.}
 }
 \value{
-The POI data frame without its last row.
+The POI data frame without its last row. The remaining POIs
+retain their coordinates, identifiers and any user-defined values.
 }
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
@@ -20,6 +24,11 @@ The POI data frame without its last row.
 Removes the last POI and any associated label and connector from
 the RGL scene. Assign the result back to \code{pois} to keep the data
 in sync with the scene.
+}
+\note{
+The input data frame is not modified in place. The function checks
+that the last POI matches its representation in the scene, but does
+not verify that the remaining POIs are in sync with the scene.
 }
 \section{Other landmarking and POI editing functions}{
 

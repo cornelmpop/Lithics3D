@@ -96,10 +96,19 @@ drop_poi <- function(pois, tt_override = FALSE) {
 #' the RGL scene. Assign the result back to `pois` to keep the data
 #' in sync with the scene.
 #'
-#' @param pois A non-empty POI data frame from [mesh_mark_pois()].
-#'   Its RGL scene must still be open and the last point must match.
+#' @param pois A non-empty POI data frame associated with an open RGL
+#'   scene, e.g., one returned by [mesh_mark_pois()] or [mesh_show_pois()].
+#'   The point representing the last POI must still be present in the
+#'   associated scene, with matching coordinates and identifier, so make
+#'   sure you don't edit the data manually.
 #'
-#' @return The POI data frame without its last row.
+#' @return The POI data frame without its last row. The remaining POIs
+#'   retain their coordinates, identifiers and any user-defined values.
+#'
+#' @note
+#' The input data frame is not modified in place. The function checks
+#' that the last POI matches its representation in the scene, but does
+#' not verify that the remaining POIs are in sync with the scene.
 #'
 #' @examplesIf interactive()
 #' mesh <- mesh_recenter(demoFlake2$mesh)$mesh

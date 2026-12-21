@@ -14,7 +14,8 @@ function, containing information about points of interest (POIs).}
 never be set to TRUE.}
 }
 \value{
-The POI data frame without its last row.
+The POI data frame without its last row. The remaining POIs
+retain their coordinates, identifiers and any user-defined values.
 }
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
