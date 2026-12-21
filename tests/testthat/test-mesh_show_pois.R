@@ -66,3 +66,69 @@ test_that("empty POIs draw only the mesh", {
   rgl::set3d(attr(out, "rgl_device"))
   expect_equal(rgl::ids3d()$type, "triangles")
 })
+
+test_that("mesh_show_pois() validates show_tag argument before scene mods", {
+  local_poi_devices()
+  
+  # We need to make sure scenes have not been touched prior to validation. The
+  # remaining tests can reuse this info., though if one fails some precision
+  # will be lost when debugging.
+  rgl_devs <- rgl::rgl.dev.list()
+  shapes <- rgl::ids3d()
+  expect_error(mesh_show_pois(demoSphere, data.frame(x = 1, y = 0, z = 0),
+                              show_tags = NA),
+               "'show_tags' must be set to TRUE or FALSE")
+  expect_equal(shapes, rgl::ids3d())
+  expect_equal(rgl_devs, rgl::rgl.dev.list())
+  
+  expect_error(mesh_show_pois(demoSphere, data.frame(x = 1, y = 0, z = 0),
+                              show_tags = c(TRUE, FALSE)),
+               "'show_tags' must be set to TRUE or FALSE")
+  expect_equal(shapes, rgl::ids3d())
+  expect_equal(rgl_devs, rgl::rgl.dev.list())
+  
+  expect_error(mesh_show_pois(demoSphere, data.frame(x = 1, y = 0, z = 0),
+                              show_tags = "bad"),
+               "'show_tags' must be set to TRUE or FALSE")
+  expect_equal(shapes, rgl::ids3d())
+  expect_equal(rgl_devs, rgl::rgl.dev.list())
+})
+
+test_that("mesh_show_pois() validates show_tags before redrawing a live set", {
+  local_poi_devices()
+  live <- mesh_show_pois(demoSphere, data.frame(x = 1, y = 0, z = 0))
+  rgl_devs <- rgl::rgl.dev.list()
+  shapes <- rgl::ids3d()
+  # A redraw replaces the POI layer's objects, so their ids would change.
+  expect_error(mesh_show_pois(demoSphere, live, show_tags = NA),
+               "'show_tags' must be set to TRUE or FALSE")
+  expect_equal(rgl::ids3d(), shapes)
+  expect_equal(rgl::rgl.dev.list(), rgl_devs)
+})
+
+test_that("missing normals prevent labels before a new scene is opened", {
+  local_poi_devices()
+  p <- data.frame(x = 1, y = 0, z = 0)
+  devices <- rgl::rgl.dev.list()
+  
+  expect_error(mesh_show_pois(demoSphere, p, show_tags = TRUE),
+               "vertex normals")
+  expect_identical(rgl::rgl.dev.list(), devices)
+})
+
+test_that("the effective label setting determines whether normals are needed", {
+  local_poi_devices()
+  p <- data.frame(x = 1, y = 0, z = 0)
+  mesh <- Rvcg::vcgUpdateNormals(demoSphere)
+  live <- mesh_show_pois(mesh, p, show_tags = TRUE)
+  shapes <- rgl::ids3d()
+  
+  # NULL inherits TRUE. A failed redraw must preserve the labelled layer.
+  expect_error(mesh_show_pois(demoSphere, live), "vertex normals")
+  expect_identical(rgl::ids3d(), shapes)
+  
+  # Explicitly hiding the labels requires no normals.
+  mesh_show_pois(demoSphere, live, show_tags = FALSE)
+  expect_equal(sort(rgl::ids3d()$type), c("points", "triangles"))
+})
+

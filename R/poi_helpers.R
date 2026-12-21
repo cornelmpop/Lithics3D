@@ -468,12 +468,24 @@ mesh_show_pois <- function(mesh, pois, show_tags = NULL) {
     stop("'mesh' must be a mesh3d object.")
   }
 
+  # Ensure scene doesn't get modified if we don't have everything
+  # we need to do so. The normals check needs to come after casting as POI
+  # because otherwise the scene style attributes may be missing.
+  if (!is.null(show_tags) && (!is.logical(show_tags) || length(show_tags) != 1L || is.na(show_tags))) {
+    stop("'show_tags' must be set to TRUE or FALSE")
+  }
+
   pois <- .as_pois(pois)
 
   if (!is.null(show_tags)) {
     attr(pois, "scene_style")$show_tags <- show_tags
   }
 
+  if (nrow(pois) > 0 && attr(pois, "scene_style")$show_tags &&
+      is.null(mesh$normals)) {
+    stop("POI labels require vertex normals. Use Rvcg::vcgUpdateNormals() first.")
+  }
+  
   # Create a new scene only if the original is unavailable.
   if (is.na(attr(pois, "rgl_device"))) {
     attr(pois, "rgl_device") <- rgl::open3d()
