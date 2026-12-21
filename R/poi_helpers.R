@@ -28,7 +28,9 @@
       stop("'Tag' must contain consecutive values starting at 1.")
     }
 
-    if (!all(is.numeric(as.matrix(pois_obj[, 1:3]))) ||
+    if (!all(is.numeric(pois_obj[, 1]),
+             is.numeric(pois_obj[, 2]),
+             is.numeric(pois_obj[, 3])) ||
         !all(is.finite(as.matrix(pois_obj[, 1:3])))) {
       stop("The first three columns must contain finite numeric coordinates.")
     }
