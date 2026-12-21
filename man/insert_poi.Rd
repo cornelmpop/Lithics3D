@@ -17,7 +17,12 @@ insert_poi(
 )
 }
 \arguments{
-\item{pois}{A data frame returned by \code{\link[=mesh_mark_pois]{mesh_mark_pois()}}.}
+\item{pois}{A data.frame-like object containing previously
+marked POIs, with finite numeric X, Y and Z coordinates in the first
+three columns, in mesh units. If supplied, the fourth column must
+contain consecutive numeric identifiers starting at 1, in row order.
+The fifth column is reserved for internal use. Additional user-defined
+columns are preserved.}
 
 \item{id}{The position at which to insert the new POI. It must be between 1
 and \code{nrow(pois) + 1}.}

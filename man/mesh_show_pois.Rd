@@ -9,10 +9,12 @@ mesh_show_pois(mesh, pois, show_tags = NULL)
 \arguments{
 \item{mesh}{A triangular mesh object (\code{mesh3d}) to be marked.}
 
-\item{pois}{A data.frame-like object containing at least three columns
-representing the X, Y, and Z coordinates of points of interest, in
-mesh units. Any additional columns must conform to the POI data structure
-described in \code{\link[=mesh_mark_pois]{mesh_mark_pois()}}.}
+\item{pois}{A data.frame-like object containing previously
+marked POIs, with finite numeric X, Y and Z coordinates in the first
+three columns, in mesh units. If supplied, the fourth column must
+contain consecutive numeric identifiers starting at 1, in row order.
+The fifth column is reserved for internal use. Additional user-defined
+columns are preserved.}
 
 \item{show_tags}{Logical. If \code{TRUE}, display POI identifiers using
 \code{\link[=poi_show_tags]{poi_show_tags()}}. If \code{FALSE}, hide them. If \code{NULL} (the default),

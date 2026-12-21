@@ -152,7 +152,7 @@
 #' Replaces one existing point of interest (POI) with a newly selected point on
 #' the mesh.
 #'
-#' @param pois A data frame returned by [mesh_mark_pois()].
+#' @inheritParams poi_drop pois
 #' @param id The value in the `Tag` column identifying the POI to move (which
 #' corresponds to the value displayed by [poi_show_tags()] or
 #' [mesh_mark_pois()] if run with `show_tags = TRUE`).
@@ -172,6 +172,10 @@
 #' Only the scene objects belonging to this POI set are redrawn. Other objects
 #' in the RGL scene are left unchanged.
 #'
+#' If the supplied POIs are no longer associated with an open RGL
+#' scene in which they are displayed, a new window is opened and
+#' the mesh and previously marked POIs are displayed.
+#' 
 #' @template pois
 #'
 #' @examples
@@ -249,7 +253,7 @@ move_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
 #' points of interest (POIs). POIs at and after that position are shifted by one
 #' and the `Tag` column is reindexed.
 #'
-#' @param pois A data frame returned by [mesh_mark_pois()].
+#' @inheritParams poi_drop pois
 #' @param id The position at which to insert the new POI. It must be between 1
 #' and `nrow(pois) + 1`.
 #' @param mesh A triangular mesh object (`mesh3d`) on which to select the new
@@ -267,6 +271,13 @@ move_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
 #' @details
 #' Only the scene objects belonging to this POI set are redrawn. Other objects
 #' in the RGL scene are left unchanged.
+#' 
+#' If the supplied POI set is non-empty and is not associated with
+#' an open RGL scene in which the POIs are displayed, a new window
+#' is opened and the mesh and previously marked POIs are displayed.
+#' If the supplied POI set is empty, the current RGL window is used
+#' if one is open (in which case the mesh must already be displayed).
+#' Otherwise, a new window is opened and the mesh is displayed.
 #'
 #' @template pois
 #'
@@ -348,7 +359,13 @@ insert_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
 #' so that it contains consecutive values starting at 1. By default, the
 #' scene is not redrawn.
 #'
-#' @param pois A data frame returned by [mesh_mark_pois()].
+#' @param pois A data.frame-like object containing previously
+#' marked POIs, with finite numeric X, Y and Z coordinates in the first
+#' three columns, in mesh units. If supplied, the fourth column must
+#' contain consecutive numeric identifiers starting at 1, in row order.
+#' The fifth column is reserved for internal use. Additional user-defined
+#' columns are preserved.
+#' 
 #' @param ids Values in the `Tag` column identifying the POIs to remove.
 #' @param mesh A triangular mesh object (`mesh3d`). Required when
 #' `refresh_scene = TRUE`.
@@ -364,6 +381,10 @@ insert_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
 #' this POI set. Other objects in the RGL scene are left unchanged. If the
 #' associated device is no longer open, the data are updated without opening a
 #' new scene.
+#'
+#' If you intend to resume marking POIs in the same scene using
+#' [mesh_mark_pois()], set `refresh_scene = TRUE` or update the
+#' display using [mesh_show_pois()] beforehand.
 #'
 #' @template pois
 #'
@@ -423,10 +444,7 @@ drop_poi_ids <- function(pois, ids, mesh = NULL, refresh_scene = FALSE) {
 #' it is updated; otherwise, a new scene is created.
 #'
 #' @inheritParams mesh_mark_pois mesh
-#' @param pois A data.frame-like object containing at least three columns
-#'   representing the X, Y, and Z coordinates of points of interest, in
-#'   mesh units. Any additional columns must conform to the POI data structure
-#'   described in [mesh_mark_pois()].
+#' @inheritParams poi_drop pois
 #' @param show_tags Logical. If `TRUE`, display POI identifiers using
 #'   [poi_show_tags()]. If `FALSE`, hide them. If `NULL` (the default),
 #'   retain the current setting when the associated scene is still open;

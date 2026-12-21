@@ -7,7 +7,12 @@
 poi_drop(pois, ids, mesh = NULL, refresh_scene = FALSE)
 }
 \arguments{
-\item{pois}{A data frame returned by \code{\link[=mesh_mark_pois]{mesh_mark_pois()}}.}
+\item{pois}{A data.frame-like object containing previously
+marked POIs, with finite numeric X, Y and Z coordinates in the first
+three columns, in mesh units. If supplied, the fourth column must
+contain consecutive numeric identifiers starting at 1, in row order.
+The fifth column is reserved for internal use. Additional user-defined
+columns are preserved.}
 
 \item{ids}{Values in the \code{Tag} column identifying the POIs to remove.}
 
@@ -34,6 +39,10 @@ Refreshing with \code{refresh_scene = TRUE} redraws only the objects belonging t
 this POI set. Other objects in the RGL scene are left unchanged. If the
 associated device is no longer open, the data are updated without opening a
 new scene.
+
+If you intend to resume marking POIs in the same scene using
+\code{\link[=mesh_mark_pois]{mesh_mark_pois()}}, set \code{refresh_scene = TRUE} or update the
+display using \code{\link[=mesh_show_pois]{mesh_show_pois()}} beforehand.
 }
 \section{Other landmarking and POI editing functions}{
 

@@ -110,10 +110,21 @@ drop_poi <- function(pois, tt_override = FALSE) {
 #' that the last POI matches its representation in the scene, but does
 #' not verify that the remaining POIs are in sync with the scene.
 #'
+#' Alternatively, [poi_drop()] can be used to remove the last POI
+#' and redraw the entire POI layer by supplying the mesh and setting
+#' `refresh_scene = TRUE`. Unlike [poi_drop_last()], this function
+#' can also be used when the associated scene is no longer available.
+#' 
 #' @examplesIf interactive()
 #' mesh <- mesh_recenter(demoFlake2$mesh)$mesh
 #' pois <- mesh_mark_pois(mesh)
-#' if (nrow(pois) > 0) pois <- poi_drop_last(pois)
+#' if (nrow(pois) > 0) {
+#'   pois <- poi_drop_last(pois)
+#'
+#'   # Alternatively, remove the last POI and refresh the POI layer:
+#'   # pois <- poi_drop(pois, ids = nrow(pois), mesh = mesh,
+#'   #                  refresh_scene = TRUE)
+#' }
 #'
 #' @keywords 3D landmark interactive
 #' @template pois
@@ -192,8 +203,12 @@ poi_drop_last <- function(pois) {
 #'
 #' @param mesh A triangular mesh object (`mesh3d`) to be marked.
 #'
-#' @param pois (Optional) A data frame representing previously marked POIs. It
-#' should be the output of a previous run of this or the [poi_drop_last()] function.
+#' @param pois (Optional) A data.frame-like object containing previously
+#' marked POIs, with finite numeric X, Y and Z coordinates in the first
+#' three columns, in mesh units. If supplied, the fourth column must
+#' contain consecutive numeric identifiers starting at 1, in row order.
+#' The fifth column is reserved for internal use. Additional user-defined
+#' columns are preserved (see Details).
 #'
 #' @param button The mouse button used for marking POIs. Defaults to "right".
 #' See [rgl::rgl.select()] for details.
@@ -223,10 +238,16 @@ poi_drop_last <- function(pois) {
 #' any user-defined columns.
 #'
 #' @details
-#' This function uses the 'rgl' package to provide an interactive 3D environment
-#' for marking POIs. It requires an open RGL window to function properly. If no
-#' window is open, it opens one to plot the mesh and previously marked
-#' POIs, if any.
+#' This function uses the 'rgl' package to provide an interactive 3D
+#' environment for marking POIs. If the supplied POIs are associated
+#' with an existing RGL scene in which they are still displayed, that
+#' scene is reused. Otherwise, if previously marked POIs are supplied
+#' (e.g., from a CSV file), a new window is opened and the mesh and
+#' POIs are displayed.
+#'
+#' When starting a new POI set, the current RGL window is used if one
+#' is open. In this case, the mesh must already be displayed. Otherwise,
+#' a new window is opened and the mesh is displayed automatically.
 #'
 #' Users can mark new POIs by clicking on the mesh surface and hitting the ESC
 #' button on the keyboard when done (note: the RGL window should not be closed

@@ -7,7 +7,12 @@
 drop_poi_ids(pois, ids, mesh = NULL, refresh_scene = FALSE)
 }
 \arguments{
-\item{pois}{A data frame returned by \code{\link[=mesh_mark_pois]{mesh_mark_pois()}}.}
+\item{pois}{A data.frame-like object containing previously
+marked POIs, with finite numeric X, Y and Z coordinates in the first
+three columns, in mesh units. If supplied, the fourth column must
+contain consecutive numeric identifiers starting at 1, in row order.
+The fifth column is reserved for internal use. Additional user-defined
+columns are preserved.}
 
 \item{ids}{Values in the \code{Tag} column identifying the POIs to remove.}
 

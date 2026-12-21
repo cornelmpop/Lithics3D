@@ -29,6 +29,11 @@ in sync with the scene.
 The input data frame is not modified in place. The function checks
 that the last POI matches its representation in the scene, but does
 not verify that the remaining POIs are in sync with the scene.
+
+Alternatively, \code{\link[=poi_drop]{poi_drop()}} can be used to remove the last POI
+and redraw the entire POI layer by supplying the mesh and setting
+\code{refresh_scene = TRUE}. Unlike \code{\link[=poi_drop_last]{poi_drop_last()}}, this function
+can also be used when the associated scene is no longer available.
 }
 \section{Other landmarking and POI editing functions}{
 
@@ -50,7 +55,13 @@ points of interest (POIs):
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 mesh <- mesh_recenter(demoFlake2$mesh)$mesh
 pois <- mesh_mark_pois(mesh)
-if (nrow(pois) > 0) pois <- poi_drop_last(pois)
+if (nrow(pois) > 0) {
+  pois <- poi_drop_last(pois)
+
+  # Alternatively, remove the last POI and refresh the POI layer:
+  # pois <- poi_drop(pois, ids = nrow(pois), mesh = mesh,
+  #                  refresh_scene = TRUE)
+}
 \dontshow{\}) # examplesIf}
 }
 \concept{landmarks}

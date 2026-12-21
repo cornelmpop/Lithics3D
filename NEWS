@@ -128,6 +128,9 @@ New features:
   - path_between_vertices() for sPathQuery()
 
 Other changes:
+* Clarified input requirements for POI marking and editing functions,
+  including the use of previously saved POIs, and documented when
+  RGL scenes are created, reused or refreshed.
 * mesh_area(), mesh_volume() and mesh_intersect_rays() now
   fall back to sequential execution when parallel::detectCores()
   returns NA. Worker clusters are now also stopped if an error

@@ -17,7 +17,12 @@ poi_move(
 )
 }
 \arguments{
-\item{pois}{A data frame returned by \code{\link[=mesh_mark_pois]{mesh_mark_pois()}}.}
+\item{pois}{A data.frame-like object containing previously
+marked POIs, with finite numeric X, Y and Z coordinates in the first
+three columns, in mesh units. If supplied, the fourth column must
+contain consecutive numeric identifiers starting at 1, in row order.
+The fifth column is reserved for internal use. Additional user-defined
+columns are preserved.}
 
 \item{id}{The value in the \code{Tag} column identifying the POI to move (which
 corresponds to the value displayed by \code{\link[=poi_show_tags]{poi_show_tags()}} or
@@ -47,6 +52,10 @@ the mesh.
 
 Only the scene objects belonging to this POI set are redrawn. Other objects
 in the RGL scene are left unchanged.
+
+If the supplied POIs are no longer associated with an open RGL
+scene in which they are displayed, a new window is opened and
+the mesh and previously marked POIs are displayed.
 }
 \section{Other landmarking and POI editing functions}{
 

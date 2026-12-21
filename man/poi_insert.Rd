@@ -17,7 +17,12 @@ poi_insert(
 )
 }
 \arguments{
-\item{pois}{A data frame returned by \code{\link[=mesh_mark_pois]{mesh_mark_pois()}}.}
+\item{pois}{A data.frame-like object containing previously
+marked POIs, with finite numeric X, Y and Z coordinates in the first
+three columns, in mesh units. If supplied, the fourth column must
+contain consecutive numeric identifiers starting at 1, in row order.
+The fifth column is reserved for internal use. Additional user-defined
+columns are preserved.}
 
 \item{id}{The position at which to insert the new POI. It must be between 1
 and \code{nrow(pois) + 1}.}
@@ -47,6 +52,13 @@ and the \code{Tag} column is reindexed.
 
 Only the scene objects belonging to this POI set are redrawn. Other objects
 in the RGL scene are left unchanged.
+
+If the supplied POI set is non-empty and is not associated with
+an open RGL scene in which the POIs are displayed, a new window
+is opened and the mesh and previously marked POIs are displayed.
+If the supplied POI set is empty, the current RGL window is used
+if one is open (in which case the mesh must already be displayed).
+Otherwise, a new window is opened and the mesh is displayed.
 }
 \section{Other landmarking and POI editing functions}{
 
