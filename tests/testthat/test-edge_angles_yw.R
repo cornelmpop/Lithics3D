@@ -144,8 +144,7 @@ test_that("edge_angles_yw rejects inward winding despite stored outward normals"
   mesh$it <- mesh$it[c(2, 1, 3), ]
 
   expect_error(edge_angles_yw(mesh, yw_poi, radius = 2.995208, lambda = 2),
-               paste0("Mesh faces point inwards, so results are incorrect. ",
-                      "Please fix with Morpho::invertFaces()."), fixed = TRUE)
+               "Mesh failed the face orientation check.", fixed = TRUE)
 })
 
 # Test for scale, translation, and rotation invariance. Bugs in other functions
@@ -205,4 +204,40 @@ test_that("edge_angles_yw is independent of position and units", {
   res <- edge_angles_yw(rotated, as.data.frame(coords %*% t(rotation)),
                         radius = 2.995208, lambda = 2)
   expect_lt(abs(res$angle - 97.958889514), 1e-6, label = "rotation")
+})
+
+# Ensure that the winding check is optional and, when the measurement
+# performed is on an open mesh, it gives correct results.
+test_that("edge_angles_yw can skip the winding check on an open pyramid", {
+  pyramid <- readRDS(test_path("testdata", "pyramid.rds"))$data
+  half <- Morpho::rmVertex(pyramid, which(pyramid$vb[1, ] < 0))
+  poi <- data.frame(x = 25, y = 0, z = 0)
+  
+  # The side rises 50 units over a horizontal distance of 25.
+  expected <- atan(2) * 180 / pi
+  res <- edge_angles_yw(half, poi, skip_winding_check = TRUE)
+  expect_equal(res$angle, expected, tolerance = 1e-6)
+  
+  # View the same open fold from its concave side to trigger the check.
+  # With lambda = 0, clustering uses only the normals.
+  inside <- Morpho::invertFaces(half)
+  expect_error(edge_angles_yw(inside, poi, lambda = 0),
+               "Mesh failed the face orientation check.", fixed = TRUE)
+  res <- edge_angles_yw(inside, poi, lambda = 0, skip_winding_check = TRUE)
+  expect_equal(res$angle, expected, tolerance = 1e-6)
+})
+
+# Observed bug (upstream)
+test_that("edge_angles_yw measures the reversed half-pyramid", {
+  skip("Known YW clustering issue on concave edges with lambda = 2")
+  
+  pyramid <- readRDS(test_path("testdata", "pyramid.rds"))$data
+  half <- Morpho::rmVertex(pyramid, which(pyramid$vb[1, ] < 0))
+  inside <- Morpho::invertFaces(half)
+  poi <- data.frame(x = 25, y = 0, z = 0)
+  
+  # The cross-section rises 50 units over a horizontal run of 25.
+  expected <- atan2(50, 25) * 180 / pi
+  res <- edge_angles_yw(inside, poi, skip_winding_check = TRUE)
+  expect_equal(res$angle, expected, tolerance = 1e-6)
 })

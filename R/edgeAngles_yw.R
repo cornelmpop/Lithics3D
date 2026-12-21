@@ -39,10 +39,10 @@
 #' [AMAAZE](https://amaaze.umn.edu/software) (original Meshlab implementation)
 #'
 #' @param mesh A triangular mesh (`mesh3d`) object on which edge angles will be
-#' measured. Note that stored normals will be updated internally. Please ensure
-#' outward face winding (see examples; consistent inward faces will produce an
-#' error, but inconsistent winding, which may be seen with unclean meshes, will
-#' not, and the results will be wrong).
+#' measured. Stored normals are recomputed internally. The algorithm assumes
+#' consistently oriented, outward-facing normals (Yezzi-Woodley et al., 2021).
+#' Inconsistent face winding may go undetected and result in incorrect angle
+#' measurements.
 #' @param poi A point of interest (i.e., POI) where the edge angle will be
 #' measured; represented as a 1X3 matrix-like object containing x, y, and z
 #' coordinates. Please ensure the POI is on the mesh surface (see Details).
@@ -50,6 +50,12 @@
 #' `poi` for including `mesh` vertices in the angle measurements (see details)
 #' @param lambda A positive numeric value used as a tuning parameter for the
 #' underlying clustering algorithm (see details)
+#' @param skip_winding_check Logical. If `TRUE`, skip the face orientation
+#' check. This may be necessary for open meshes, for which the check is
+#' unreliable. Only set to `TRUE` if you have independently verified that
+#' the faces are consistently oriented and point in the intended direction.
+#' **WARNING:** Incorrectly oriented faces can result in substantially
+#' incorrect angle measurements without warning.
 #'
 #' @returns A list containing:
 #'  1. `angle`: a numeric value corresponding to the measured angle, in degrees.
@@ -124,18 +130,22 @@
 #' points3d(rbind(res$seg_1[2, ], res$seg_2[2, ]), col = "black", size = 10)
 #' }
 #' @export
-edge_angles_yw <- function(mesh, poi, radius = 3, lambda = 2) {
+edge_angles_yw <- function(mesh, poi, radius = 3, lambda = 2,
+                           skip_winding_check = FALSE) {
 
   stopifnot(radius > 0)
   stopifnot(lambda >= 0)
+  stopifnot(isTRUE(skip_winding_check) || isFALSE(skip_winding_check))
 
   # Ensure normals are up to date. Stale normals will result in silent bad
   # output, so this is critical to the function.
   mesh <- Rvcg::vcgUpdateNormals(mesh)
   # Ensure consistent outward face winding:
-  if (!Rvcg::checkFaceOrientation(mesh)) {
-    stop("Mesh faces point inwards, so results are incorrect. ",
-         "Please fix with Morpho::invertFaces().")
+  if (!skip_winding_check && !Rvcg::checkFaceOrientation(mesh)) {
+    stop("Mesh failed the face orientation check. ",
+         "For an open mesh, verify face orientation before setting ",
+         "skip_winding_check = TRUE. For an inward-facing closed mesh, ",
+         "use Morpho::invertFaces().")
   }
 
   # Determine the ID of vertices which fall within the given radius from the

@@ -26,6 +26,7 @@ New features:
   - path_between_vertices() for sPathQuery()
 
 Other changes:
+* Added optional skip_winding_check parameter to edge_angles_yw() so as to accommodate open meshes.
 * Modified mesh_mark_pois() and poi_show_tags() to improve performance of
   interactive landmarking, and updated docs accordingly.
 * Added a dedicated help page (?Lithics3D_units, alias ?Lithics3D_scale)

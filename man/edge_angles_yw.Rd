@@ -4,14 +4,14 @@
 \alias{edge_angles_yw}
 \title{Compute edge angles using Yezzi-Woodley et al.'s method}
 \usage{
-edge_angles_yw(mesh, poi, radius = 3, lambda = 2)
+edge_angles_yw(mesh, poi, radius = 3, lambda = 2, skip_winding_check = FALSE)
 }
 \arguments{
 \item{mesh}{A triangular mesh (\code{mesh3d}) object on which edge angles will be
-measured. Note that stored normals will be updated internally. Please ensure
-outward face winding (see examples; consistent inward faces will produce an
-error, but inconsistent winding, which may be seen with unclean meshes, will
-not, and the results will be wrong).}
+measured. Stored normals are recomputed internally. The algorithm assumes
+consistently oriented, outward-facing normals (Yezzi-Woodley et al., 2021).
+Inconsistent face winding may go undetected and result in incorrect angle
+measurements.}
 
 \item{poi}{A point of interest (i.e., POI) where the edge angle will be
 measured; represented as a 1X3 matrix-like object containing x, y, and z
@@ -22,6 +22,13 @@ coordinates. Please ensure the POI is on the mesh surface (see Details).}
 
 \item{lambda}{A positive numeric value used as a tuning parameter for the
 underlying clustering algorithm (see details)}
+
+\item{skip_winding_check}{Logical. If \code{TRUE}, skip the face orientation
+check. This may be necessary for open meshes, for which the check is
+unreliable. Only set to \code{TRUE} if you have independently verified that
+the faces are consistently oriented and point in the intended direction.
+\strong{WARNING:} Incorrectly oriented faces can result in substantially
+incorrect angle measurements without warning.}
 }
 \value{
 A list containing:
