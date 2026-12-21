@@ -1,5 +1,14 @@
 Lithics3D v0.6.0 (Release date: 2026-12-24)
 
+IMPORTANT: This version (0.6.0) is the last release of the 0.x branch. The next
+release will be version 1.0.0, which will remove deprecated functions. In
+general, users should only expect minor cleanup with version 1.0.0 - no new
+features will be introduced, although there may be some bug fixes. Consequently,
+for all practical purposes you can treat this version as a functional equivalent
+> to version 1.0.0 (aside from deprecated functions, of course), designed to
+> give you the opportunity to safely upgrade existing scripts without having
+> to give up on functional improvements accrued over the last three years
+
 New features:
 
 * mesh_rasterize: A function to rasterize an oriented triangular mesh
