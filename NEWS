@@ -18,6 +18,10 @@ New features:
 
 Other changes:
 
+* Substantially expanded and reorganized the README, including updated
+  installation instructions, a thematic overview of package functionality
+  and applications, guidance on mesh quality, units, scale and numerical
+  precision, and information on the transition to version 1.0.0.
 * Added mesh_to_graph() to the help index.
 * Updated README with information on aliased functions (see New features)
 * Restored the export of the deprecated ptOnSeg() function to
