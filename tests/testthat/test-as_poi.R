@@ -56,3 +56,22 @@ test_that("the empty default becomes an empty POI set", {
   expect_identical(nrow(p), 0L)
   expect_identical(names(p), c("x", "y", "z", "Tag", "Uid"))
 })
+
+# Ensure compliance with contract regarding the Tag column
+test_that("Tag must be numeric and run from 1 to n in row order", {
+  p <- data.frame(x = 1:2, y = 0, z = 0, Tag = 1:2)
+  
+  # Both of these pass a value-only comparison through type coercion.
+  expect_error(.as_pois(transform(p, Tag = c("1", "2"))), "Tag")
+  expect_error(.as_pois(transform(p[1, ], Tag = TRUE)), "Tag")
+  expect_error(.as_pois(p[2:1, ]), "Tag")
+  expect_error(.as_pois(transform(p, Tag = c(1, 1.5))), "Tag")
+  
+  expect_equal(.as_pois(p)$Tag, 1:2)
+  expect_equal(.as_pois(transform(p, Tag = c(1, 2)))$Tag, 1:2)
+  
+  file <- tempfile(fileext = ".csv")
+  on.exit(unlink(file))
+  write.csv(p, file, row.names = FALSE)
+  expect_equal(.as_pois(read.csv(file))$Tag, 1:2)
+})

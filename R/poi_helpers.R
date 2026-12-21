@@ -23,9 +23,11 @@
   # Data integrity checks:
   if (nrow(pois_obj) > 0) {
 
-    if(ncol(pois_obj) >= 4 &&
-       !isTRUE(all(pois_obj[, 4] == seq_len(nrow(pois_obj))))) {
-      stop("'Tag' must contain consecutive values starting at 1.")
+    if (ncol(pois_obj) >= 4) {
+      tag <- pois_obj[, 4]
+      if (!is.numeric(tag) || !isTRUE(all(tag == seq_len(nrow(pois_obj))))) {
+        stop("'Tag' must contain consecutive values starting at 1.")
+      }
     }
 
     if (!all(is.numeric(pois_obj[, 1]),
