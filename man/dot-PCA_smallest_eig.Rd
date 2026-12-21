@@ -15,18 +15,19 @@ the x, y, and z coordinates of a point in space.}
 
 \item{c}{A numeric value specifying the group to be processed.}
 
-\item{center}{Logical; if \code{TRUE}, the data will be centered (mean subtracted)
-before computing the covariance matrix. Defaults to \code{FALSE}.}
+\item{center}{Logical; If \code{TRUE}, subtract the column means before computing
+the second moment matrix, yielding the covariance matrix with denominator
+\code{n}. Defaults to \code{FALSE}.}
 }
 \value{
 A list containing two elements: \code{smallest_eigenvalue}, the smallest
-eigenvalue of the covariance matrix, and \code{smallest_eigenvector}, the
+eigenvalue of the resulting matrix, and \code{smallest_eigenvector}, the
 corresponding eigenvector.
 }
 \description{
 Calculates the smallest eigenvalue and its corresponding eigenvector of the
-covariance matrix of a filtered 3D coordinates data set, optionally centering
-the latter.
+second moment matrix of a selected group of 3D coordinates, optionally
+centering the coordinates before computation.
 }
 \details{
 This is a translation of c++ code from the Meshlab Virtual Goniometer plugin

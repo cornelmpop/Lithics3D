@@ -243,8 +243,8 @@ edge_angles_yw <- function(mesh, poi, radius = 3, lambda = 2,
 #' @description
 #'
 #' Calculates the smallest eigenvalue and its corresponding eigenvector of the
-#' covariance matrix of a filtered 3D coordinates data set, optionally centering
-#' the latter.
+#' second moment matrix of a selected group of 3D coordinates, optionally
+#' centering the coordinates before computation.
 #'
 #' @details
 #'
@@ -256,10 +256,11 @@ edge_angles_yw <- function(mesh, poi, radius = 3, lambda = 2,
 #' @param C A numeric vector indicating the group of each observation in
 #' `xyz_data`.
 #' @param c A numeric value specifying the group to be processed.
-#' @param center Logical; if `TRUE`, the data will be centered (mean subtracted)
-#'  before computing the covariance matrix. Defaults to `FALSE`.
+#' @param center Logical; If `TRUE`, subtract the column means before computing
+#' the second moment matrix, yielding the covariance matrix with denominator
+#' `n`. Defaults to `FALSE`.
 #' @return A list containing two elements: `smallest_eigenvalue`, the smallest
-#' eigenvalue of the covariance matrix, and `smallest_eigenvector`, the
+#' eigenvalue of the resulting matrix, and `smallest_eigenvector`, the
 #' corresponding eigenvector.
 #'
 #' @examples
@@ -281,8 +282,8 @@ edge_angles_yw <- function(mesh, poi, radius = 3, lambda = 2,
     xyz_data <- scale(xyz_data, scale = FALSE)
   }
 
-  # Compute covariance matrix
-  cov_matrix <- stats::cov(xyz_data)
+  # Compute second moment matrix
+  cov_matrix <- crossprod(xyz_data) / nrow(xyz_data)
 
   # Compute eigenvalues and eigenvectors
   eigens <- eigen(cov_matrix)

@@ -8,13 +8,13 @@ test_that("edge_angles_yw works as expected", {
                     z = c(409.835297))
 
   radius <- 2.995208
-  expected_angle <- 97.958889514
+  expected_angle <- 97.905480833
   res <- edge_angles_yw(mesh, poi, radius = radius, lambda = 2)
 
   expect_identical(round(res$angle, 9), expected_angle)
-  expect_identical(round(res$diag$theta, 9), c(expected_angle, 107.921335934),
+  expect_identical(round(res$diag$theta, 9), c(expected_angle, 107.742299533),
                    tolerance = 1e-5)
-  expect_identical(round(res$diag$fit, 9), 0.043602052)
+  expect_identical(round(res$diag$fit, 9), 0.043205471)
 
   # As per documentation changes in commit 9de6b574:
   expect_identical(round(dist(res$seg_1, method = "euclidean")[1], 9), radius)
@@ -29,16 +29,16 @@ test_that("edge_angles_yw works as expected", {
   expect_identical(round(theta, 9), round(expected_angle, 9))
 
   res <- edge_angles_yw(mesh, poi, radius = 5, lambda = 0)
-  expect_identical(round(res$angle, 9), 88.417980858)
-  expect_identical(round(res$diag$theta, 9), c(88.417980858, 96.2636612),
+  expect_identical(round(res$angle, 9), 88.388144785)
+  expect_identical(round(res$diag$theta, 9), c(88.388144785, 96.222864901),
                    tolerance = 1e-5)
-  expect_identical(round(res$diag$fit, 9), 0.062016589)
+  expect_identical(round(res$diag$fit, 9), 0.061702761)
 
   res <- edge_angles_yw(mesh, poi, radius = 5, lambda = 5)
-  expect_identical(round(res$angle, 9), 87.708882574)
-  expect_identical(round(res$diag$theta, 9), c(87.708882574, 97.823776661),
+  expect_identical(round(res$angle, 9), 87.951540232)
+  expect_identical(round(res$diag$theta, 9), c(87.951540232, 97.332682048),
                    tolerance = 1e-5)
-  expect_identical(round(res$diag$fit, 9), 0.05722007)
+  expect_identical(round(res$diag$fit, 9), 0.059044808)
 
   # Expect warning with POI that is too distant:
   expect_warning(edge_angles_yw(mesh, poi = data.frame(x = c(-20.5),
@@ -57,7 +57,7 @@ test_that("edge_angles_yw works as expected", {
   # There is no reason to run these on CRAN to slow up checks:
   skip_on_cran()
   exp_angle <- 136.296234
-  exp_fit <- round(0.002397, 2)
+  exp_fit <- 0.002397
   poi <- data.frame(x = c(-15.928048), y = c(35.624908), z = c(399.122894))
   res <- edge_angles_yw(mesh, poi, radius = 2.997077, lambda = 2)
   expect_lt(abs(res$angle - exp_angle), 1)
@@ -122,7 +122,7 @@ test_that("edge_angles_yw refreshes stale normals", {
   res <- edge_angles_yw(yw_rotated, yw_rotated_poi,
                         radius = 2.995208, lambda = 2)
 
-  expect_equal(res$angle, 97.958889514, tolerance = 1e-6)
+  expect_equal(res$angle, 97.905480833, tolerance = 1e-6)
 })
 
 test_that("edge_angles_yw computes missing normals", {
@@ -134,7 +134,7 @@ test_that("edge_angles_yw computes missing normals", {
   res <- edge_angles_yw(mesh, yw_rotated_poi,
                         radius = 2.995208, lambda = 2)
 
-  expect_equal(res$angle, 97.958889514, tolerance = 1e-6)
+  expect_equal(res$angle, 97.905480833, tolerance = 1e-6)
 })
 
 test_that("edge_angles_yw rejects inward winding despite stored outward normals", {
@@ -174,7 +174,7 @@ test_that("edge_angles_yw is independent of position and units", {
     res <- edge_angles_yw(transformed, poi,
                           radius = 2.995208 * size, lambda = 2)
 
-    expect_lt(abs(res$angle - 97.958889514), 1e-6,
+    expect_lt(abs(res$angle - 97.905480833), 1e-6,
               label = paste("scale", size))
 
     # Correct angles alone would not catch incorrectly sized visualization
@@ -193,7 +193,7 @@ test_that("edge_angles_yw is independent of position and units", {
   translated$vb[1:3, ] <- mesh$vb[1:3, ] + offset
   res <- edge_angles_yw(translated, as.data.frame(coords + matrix(offset, 1)),
                         radius = 2.995208, lambda = 2)
-  expect_lt(abs(res$angle - 97.958889514), 1e-6, label = "translation")
+  expect_lt(abs(res$angle - 97.905480833), 1e-6, label = "translation")
 
   # Rotate with a matrix that mixes all three axes, unlike the 90-degree
   # rotation about z in the stale/missing-normal tests. Normals are
@@ -203,7 +203,7 @@ test_that("edge_angles_yw is independent of position and units", {
   rotated$vb[1:3, ] <- rotation %*% mesh$vb[1:3, ]
   res <- edge_angles_yw(rotated, as.data.frame(coords %*% t(rotation)),
                         radius = 2.995208, lambda = 2)
-  expect_lt(abs(res$angle - 97.958889514), 1e-6, label = "rotation")
+  expect_lt(abs(res$angle - 97.905480833), 1e-6, label = "rotation")
 })
 
 # Ensure that the winding check is optional and, when the measurement
@@ -240,4 +240,33 @@ test_that("edge_angles_yw measures the reversed half-pyramid", {
   expected <- atan2(50, 25) * 180 / pi
   res <- edge_angles_yw(inside, poi, skip_winding_check = TRUE)
   expect_equal(res$angle, expected, tolerance = 1e-6)
+})
+
+# b0032 - regression test.
+test_that("edge_angles_yw() correctly measures angle - demoFlake1 vertex 74134",
+          {
+            # Regression test for unintended centering of vertex normals.
+            # Previously returned 166.38 degrees. MeshLab returns approximately 107.
+            mesh <- demoFlake1$mesh
+            poi <- as.data.frame(t(mesh$vb[1:3, 74134]))
+            res <- edge_angles_yw(mesh, poi)
+            
+            expect_equal(round(res$angle, 2), 106.33)
+          })
+
+test_that(".PCA_smallest_eig centers the data only when requested", {
+  xyz <- diag(c(1, 2, 3))
+  C <- rep(1L, 3)
+  
+  # Without centering, the second moment matrix is diag(1, 4, 9) / 3.
+  raw <- .PCA_smallest_eig(xyz, C, 1L, center = FALSE)
+  expect_equal(raw$smallest_eigenvalue, 1 / 3)
+  expect_equal(abs(raw$smallest_eigenvector), c(1, 0, 0))
+  
+  # All three points lie on 6x + 3y + 2z = 6.
+  # After centering, the unit normal (6, 3, 2) / 7 spans the null space.
+  centered <- .PCA_smallest_eig(xyz, C, 1L, center = TRUE)
+  normal <- c(6, 3, 2) / 7
+  expect_equal(centered$smallest_eigenvalue, 0, tolerance = 1e-10)
+  expect_equal(abs(sum(centered$smallest_eigenvector * normal)), 1)
 })
