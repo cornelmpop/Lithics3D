@@ -26,6 +26,15 @@ New features:
   - path_between_vertices() for sPathQuery()
 
 Other changes:
+* Fixed a bug in edge_angles_yw() that could cause the visualization segments
+  to point in the wrong direction, displaying the supplementary angle. This did
+  not affect the numerical angle measurement.
+* Enabled support for POI as matrix without column names in edge_angles_yw().
+* Implemented the minimum patch size of 11 vertices imposed by the original
+  MeshLab Virtual Goniometer implementation in edge_angles_yw(). Also added
+  checks to ensure that each identified surface contains at least three
+  non-collinear vertices, preventing underdetermined plane fits from
+  yielding unreliable angle measurements.
 * Fixed a serious bug in edge_angles_yw() that could result in
   substantially incorrect edge angle measurements without warning due to
   unintended centering of vertex normals during PCA (#32). Also corrected the

@@ -47,8 +47,11 @@
 #' measured; represented as a 1X3 matrix-like object containing x, y, and z
 #' coordinates. Please ensure the POI is on the mesh surface (see Details).
 #' @param radius A positive numeric value indicating the search radius from the
-#' `poi` for including `mesh` vertices in the angle measurements (see details)
-#' @param lambda A positive numeric value used as a tuning parameter for the
+#' `poi` for including `mesh` vertices in the angle measurements (see details).
+#' As in the original MeshLab implementation, the selected patch must contain
+#' at least 11 vertices. Additionally, each of the two identified surfaces
+#' must contain at least three non-collinear vertices.
+#' @param lambda A non-negative numeric value used as a tuning parameter for the
 #' underlying clustering algorithm (see details)
 #' @param skip_winding_check Logical. If `TRUE`, skip the face orientation
 #' check. This may be necessary for open meshes, for which the check is
@@ -162,6 +165,11 @@ edge_angles_yw <- function(mesh, poi, radius = 3, lambda = 2,
   }
 
   vid <- which(vid <= radius^2)
+  # Minimum patch size imposed by the original Virtual Goniometer.
+  if (length(vid) <= 10) {
+    stop("The patch must contain at least 11 vertices. ",
+         "Try increasing 'radius'.")
+  }
 
   # Coordinates and normals of vertices in patch:
   coords <- t(mesh$vb)[vid, 1:3]
@@ -174,6 +182,15 @@ edge_angles_yw <- function(mesh, poi, radius = 3, lambda = 2,
   # surfaces (i.e., clusters)
   C <- .cluster_patch(coords, normals, radius, lambda)
 
+  # Each surface must span at least two independent directions.
+  for (group in 1:2) {
+    pts <- coords[C == group, , drop = FALSE]
+    if (nrow(pts) < 3 || qr(scale(pts, scale = FALSE))$rank < 2) {
+      stop("Each surface needs at least three non-collinear vertices. ",
+           "Try increasing 'radius'.")
+    }
+  }
+  
   # Compute average normals for each intersecting surface:
   n1 <- colMeans(normals[C == 1, ])
   n2 <- colMeans(normals[C == 2, ])
@@ -201,6 +218,7 @@ edge_angles_yw <- function(mesh, poi, radius = 3, lambda = 2,
   # Prepare output:
   # Scalar plane equation for coefs for intersecting planes (surface 1,
   # surface 2, and plane perpendicular to the edge):
+  poi <- as.data.frame(poi)
   poi_c <- as.numeric(poi)
   surf1_plane <- c(m1[1], m1[2], m1[3],
                    -(m1[1] * poi_c[1] + m1[2] * poi_c[2] + m1[3] * poi_c[3]))
@@ -214,8 +232,8 @@ edge_angles_yw <- function(mesh, poi, radius = 3, lambda = 2,
   l2 <- p2p.line(perp_plane, surf2_plane)[1, 4:6]
 
   # Ensure desired direction for visualization:
-  if (sum(n1 * l1) >= 0) l1 <- -l1
-  if (sum(n2 * l2) >= 0) l2 <- -l2
+  if (sum(m2 * l1) >= 0) l1 <- -l1
+  if (sum(m1 * l2) >= 0) l2 <- -l2
 
   # Intersecting line segments (for visualization)
   # TODO: Check if this is necessary

@@ -270,3 +270,55 @@ test_that(".PCA_smallest_eig centers the data only when requested", {
   expect_equal(centered$smallest_eigenvalue, 0, tolerance = 1e-10)
   expect_equal(abs(sum(centered$smallest_eigenvector * normal)), 1)
 })
+
+# Minor bug discovered during code review, affecting visualization
+test_that("edge_angles_yw segments follow the pyramid faces and form the reported angle", {
+  mesh <- readRDS(test_path("testdata", "pyramid.rds"))$data
+  poi <- data.frame(x = 25, y = 0, z = 0)
+  res <- edge_angles_yw(mesh, poi)
+  
+  # Measure from the common endpoint towards each segment's midpoint.
+  origin <- as.numeric(res$ip)
+  u <- colMeans(res$seg_1) - origin
+  v <- colMeans(res$seg_2) - origin
+  
+  # Both faces extend towards smaller x at this edge.
+  expect_true(u[1] < 0 && v[1] < 0)
+  
+  cos_angle <- sum(u * v) / sqrt(sum(u^2) * sum(v^2))
+  expect_equal(cos_angle, cos(res$angle * pi / 180), tolerance = 1e-8)
+})
+
+# Another bug discovered during code review for version 0.6.0
+test_that("edge_angles_yw accepts a matrix POI without column names", {
+  mesh <- demoFlake2$mesh
+  poi <- t(mesh$vb[1:3, 82661])
+  
+  ref <- edge_angles_yw(mesh, as.data.frame(poi))
+  res <- edge_angles_yw(mesh, poi)
+  
+  expect_equal(res$angle, ref$angle)
+  expect_equal(as.numeric(res$ip), as.numeric(poi))
+})
+
+# Ensure small patches that would generate unreliable results are rejected,
+# like in the original Meshlab implementation
+test_that("edge_angles_yw applies MeshLab's minimum patch size", {
+  mesh <- demoFlake1$mesh
+  poi <- as.data.frame(t(mesh$vb[1:3, 73884]))
+  
+  # MeshLab rejects patches with 10 or fewer vertices.
+  # These radii select 10 and 11 vertices, respectively.
+  expect_error(edge_angles_yw(mesh, poi, radius = 0.35),
+               "at least 11 vertices", fixed = TRUE)
+  expect_no_error(edge_angles_yw(mesh, poi, radius = 0.39))
+})
+
+test_that("edge_angles_yw rejects a surface with only two vertices", {
+  mesh <- demoFlake1$mesh
+  poi <- as.data.frame(t(mesh$vb[1:3, 33]))
+  
+  # The patch has 12 vertices, but one surface has only two.
+  expect_error(edge_angles_yw(mesh, poi, radius = 0.5, lambda = 0),
+               "at least three non-collinear vertices", fixed = TRUE)
+})
