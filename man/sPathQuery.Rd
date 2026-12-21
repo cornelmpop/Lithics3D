@@ -113,6 +113,9 @@ points3d(targets[1:2,], col="red")
 points3d(meshVertices[pathVertices,], col="blue")
 }
 }
+\seealso{
+\link[=Lithics3D_units]{Units, scale and working ranges}
+}
 \concept{curves}
 \concept{mesh segmentation}
 \concept{shortest paths}

@@ -79,7 +79,7 @@
 #' res = edge_angles_cp(demoFlake2$mesh, path.res, m.d = 3)
 #'
 #' @template edge_angles
-#' 
+#' @seealso [Units, scale and working ranges][Lithics3D_units]
 #' @export
 edgeAngles <- function(mesh, c.lms, m.d) {
   mvb <- t(mesh$vb)

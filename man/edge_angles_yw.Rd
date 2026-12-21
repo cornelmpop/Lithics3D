@@ -144,7 +144,10 @@ points3d(rbind(res$seg_1[2, ], res$seg_2[2, ]), col = "black", size = 10)
 }
 }
 \seealso{
-\code{\link[=mesh_mark_pois]{mesh_mark_pois()}}, \code{\link[=poi_drop_last]{poi_drop_last()}}
+\itemize{
+\item \code{\link[=mesh_mark_pois]{mesh_mark_pois()}}, \code{\link[=poi_drop_last]{poi_drop_last()}}
+\item \link[=Lithics3D_units]{Units, scale and working ranges}
+}
 }
 \author{
 Cornel M. Pop, and

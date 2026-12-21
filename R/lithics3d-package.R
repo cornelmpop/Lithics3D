@@ -8,6 +8,10 @@
 #' @title Lithics3D overview and function index by topic
 #' @author Cornel M. Pop
 #'
+#' @details
+#' See [Units, scale and working ranges][Lithics3D_units] for guidance on
+#' measurement units, numerical precision and scale-dependent operations.
+#' 
 #' @section Core package functionality:
 #' 
 #' Lithics3D offers a range of functions that are grouped thematically

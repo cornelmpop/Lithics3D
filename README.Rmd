@@ -114,6 +114,13 @@ library(Lithics3D)
 ?Lithics3D
 ```
 
+Information on measurement units, numerical precision and recommended
+working ranges is also available from within R:
+
+```r
+?Lithics3D_units
+```
+
 You should also explore the available vignette (a work in progress!) or
 contribute your own (contributions are very welcome!). To view the
 Lithics3D vignette:

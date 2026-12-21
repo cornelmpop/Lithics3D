@@ -100,6 +100,9 @@ shade3d(mesh_segs[[2]], color = "blue")
 close3d()
 }
 }
+\seealso{
+\link[=Lithics3D_units]{Units, scale and working ranges}
+}
 \author{
 Cornel M. Pop
 }

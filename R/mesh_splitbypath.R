@@ -56,7 +56,7 @@
 #' changes in the underlying algorithm. The differences, which should be minor,
 #' will be limited to which triangles are included in which mesh.
 #' @template mesh_seg
-#'
+#' @seealso [Units, scale and working ranges][Lithics3D_units]
 #' @export
 mesh_segment_by_path <- function(mesh, lms = NULL, path.choice = "ridges",
                                  mesh.path = NULL, facenum = 3) {

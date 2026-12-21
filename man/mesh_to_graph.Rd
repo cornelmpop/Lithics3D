@@ -63,6 +63,9 @@ data(demoSphere)
 graphObj <- mesh_to_graph(demoSphere)
 
 }
+\seealso{
+\link[=Lithics3D_units]{Units, scale and working ranges}
+}
 \author{
 Cornel M. Pop
 }

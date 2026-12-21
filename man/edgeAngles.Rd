@@ -112,6 +112,9 @@ path.res <- pathResample(as.matrix(meshVertices[e.curve,1:3]), 30,
 res = edge_angles_cp(demoFlake2$mesh, path.res, m.d = 3)
 
 }
+\seealso{
+\link[=Lithics3D_units]{Units, scale and working ranges}
+}
 \author{
 Cornel M. Pop
 }

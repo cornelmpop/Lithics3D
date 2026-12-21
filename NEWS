@@ -17,7 +17,10 @@ New features:
   - path_between_vertices() for sPathQuery()
 
 Other changes:
-
+* Added a dedicated help page (?Lithics3D_units, alias ?Lithics3D_scale)
+  covering measurement units, numerical precision, scale-dependent operations
+  and recommended working ranges. Linked from the package overview and
+  relevant function documentation.
 * Substantially expanded and reorganized the README, including updated
   installation instructions, a thematic overview of package functionality
   and applications, guidance on mesh quality, units, scale and numerical

@@ -10,6 +10,10 @@ Developed primarily for archaeological lithic analysis, Lithics3D
 provides general-purpose tools for analyzing triangular meshes and
 performing geometric operations on 2D and 3D data.
 }
+\details{
+See \link[=Lithics3D_units]{Units, scale and working ranges} for guidance on
+measurement units, numerical precision and scale-dependent operations.
+}
 \section{Core package functionality}{
 
 

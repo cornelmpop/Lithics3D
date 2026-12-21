@@ -25,6 +25,7 @@
 #'
 #' @section TODO: Add tests
 #' @template orient
+#' @seealso [Units, scale and working ranges][Lithics3D_units]
 #' @export
 mesh_recenter <- function(mesh, coords = NA) {
   # Calculate the center of the mesh

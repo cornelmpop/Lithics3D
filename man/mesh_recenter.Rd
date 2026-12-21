@@ -51,6 +51,9 @@ points3d(res$coords, color="red", size=5)
 }
 
 }
+\seealso{
+\link[=Lithics3D_units]{Units, scale and working ranges}
+}
 \author{
 Cornel M. Pop
 }
