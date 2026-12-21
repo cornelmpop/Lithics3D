@@ -2,6 +2,7 @@
 ^\.Rproj\.user$
 ^\.github$
 ^README\.Rmd$
+^README\.html$
 ^codemeta\.json$
 ^doc$
 ^Meta$
