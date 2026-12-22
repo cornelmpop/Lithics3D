@@ -2,16 +2,29 @@
 #'
 #' `r lifecycle::badge("experimental")`
 #'
-#' Determines the location of a POI on the mesh surface based on a ray. This
-#' function is used internally by the [mesh_mark_pois()] function,
-#' and may not be very useful in other contexts.
+#' Determines the location of a POI on the mesh surface using ray tracing. This
+#' function is used internally by the [mesh_mark_pois()] function to convert a
+#' point selected in the viewing window into 3D coordinates on
+#' the visible surface of the mesh; it may not be very useful in other contexts.
 #'
-#' @param ray A 2x3 matrix containing x, y, and z coordinates for two points
-#' that define the ray.
+#' @param ray A 2x3 matrix containing the x, y, and z coordinates of
+#' two points defining a ray. Intersections are sought in both
+#' directions from the first point.
 #'
 #' @param mesh A triangular mesh object (`mesh3d`).
 #' 
-#' @return A vector with the x, y, and z coordinates of the POI.
+#' @return A numeric vector containing the x, y, and z coordinates of
+#' the intersection closest to the first point in `ray`, or a numeric
+#' matrix with zero rows and three columns if no intersection is found.
+#'
+#' @examples
+#' # Locate a point on the upper surface of the sphere:
+#' ray <- rbind(c(0, 0, 2), c(0, 0, -2))
+#' poi_proj(ray, demoSphere)
+#'
+#' # Reverse the ray to locate the corresponding point on the
+#' # opposite surface:
+#' poi_proj(ray[2:1, ], demoSphere)
 #'
 #' @details The function uses ray tracing to project the given ray onto the
 #' mesh surface and finds the closest intersection point. If the ray does not

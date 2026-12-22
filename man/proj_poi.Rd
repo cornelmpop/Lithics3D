@@ -7,13 +7,16 @@
 proj_poi(ray, mesh)
 }
 \arguments{
-\item{ray}{A 2x3 matrix containing x, y, and z coordinates for two points
-that define the ray.}
+\item{ray}{A 2x3 matrix containing the x, y, and z coordinates of
+two points defining a ray. Intersections are sought in both
+directions from the first point.}
 
 \item{mesh}{A triangular mesh object (\code{mesh3d}).}
 }
 \value{
-A vector with the x, y, and z coordinates of the POI.
+A numeric vector containing the x, y, and z coordinates of
+the intersection closest to the first point in \code{ray}, or a numeric
+matrix with zero rows and three columns if no intersection is found.
 }
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
