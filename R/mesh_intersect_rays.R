@@ -143,6 +143,7 @@ trace_ray <- function(o, d, v0, v1, v2, epsilon) {
 #' mesh_intersect_rays(rays[1:3,], alignedMesh, parExec = FALSE)
 #' 
 #' @concept ray tracing
+#' @concept thickness
 #' @template meshgeom
 #' 
 #' @export

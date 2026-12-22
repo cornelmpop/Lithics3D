@@ -86,3 +86,4 @@ Cornel M. Pop
 }
 \concept{angles}
 \concept{edge angles}
+\concept{plot}

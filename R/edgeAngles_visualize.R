@@ -58,6 +58,7 @@
 #' close3d(window_id)
 #'}
 #'
+#' @concept plot
 #' @template edge_angles
 #' @export
 edge_angles_vis3d <- function(ea_output, show_mesh = NULL, show_pois = NULL) {
@@ -174,6 +175,7 @@ edge_angles_vis3d <- function(ea_output, show_mesh = NULL, show_pois = NULL) {
 #' # See the first figure:
 #' angle_plots[[1]]
 #'}
+#' @concept plot
 #' @template edge_angles
 #' 
 #' @export

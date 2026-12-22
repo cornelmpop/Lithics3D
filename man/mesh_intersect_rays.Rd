@@ -71,3 +71,4 @@ mesh_intersect_rays(rays[1:3,], alignedMesh, parExec = FALSE)
 \concept{mesh geometry}
 \concept{mesh intersections}
 \concept{ray tracing}
+\concept{thickness}

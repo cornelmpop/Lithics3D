@@ -160,6 +160,7 @@ mesh_tmap <- function(mesh.o, base.res, ld.cutoff) {
 #'                y.label = "y-axis",
 #'                annot = paste("res:", round(raster$res, 2)))
 #' @template rasterize
+#' @concept visualise
 #' @export
 mesh_tmap_plot <- function(tmap, font_size,
                            y.label = "PC2 (mm)",

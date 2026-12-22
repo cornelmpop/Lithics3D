@@ -58,6 +58,7 @@
 #'}
 #'
 #' @author Cornel M. Pop
+#' @concept cross-section
 #' @template meshgeom
 #' @export
 edgesOnPlane <- function(p, mpts, medges){

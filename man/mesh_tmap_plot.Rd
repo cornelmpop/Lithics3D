@@ -80,3 +80,4 @@ Cornel M. Pop
 \concept{outline tracing}
 \concept{rasterization}
 \concept{thickness mapping}
+\concept{visualise}

@@ -123,6 +123,8 @@ mesh_to_graph <- memoise::memoise(function(mesh, check_winding = TRUE) {
 #' }
 #' @section TODO: Write unit tests and change code to use only one algorithm
 #' @template mesh_seg
+#' @concept ridge
+#' @concept valley
 #' @seealso [Units, scale and working ranges][Lithics3D_units]
 #' @export
 sPathQuery <- function(sv_id, ev_id, mesh, path.choice="any",
@@ -205,7 +207,8 @@ path_between_vertices <- sPathQuery
 #' problems with, for example, geomorph::digit.curves
 #' @template mesh_seg
 #' @concept semilandmark
-#'
+#' @concept ridge
+#' @concept valley
 #' @examples
 #' # TODO!
 #' @seealso [Units, scale and working ranges][Lithics3D_units]

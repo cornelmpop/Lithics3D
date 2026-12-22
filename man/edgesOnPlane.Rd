@@ -85,5 +85,6 @@ close3d()
 \author{
 Cornel M. Pop
 }
+\concept{cross-section}
 \concept{mesh geometry}
 \concept{mesh intersections}

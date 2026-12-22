@@ -118,5 +118,7 @@ points3d(meshVertices[pathVertices,], col="blue")
 }
 \concept{curves}
 \concept{mesh segmentation}
+\concept{ridge}
 \concept{shortest paths}
 \concept{surface paths}
+\concept{valley}
