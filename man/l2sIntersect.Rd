@@ -14,9 +14,10 @@ row.}
 a sphere.}
 }
 \value{
-A list containing coordinates of intersection points, or NA if the
-line does not intersect the sphere. If the line is tangent to the sphere,
-both points will be identical.
+A 2x3 matrix or data frame (depending on the input type)
+containing the coordinates of the intersection points, one per row,
+or \code{NA} if the line does not intersect the sphere. If the line is
+tangent to the sphere, both rows will be identical.
 }
 \description{
 Computes the intersection points of a line and a sphere
@@ -25,10 +26,6 @@ Computes the intersection points of a line and a sphere
 Formula taken from Fell, Harriet (2011) CS4300 class notes as accessed
 at http://www.ccs.neu.edu/home/fell/CS4300/Lectures/Ray-TracingFormulas.pdf
 }
-\section{TODO}{
- Fix the description of the return
-}
-
 \examples{
 library(rgl)
 l = matrix(c(0.3,2.5,3,2,5,5), nrow=2, byrow=TRUE)

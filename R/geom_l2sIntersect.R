@@ -7,9 +7,10 @@
 #' row.
 #' @param s A vector of length 4 (center.x, center.y, center.z, radius) defining
 #' a sphere.
-#' @return A list containing coordinates of intersection points, or NA if the
-#' line does not intersect the sphere. If the line is tangent to the sphere,
-#' both points will be identical.
+#' @return A 2x3 matrix or data frame (depending on the input type)
+#' containing the coordinates of the intersection points, one per row,
+#' or `NA` if the line does not intersect the sphere. If the line is
+#' tangent to the sphere, both rows will be identical.
 #' @examples
 #' library(rgl)
 #' l = matrix(c(0.3,2.5,3,2,5,5), nrow=2, byrow=TRUE)
@@ -19,7 +20,6 @@
 #' points3d(res, color="red")
 #' lines3d(l, color="black", lwd=3)
 #' @export
-#' @section TODO: Fix the description of the return
 l2sIntersect <- function(l, s){
   dv <- l[2, ] - l[1, ] # This is the direction vector.
   lc <- l[1, ] - s[1:3]
