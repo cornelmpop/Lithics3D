@@ -237,21 +237,29 @@ poi_drop_last <- function(pois) {
 #' @param max_new_pois Maximum number of new POIs to record before returning.
 #' Defaults to `Inf`.
 #'
+#' @param new_scene Logical. If `TRUE`, open a new RGL window displaying
+#' the supplied mesh and any starting POIs. The returned POIs are associated
+#' with the new window. Existing scenes remain unchanged. Defaults to `FALSE`.
+#'
 #' @return A data frame with columns `x`, `y`, `z`, `Tag` and `Uid`, followed
 #' by any user-defined columns in `pois`. New POIs have `NA` in `Uid` and
 #' any user-defined columns.
 #'
 #' @details
 #' This function uses the 'rgl' package to provide an interactive 3D
-#' environment for marking POIs. If the supplied POIs are associated
+#' environment for marking POIs. By default, if the supplied POIs are associated
 #' with an existing RGL scene in which they are still displayed, that
 #' scene is reused. Otherwise, if previously marked POIs are supplied
 #' (e.g., from a CSV file), a new window is opened and the mesh and
 #' POIs are displayed.
 #'
-#' When starting a new POI set, the current RGL window is used if one
-#' is open. In this case, the mesh must already be displayed. Otherwise,
+#' By default, when starting a new POI set, the current RGL window is used if
+#' one is open. In this case, the mesh must already be displayed. Otherwise,
 #' a new window is opened and the mesh is displayed automatically.
+#'
+#' When reusing a window, ensure that the displayed mesh matches `mesh`.
+#' Clicks are projected onto the supplied mesh. If you have recentered or
+#' rotated the mesh, transform the POIs with it and set `new_scene = TRUE`.
 #'
 #' Users can mark new POIs by clicking on the mesh surface and hitting the ESC
 #' button on the keyboard when done (note: the RGL window should not be closed
@@ -321,6 +329,14 @@ poi_drop_last <- function(pois) {
 #' # Close the 3D scene
 #' rgl::close3d()
 #'
+#' # Resume marking on a recentered mesh in a separate window
+#' original <- mesh_mark_pois(demoFlake2$mesh, demoFlake2$lms)
+#' first <- rgl::cur3d()
+#' r <- mesh_recenter(demoFlake2$mesh, original)
+#' centered <- mesh_mark_pois(r$mesh, r$coords, new_scene = TRUE)
+#' rgl::close3d()
+#' rgl::close3d(first)
+#'
 #' @template pois
 #'
 #' @keywords 'landmark' 'digitization' '3D scanning' 'points of interest' 'interactive' 'rgl' 'mesh marking' 'POI tagging' 'mesh digitization' 'landmark capture' 'interactive 3D' 'mesh annotation' 'surface digitization'
@@ -331,7 +347,7 @@ poi_drop_last <- function(pois) {
 mesh_mark_pois <- function(mesh, pois = data.frame(), button = "right",
                            prev_color = NA, color = "red", size = 12,
                            window_size = NULL, show_tags = FALSE,
-                           max_new_pois = Inf) {
+                           max_new_pois = Inf, new_scene = FALSE) {
 
   #poi_vnames <- c("x", "y", "z", "Tag")
 
@@ -350,12 +366,17 @@ mesh_mark_pois <- function(mesh, pois = data.frame(), button = "right",
   if (!inherits(mesh, "mesh3d")) {
     stop("Invalid input. 'mesh' must be a mesh3d object.")
   }
+  if (!is.logical(new_scene) || length(new_scene) != 1L || is.na(new_scene)) {
+    stop("'new_scene' must be set to TRUE or FALSE")
+  }
   if (!is.logical(show_tags) || length(show_tags) != 1L || is.na(show_tags)) {
     stop("'show_tags' must be set to TRUE or FALSE")
   }
   if (show_tags && is.null(mesh$normals)) {
     stop("POI labels need vertex normals. Use Rvcg::vcgUpdateNormals() first.")
   }
+
+  if (new_scene) attr(pois, "rgl_device") <- NULL
 
   # Moved here because the checks must happen before the scene is
   # touched.
@@ -364,7 +385,7 @@ mesh_mark_pois <- function(mesh, pois = data.frame(), button = "right",
 
   # Check the rgl device associated with the poi data:
   rgl_device <- attr(pois, "rgl_device")
-  rebuild_scene <- FALSE
+  rebuild_scene <- new_scene
   if (!is.null(rgl_device) && nrow(pois) > 0) {
     if (rgl_device %in% rgl.dev.list()) {
         set3d(rgl_device)

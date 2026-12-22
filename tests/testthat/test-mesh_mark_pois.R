@@ -479,3 +479,70 @@ test_that("resuming from CSV preserves user columns", {
   out <- mesh_mark_pois(demoSphere, read.csv(file))
   expect_equal(lapply(out, identity), lapply(p, identity))
 })
+
+# Tests for the new optional parameter, new_scene
+test_that("new_scene opens a fresh window even without POIs", {
+  local_poi_devices()
+  withr::local_envvar(TESTTHAT = "true")
+  old <- rgl::open3d()
+  before <- rgl::rgl.dev.list()
+  
+  p <- mesh_mark_pois(demoSphere, new_scene = TRUE)
+  expect_equal(nrow(p), 0)
+  expect_equal(setdiff(rgl::rgl.dev.list(), before),
+               as.integer(attr(p, "rgl_device")))
+  expect_equal(rgl::ids3d()$type, "triangles")
+  rgl::set3d(old)
+  expect_equal(nrow(rgl::ids3d()), 0)
+})
+
+test_that("invalid new_scene leaves the scene untouched", {
+  local_poi_devices()
+  withr::local_envvar(TESTTHAT = "true")
+  p <- mesh_mark_pois(demoSphere, data.frame(x = 1, y = 0, z = 0))
+  devices <- rgl::rgl.dev.list()
+  shapes <- rgl::ids3d()
+  
+  for (bad in list(NA, "bad", NULL, 1, c(TRUE, FALSE))) {
+    expect_error(mesh_mark_pois(demoSphere, p, new_scene = bad),
+                 "new_scene.*(TRUE|logical)")
+    expect_identical(rgl::rgl.dev.list(), devices)
+    expect_identical(rgl::ids3d(), shapes)
+  }
+})
+
+# This came up in a code review prior to 0.6.0 release, and is what
+# triggered the implementation of the new_scene parameter.
+test_that("recentered POIs can be edited independently", {
+  local_poi_devices()
+  withr::local_envvar(TESTTHAT = "true")
+  v <- rbind(c(0, 0, 0), c(3, 0, 0), c(0, 3, 0))
+  mesh <- rgl::tmesh3d(t(v), 1:3, homogeneous = FALSE)
+  p <- mesh_mark_pois(mesh, data.frame(x = 1, y = 0, z = 0))
+  old <- rgl::cur3d()
+  layer <- rgl::ids3d()
+  before <- rgl::rgl.dev.list()
+  
+  # Recenter while retaining the original scene association.
+  r <- mesh_recenter(mesh, p)
+  p[, 1:3] <- r$coords[, 1:3]
+  q <- mesh_mark_pois(r$mesh, p, new_scene = TRUE)
+  fresh <- rgl::cur3d()
+  expect_equal(setdiff(rgl::rgl.dev.list(), before), as.integer(fresh))
+  
+  # Check the displayed geometry.
+  s <- rgl::ids3d()
+  xyz <- function(type) unname(rgl::rgl.attrib(s$id[s$type == type],
+                                               "vertices"))
+  expected <- rbind(c(-1, -1, 0), c(2, -1, 0), c(-1, 2, 0))
+  expect_setequal(asplit(xyz("triangles"), 1), asplit(expected, 1))
+  expect_equal(xyz("points"), matrix(c(0, -1, 0), 1))
+  
+  # Editing the new set must leave the original scene intact.
+  rgl::set3d(old)
+  poi_drop_last(q)
+  rgl::set3d(fresh)
+  expect_equal(rgl::ids3d()$type, "triangles")
+  rgl::set3d(old)
+  expect_identical(rgl::ids3d(), layer)
+})

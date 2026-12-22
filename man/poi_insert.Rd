@@ -28,7 +28,9 @@ columns are preserved.}
 and \code{nrow(pois) + 1}.}
 
 \item{mesh}{A triangular mesh object (\code{mesh3d}) on which to select the new
-point.}
+point. When reusing an RGL window, ensure that the displayed mesh matches
+\code{mesh}. If you have transformed the mesh and POIs, close the original
+window before editing.}
 
 \item{button, color, window_size}{Arguments passed directly to
 \code{\link[=mesh_mark_pois]{mesh_mark_pois()}}.}

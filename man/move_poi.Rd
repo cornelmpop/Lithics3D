@@ -29,7 +29,9 @@ corresponds to the value displayed by \code{\link[=poi_show_tags]{poi_show_tags(
 \code{\link[=mesh_mark_pois]{mesh_mark_pois()}} if run with \code{show_tags = TRUE}).}
 
 \item{mesh}{A triangular mesh object (\code{mesh3d}) on which to select the new
-point.}
+point. When reusing an RGL window, ensure that the displayed mesh matches
+\code{mesh}. If you have transformed the mesh and POIs, close the original
+window before editing.}
 
 \item{button, color, window_size}{Arguments passed directly to
 \code{\link[=mesh_mark_pois]{mesh_mark_pois()}}.}

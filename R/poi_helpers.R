@@ -157,7 +157,9 @@
 #' corresponds to the value displayed by [poi_show_tags()] or
 #' [mesh_mark_pois()] if run with `show_tags = TRUE`).
 #' @param mesh A triangular mesh object (`mesh3d`) on which to select the new
-#' point.
+#' point. When reusing an RGL window, ensure that the displayed mesh matches
+#' `mesh`. If you have transformed the mesh and POIs, close the original
+#' window before editing.
 #' @param button,color,window_size Arguments passed directly to
 #' [mesh_mark_pois()].
 #' @param prev_color,size,show_tags Optional display arguments. If `NULL`,
@@ -256,8 +258,7 @@ move_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
 #' @inheritParams poi_drop pois
 #' @param id The position at which to insert the new POI. It must be between 1
 #' and `nrow(pois) + 1`.
-#' @param mesh A triangular mesh object (`mesh3d`) on which to select the new
-#' point.
+#' @inheritParams poi_move mesh
 #' @param button,color,window_size Arguments passed directly to
 #' [mesh_mark_pois()].
 #' @param prev_color,size,show_tags Optional display arguments. If `NULL`,

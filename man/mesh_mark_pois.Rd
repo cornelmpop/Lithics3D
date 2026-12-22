@@ -13,7 +13,8 @@ mesh_mark_pois(
   size = 12,
   window_size = NULL,
   show_tags = FALSE,
-  max_new_pois = Inf
+  max_new_pois = Inf,
+  new_scene = FALSE
 )
 }
 \arguments{
@@ -52,6 +53,10 @@ pixels: \code{c(left, top, right, bottom)}.}
 
 \item{max_new_pois}{Maximum number of new POIs to record before returning.
 Defaults to \code{Inf}.}
+
+\item{new_scene}{Logical. If \code{TRUE}, open a new RGL window displaying
+the supplied mesh and any starting POIs. The returned POIs are associated
+with the new window. Existing scenes remain unchanged. Defaults to \code{FALSE}.}
 }
 \value{
 A data frame with columns \code{x}, \code{y}, \code{z}, \code{Tag} and \code{Uid}, followed
@@ -68,15 +73,19 @@ new POIs using a mouse-driven interface. POIs are marked by clicking on the
 mesh surface. The function returns a data frame containing the marked POIs.
 
 This function uses the 'rgl' package to provide an interactive 3D
-environment for marking POIs. If the supplied POIs are associated
+environment for marking POIs. By default, if the supplied POIs are associated
 with an existing RGL scene in which they are still displayed, that
 scene is reused. Otherwise, if previously marked POIs are supplied
 (e.g., from a CSV file), a new window is opened and the mesh and
 POIs are displayed.
 
-When starting a new POI set, the current RGL window is used if one
-is open. In this case, the mesh must already be displayed. Otherwise,
+By default, when starting a new POI set, the current RGL window is used if
+one is open. In this case, the mesh must already be displayed. Otherwise,
 a new window is opened and the mesh is displayed automatically.
+
+When reusing a window, ensure that the displayed mesh matches \code{mesh}.
+Clicks are projected onto the supplied mesh. If you have recentered or
+rotated the mesh, transform the POIs with it and set \code{new_scene = TRUE}.
 
 Users can mark new POIs by clicking on the mesh surface and hitting the ESC
 button on the keyboard when done (note: the RGL window should not be closed
@@ -161,6 +170,14 @@ pois <- mesh_mark_pois(mesh, pois)
 
 # Close the 3D scene
 rgl::close3d()
+
+# Resume marking on a recentered mesh in a separate window
+original <- mesh_mark_pois(demoFlake2$mesh, demoFlake2$lms)
+first <- rgl::cur3d()
+r <- mesh_recenter(demoFlake2$mesh, original)
+centered <- mesh_mark_pois(r$mesh, r$coords, new_scene = TRUE)
+rgl::close3d()
+rgl::close3d(first)
 \dontshow{\}) # examplesIf}
 }
 \seealso{
