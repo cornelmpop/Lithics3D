@@ -204,6 +204,8 @@ path_between_vertices <- sPathQuery
 #' (i.e. path tracks back on itself near input coordinates), which may cause
 #' problems with, for example, geomorph::digit.curves
 #' @template mesh_seg
+#' @concept semilandmark
+#'
 #' @examples
 #' # TODO!
 #' @seealso [Units, scale and working ranges][Lithics3D_units]

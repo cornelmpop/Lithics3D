@@ -106,4 +106,5 @@ lines(res$xpos, res$ypos, col = "red", lwd = 2)
 \concept{depth mapping}
 \concept{outline tracing}
 \concept{rasterization}
+\concept{semilandmark}
 \concept{thickness mapping}

@@ -219,6 +219,8 @@
 #' result)
 #'
 #' @template rasterize
+#' @concept semilandmark
+#'
 #' @export
 trace_outline <- function(object) {
 

@@ -108,5 +108,6 @@ Cornel M. Pop
 }
 \concept{curves}
 \concept{mesh segmentation}
+\concept{semilandmark}
 \concept{shortest paths}
 \concept{surface paths}

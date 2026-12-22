@@ -64,6 +64,7 @@
 #' rgl::points3d(sampled_by_count, color = "red", size = 6)
 #' }
 #' 
+#' @concept semilandmark
 #' @template mesh_seg
 #' @export
 pathResample <- function(coords, value, method="npts") {

@@ -1,5 +1,6 @@
 #' @concept pois
 #' @concept landmarks
+#' @concept semilandmarks
 #' @concept points of interest
 #'
 #' @section Landmarking, point-of-interest (POI) editing and semilandmarks:

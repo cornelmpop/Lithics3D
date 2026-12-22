@@ -299,6 +299,7 @@ Cornel M. Pop
 \concept{rasterization}
 \concept{ray tracing}
 \concept{rotation}
+\concept{semilandmarks}
 \concept{shortest paths}
 \concept{surface area}
 \concept{surface paths}
