@@ -161,24 +161,27 @@ test_that("trace_ray works as expected", {
 
 })
 
+# NOTE: Moved this out of the following test so I could move the parallel
+# execution tests to their own test function, reusing this set of rays in
+# both.
+# Changed in ver 0.5.1 - the values were really extreme, as the ray landed
+# on the very edge of the mesh, and there the reduction of the mesh done
+# for 0.5.1 made a big difference.
+#rays <- data.frame(x1 = c(-41.65845, -41.82012, -41.87693, 0), # ver 0.5.0
+rays <- data.frame(x1 = c(-11.65845, -11.82012, -11.87693, 0),
+                   y1 = c(-1.22681434, -0.91828322, -0.41378155, 0),
+                   z1 = c(100, 100, 100, 100),
+                   x2 = c(-11.65845, -11.82012, -11.87693, 0),
+                   #x2 = c(-41.65845, -41.82012, -41.87693, 0), # ver 0.5.0
+                   y2 = c(-1.22681434, -0.91828322, -0.41378155, 1),
+                   z2 = c(99, 99, 99, 100))
+
 test_that("mesh_intersect_rays works as expected", {
 
   # Valid input:
   # Empty rays should trigger error:
   expect_error(mesh_intersect_rays(data.frame(),
                                    demoFlake1$mesh, parExec = FALSE))
-
-  # Changed in ver 0.5.1 - the values were really extreme, as the ray landed
-  # on the very edge of the mesh, and there the reduction of the mesh done
-  # for 0.5.1 made a big difference.
-  #rays <- data.frame(x1 = c(-41.65845, -41.82012, -41.87693, 0), # ver 0.5.0
-  rays <- data.frame(x1 = c(-11.65845, -11.82012, -11.87693, 0),
-                     y1 = c(-1.22681434, -0.91828322, -0.41378155, 0),
-                     z1 = c(100, 100, 100, 100),
-                     x2 = c(-11.65845, -11.82012, -11.87693, 0),
-                     #x2 = c(-41.65845, -41.82012, -41.87693, 0), # ver 0.5.0
-                     y2 = c(-1.22681434, -0.91828322, -0.41378155, 1),
-                     z2 = c(99, 99, 99, 100))
 
   res <- mesh_intersect_rays(rays, Morpho::pcAlign(demoFlake1$mesh),
                              parExec = FALSE, maxCores = 0)
@@ -226,22 +229,39 @@ test_that("mesh_intersect_rays works as expected", {
   res_b <- mesh_intersect_rays(cbind(ray[1, ], ray[2, ]), demoSurface)
   expect_equal(nrow(res_b[[1]]), 1)
   expect_true(is.matrix(res_b[[1]]))
+})
 
-  # Check also when using parallelization:
+# Check also when using parallelization:
+test_that("mesh_intersect_rays() runs with parallelization enabled", {
+
+  # Check that the function runs sequentially when detectCores() is NA
+  ray <- matrix(c(0, 0, 100, 0, 0, 99), nrow = 1)
+  res <- mesh_intersect_rays(ray, demoSurface)
+  local_mocked_bindings(detectCores = function(...) NA_integer_,
+                        .package = "Lithics3D")
+  expect_identical(mesh_intersect_rays(ray, demoSurface, parExec = TRUE), res)
+  expect_identical(mesh_intersect_rays(ray, demoSurface, parExec = TRUE,
+                                       maxCores = 2), res)
+
   skip_on_cran()
+
+  res <- mesh_intersect_rays(rays, Morpho::pcAlign(demoFlake1$mesh),
+                             parExec = FALSE, maxCores = 0)
   res2 <- mesh_intersect_rays(rays, Morpho::pcAlign(demoFlake1$mesh),
                               parExec = TRUE, maxCores = 2)
   expect_identical(res, res2)
-  # Default maxCores must work too:
-  local_mocked_bindings(detectCores = function(...) 1L, .package = "Lithics3D")
-  expect_identical(
-    res,
-    mesh_intersect_rays(rays, Morpho::pcAlign(demoFlake1$mesh), parExec = TRUE))
+  # Default maxCores must work too (the mock is set to 2 cores because
+  # commit 6618882 changed the behaviour to fix an issue and in the process
+  # removed the coverage of these tests when set to 1 core).
+  local_mocked_bindings(detectCores = function(...) 2, .package = "Lithics3D")
+  expect_identical(res,
+                   mesh_intersect_rays(rays, Morpho::pcAlign(demoFlake1$mesh),
+                                       parExec = TRUE))
   # And with more cores than available, as per the docs:
   expect_identical(res,
                    mesh_intersect_rays(rays,
                                        Morpho::pcAlign(demoFlake1$mesh),
                                        parExec = TRUE,
                                        maxCores = parallel::detectCores() + 1))
-  
+
 })
