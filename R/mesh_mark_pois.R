@@ -335,9 +335,8 @@ mesh_mark_pois <- function(mesh, pois = data.frame(), button = "right",
       (is.finite(max_new_pois) && max_new_pois %% 1 != 0)) {
     stop("'max_new_pois' must be a positive whole number or Inf.")
   }
-  
-  # Cast with as_pois to validate and set required attributes
-  pois <- .as_pois(pois)
+
+
   ## Check input pois:
   #if (nrow(pois) > 0 && !identical(names(pois), poi_vnames)) {
   #  stop("Input POIs should be a previous output of this function")
@@ -346,7 +345,18 @@ mesh_mark_pois <- function(mesh, pois = data.frame(), button = "right",
   if (!inherits(mesh, "mesh3d")) {
     stop("Invalid input. 'mesh' must be a mesh3d object.")
   }
-  
+  if (!is.logical(show_tags) || length(show_tags) != 1L || is.na(show_tags)) {
+    stop("'show_tags' must be set to TRUE or FALSE")
+  }
+  if (show_tags && is.null(mesh$normals)) {
+    stop("POI labels need vertex normals. Use Rvcg::vcgUpdateNormals() first.")
+  }
+
+  # Moved here because the checks must happen before the scene is
+  # touched.
+  # Cast with as_pois to validate and set required attributes
+  pois <- .as_pois(pois)
+
   # Check the rgl device associated with the poi data:
   rgl_device <- attr(pois, "rgl_device")
   rebuild_scene <- FALSE
