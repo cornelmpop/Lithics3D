@@ -28,12 +28,14 @@ coords = data.frame(x=13.70658, y=-92.22888, z=7.983234)
 l = data.frame(x=c(14.19899, -13.26872), y=c(-81.14718, -75.11636),
                z=c(10.4734, -27.9210))
 pt = proj_pt2l(coords, l)
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 points3d(l, color="red")
 points3d(rbind(coords, coords), color="blue")
 points3d(rbind(pt, pt), color="green")
 lines3d(l, color="red")
 lines3d(rbind(as.matrix(coords), pt), color="green")
 dist(rbind(as.matrix(coords), pt), method="euclidean") # Verify that correct.
+\dontshow{\}) # examplesIf}
 }
 \author{
 Cornel M. Pop

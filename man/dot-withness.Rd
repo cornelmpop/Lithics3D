@@ -30,10 +30,10 @@ This is a translation of c++ code from the Meshlab Virtual Goniometer plugin
 developed by the \href{http://amaaze.umn.edu}{AMAAZE consortium}
 }
 \examples{
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 data <- rnorm(100)
 result <- Lithics3D:::.withness(data)
 print(result)
-}
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

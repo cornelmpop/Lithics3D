@@ -37,8 +37,7 @@
 #'
 #' @author Cornel M. Pop
 #'
-#' @examples
-#' \dontrun{
+#' @examplesIf interactive()
 #' library(rgl)
 #'
 #' # Compute edge angles using included demo data:
@@ -56,7 +55,6 @@
 #'
 #' # Close the window:
 #' close3d(window_id)
-#'}
 #'
 #' @concept plot
 #' @template edge_angles
@@ -158,8 +156,7 @@ edge_angles_vis3d <- function(ea_output, show_mesh = NULL, show_pois = NULL) {
 #'
 #' @author Cornel M. Pop
 #'
-#' @examples
-#' \dontrun{
+#' @examplesIf interactive()
 #' # Compute edge angles using included demo data:
 #' data(demoFlake2)
 #' e.curve = sPathConnect(demoFlake2$lms[1:4, ],
@@ -174,7 +171,7 @@ edge_angles_vis3d <- function(ea_output, show_mesh = NULL, show_pois = NULL) {
 #'                                  ncol = 3)
 #' # See the first figure:
 #' angle_plots[[1]]
-#'}
+#'
 #' @concept plot
 #' @template edge_angles
 #' 

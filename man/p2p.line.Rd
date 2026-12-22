@@ -23,15 +23,11 @@ is the intersection line, and using the p2p.point solver to get its
 coordinates. For testing, see applet at:
 http://www.songho.ca/math/plane/plane.html#example_2planes
 }
-\section{TODO}{
- Test function to make sure it operates fine.
-}
-
 \examples{
 # A lineintersection case
 c.m = rbind(c(-7, 1, -2, 3), c(7, -2, 3, -4), c(-5, 3, -6, 10))
 res = Lithics3D:::p2p.line(c.m[1,], c.m[2,]) # Use first two planes
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 # First point defining the intersection line
 p1 = unlist(res[,1:3])
 # Second point defining the intersection line
@@ -41,7 +37,7 @@ points3d(rbind(c(-5,-5,-5), c(5,5,5)))
 lines3d(rbind(p1, p2), lwd=5, col="red") # Draw the line
 # Render the intersecting planes
 planes3d(c.m[,1], c.m[,2], c.m[,3], c.m[,4], col="green") 
-}
+\dontshow{\}) # examplesIf}
 }
 \author{
 Cornel M. Pop

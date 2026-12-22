@@ -94,11 +94,12 @@ library(rgl)
 mesh_path <- sPathConnect(demoFlake2$lms, demoFlake2$mesh,
                           path.choice = "ridges", closed = TRUE)
 mesh_segs <- mesh_segment_by_path(demoFlake2$mesh, mesh.path = mesh_path)
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+open3d()
 shade3d(mesh_segs[[1]], color = "green")
 shade3d(mesh_segs[[2]], color = "blue")
 close3d()
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \link[=Lithics3D_units]{Units, scale and working ranges}

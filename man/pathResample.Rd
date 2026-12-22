@@ -76,7 +76,7 @@ sampled_by_count
 nrow(sampled_by_count) # 5
 
 # Use the first two landmarks of the included demoFlake1 to trace an edge
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 data(demoFlake1)
 vertex_ids <- sPathConnect(demoFlake1$lms[1:2, ],
                            demoFlake1$mesh,
@@ -95,8 +95,7 @@ sampled_by_distance <- pathResample(edge_path, value = 3, method = "dist")
 rgl::shade3d(demoFlake1$mesh, color = "green")
 rgl::lines3d(edge_path, color = "blue", lwd = 3)
 rgl::points3d(sampled_by_count, color = "red", size = 6)
-}
-
+\dontshow{\}) # examplesIf}
 }
 \author{
 Cornel M. Pop

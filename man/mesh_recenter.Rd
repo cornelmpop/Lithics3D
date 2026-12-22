@@ -41,15 +41,14 @@ vectors.
 }
 
 \examples{
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 library(rgl)
 data(demoFlake2)
 res <- mesh_recenter(demoFlake2$mesh, demoFlake2$lms)
 view3d(theta=0, phi=0)
 shade3d(res$mesh, color="green")
 points3d(res$coords, color="red", size=5)
-}
-
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \link[=Lithics3D_units]{Units, scale and working ranges}

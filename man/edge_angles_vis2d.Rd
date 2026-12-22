@@ -68,7 +68,7 @@ and their locations in 3D.
 }
 
 \examples{
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 # Compute edge angles using included demo data:
 data(demoFlake2)
 e.curve = sPathConnect(demoFlake2$lms[1:4, ],
@@ -83,7 +83,7 @@ angle_plots <- edge_angles_vis2d(res,
                                  ncol = 3)
 # See the first figure:
 angle_plots[[1]]
-}
+\dontshow{\}) # examplesIf}
 }
 \author{
 Cornel M. Pop

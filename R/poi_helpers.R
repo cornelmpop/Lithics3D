@@ -180,12 +180,10 @@
 #' 
 #' @template pois
 #'
-#' @examples
-#' \dontrun{
+#' @examplesIf interactive()
 #' mesh <- mesh_recenter(demoFlake2$mesh)$mesh
 #' pois <- mesh_mark_pois(mesh)
 #' pois <- poi_move(pois, id = 1, mesh = mesh)
-#' }
 #'
 #' @export
 poi_move <- function(pois, id, mesh, button = "right", prev_color = NULL,
@@ -282,12 +280,10 @@ move_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
 #'
 #' @template pois
 #'
-#' @examples
-#' \dontrun{
+#' @examplesIf interactive()
 #' mesh <- mesh_recenter(demoFlake2$mesh)$mesh
 #' pois <- mesh_mark_pois(mesh)
 #' pois <- poi_insert(pois, id = 2, mesh = mesh)
-#' }
 #'
 #' @export
 poi_insert <- function(pois, id, mesh, button = "right", prev_color = NULL,
@@ -389,11 +385,12 @@ insert_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
 #' @template pois
 #'
 #' @examples
-#' \dontrun{
+#' pois <- demoFlake2$lms
+#' pois <- poi_drop(pois, ids = c(2, 3))
+#' @examplesIf interactive()
 #' mesh <- mesh_recenter(demoFlake2$mesh)$mesh
 #' pois <- mesh_mark_pois(mesh)
 #' pois <- poi_drop(pois, ids = c(2, 3))
-#' }
 #'
 #' @export
 poi_drop <- function(pois, ids, mesh = NULL, refresh_scene = FALSE) {

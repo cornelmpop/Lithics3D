@@ -37,10 +37,11 @@
 #' vb2 <- mvb[medges[eoi, 2], 1:3] # edge end 2
 #'
 #' # Visualize:
-#' \dontrun{
+#' @examplesIf interactive()
 #' # Show the wireframe of demoSphere and the three coordinates defining the
 #' # plane
 #' library(rgl)
+#' open3d()
 #' wire3d(demoSphere, col = "green", alpha = 0.5)
 #' points3d(p, col = "red")
 #'
@@ -55,7 +56,6 @@
 #' 
 #' # Close the 3D window:
 #' close3d()
-#'}
 #'
 #' @author Cornel M. Pop
 #' @concept cross-section
@@ -113,15 +113,15 @@ edgesOnPlane <- function(p, mpts, medges){
 #'                     t_sphere,
 #'                     t(demoSphere$vb), # transpose vertex coordinates
 #'                     t_edges)
-#' \dontrun{
+#' @examplesIf interactive()
 #' library(rgl)
+#' open3d()
 #' wire3d(demoSphere, col = "black")
 #' spheres3d(t_sphere[1:3], col = "green", alpha = 0.5)
 #' points3d(res, col = "red")
 #'
 #' # Close the 3D window:
 #' close3d()
-#'}
 #'
 #' @template meshgeom
 #' @author Cornel M. Pop

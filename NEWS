@@ -139,7 +139,9 @@ New features:
   - path_between_vertices() for sPathQuery()
 
 Other changes:
-
+* Revised function examples throughout the package, including a new
+  example demonstrating ridge tracing with path_connect(). Updated
+  remeshing recommendations in path_between_vertices().
 * Documented the sensitivity of edge_angles_cp() to measurement
   point spacing and coordinate units, with recommendations for
   resampling traced edges.

@@ -60,12 +60,13 @@ points of interest (POIs):
 }
 
 \examples{
-\dontrun{
+pois <- demoFlake2$lms
+pois <- poi_drop(pois, ids = c(2, 3))
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 mesh <- mesh_recenter(demoFlake2$mesh)$mesh
 pois <- mesh_mark_pois(mesh)
 pois <- poi_drop(pois, ids = c(2, 3))
-}
-
+\dontshow{\}) # examplesIf}
 }
 \concept{landmarks}
 \concept{points of interest}

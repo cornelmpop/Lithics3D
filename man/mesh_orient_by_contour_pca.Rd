@@ -58,7 +58,7 @@ vectors.
 }
 
 \examples{
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 library(rgl)
 data(demoFlake2)
 m.rec <- mesh_recenter(demoFlake2$mesh, demoFlake2$lms)
@@ -66,7 +66,7 @@ m.rot <- mesh_orient_by_contour_pca(m.rec$coords, m.rec$mesh, npts=100)
 view3d(theta=0, phi=0)
 shade3d(m.rot$mesh, color="green")
 points3d(m.rot$contour, color="red", size=5)
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=sPathConnect]{sPathConnect()}}

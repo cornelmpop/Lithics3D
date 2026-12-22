@@ -36,12 +36,11 @@ seg = data.frame(x = c(12.84073, 12.49499), y = c(-80.03477, -79.19981),
 coords_onseg(coords, seg) # False, False
 coords_onseg(coords, seg, tol = 0.001) # False, True
 
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 library(rgl)
 points3d(coords, color = "red")
-lines3d(seg), color = "blue")
-}
-
+lines3d(seg, color = "blue")
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=proj_pt2l]{proj_pt2l()}} for projecting coordinates orthogonally onto a line.

@@ -88,18 +88,20 @@ mesh_to_graph <- memoise::memoise(function(mesh, check_winding = TRUE) {
 #' second).
 #' 2. The algorithm used for finding the shortest path is chosen by the 
 #' underlying igraph package. As per the igraph documentation, with unweighted
-#' edges, as is the case here, a default unweighted algorithm is chosen even if
+#' edges, a default unweighted algorithm is chosen even if
 #' another algorithm is explicitly requested.
 #' 3. The performance of this function is highly dependent on the degree to which
 #' the mesh is uniformly sampled. Please consider remeshing before running it.
-#' The following example assumes your mesh is called ply:
-#' 
-#' ply <- vcgUniformRemesh(ply, voxelSize=median(vcgMeshres(ply)$edgelength))
-#' 
-#' 
-#' TODO: Allow for function to work directly on igraph objects also; it'd improve
-#' performance by 300%, which may be significant to functions that make hundreds
-#' of calls
+#' The following example assumes your mesh is called `ply` and
+#' increases its resolution while improving sampling uniformity:
+#'
+#' ```
+#' target <- median(Rvcg::vcgMeshres(ply)$edgelength) / 2
+#' ply <- Rvcg::vcgIsotropicRemeshing(ply, TargetLen = target)
+#' ```
+#'
+#' Note that remeshing changes vertex IDs. Identify the start and
+#' end vertices after remeshing.
 #' @examples
 #' library(Morpho)
 #' data(demoFlake1)
@@ -115,13 +117,13 @@ mesh_to_graph <- memoise::memoise(function(mesh, check_winding = TRUE) {
 #' 
 #' # Get vertices that form the path between the first two mapped coordinates
 #' pathVertices<-path_between_vertices(targetIDs[1], targetIDs[2], alignedMesh)
-#' \dontrun{
+#'
+#' @examplesIf interactive()
 #' library(rgl)
 #' shade3d(alignedMesh, col="green")
 #' points3d(targets[1:2,], col="red")
 #' points3d(meshVertices[pathVertices,], col="blue")
-#' }
-#' @section TODO: Write unit tests and change code to use only one algorithm
+#'
 #' @template mesh_seg
 #' @concept ridge
 #' @concept valley
@@ -210,7 +212,23 @@ path_between_vertices <- sPathQuery
 #' @concept ridge
 #' @concept valley
 #' @examples
-#' # TODO!
+#' data(demoFlake1)
+#' mesh <- demoFlake1$mesh
+#' lms <- demoFlake1$lms[1:3, ]
+#'
+#' # Trace the edge of the flake through the first three landmarks,
+#' # preferentially following ridges.
+#' vertex_ids <- sPathConnect(lms, mesh, path.choice = "ridges")
+#'
+#' # Extract the coordinates of the path vertices and measure the edge length.
+#' edge_path <- t(mesh$vb[1:3, vertex_ids])
+#' pathLength(edge_path)
+#'
+#' @examplesIf interactive()
+#' # Check that the path follows the intended edge.
+#' rgl::shade3d(mesh, color = "green")
+#' rgl::lines3d(edge_path, color = "blue", lwd = 3)
+#' rgl::points3d(lms, color = "red", size = 10)
 #' @seealso [Units, scale and working ranges][Lithics3D_units]
 #' @export
 sPathConnect <- function(coords, mesh, path.choice = "any", closed = FALSE,

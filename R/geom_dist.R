@@ -53,15 +53,14 @@ dist_pt2l <- function(coords, l){
 #'                  z = c(2.311330, 2.202399))
 #' coords_onseg(coords, seg) # False, False
 #' coords_onseg(coords, seg, tol = 0.001) # False, True
-#' 
-#' \dontrun{
+#'
+#' @examplesIf interactive()
 #' library(rgl)
 #' points3d(coords, color = "red")
-#' lines3d(seg), color = "blue")
-#' }
+#' lines3d(seg, color = "blue")
 #' 
 #' @author Cornel M. Pop
-#' 
+#'
 #' @seealso [proj_pt2l()] for projecting coordinates orthogonally onto a line.
 #' @export
 coords_onseg <- function(coords, seg, tol = 0) {
@@ -170,6 +169,7 @@ ptOnSeg <- function(coords, l, d.t = 0) {
 #' l = data.frame(x=c(14.19899, -13.26872), y=c(-81.14718, -75.11636),
 #'                z=c(10.4734, -27.9210))
 #' pt = proj_pt2l(coords, l)
+#' @examplesIf interactive()
 #' points3d(l, color="red")
 #' points3d(rbind(coords, coords), color="blue")
 #' points3d(rbind(pt, pt), color="green")
@@ -268,13 +268,13 @@ pc2pt <- function(p.coefs){
 #' pts = data.frame(x=c(10, -10), y=c(33, -31) ,z=c(11, -7))
 #' p = data.frame(x=c(1, 3, 4), y=c(0,2,1), z=c(3,4,5))
 #' pts.proj = proj_pt2p(pts, p)
-#' \dontrun{
+#' @examplesIf interactive()
 #' library(rgl)
 #' points3d(pts, color="red")
 #' p.coefs = planeCoefs(p)
 #' planes3d(p.coefs[1], p.coefs[2], p.coefs[3], p.coefs[4])
 #' points3d(pts.proj[,1:3], color="green", size=5)
-#' }
+#'
 #' @export
 proj_pt2p <- function(coords, p){
   # Cast coords as matrix to avoid issues with e.g. data.table syntax

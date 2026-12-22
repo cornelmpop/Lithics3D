@@ -61,10 +61,11 @@ vb1 <- mvb[medges[eoi, 1], 1:3] # edge end 1
 vb2 <- mvb[medges[eoi, 2], 1:3] # edge end 2
 
 # Visualize:
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 # Show the wireframe of demoSphere and the three coordinates defining the
 # plane
 library(rgl)
+open3d()
 wire3d(demoSphere, col = "green", alpha = 0.5)
 points3d(p, col = "red")
 
@@ -79,8 +80,7 @@ lines3d(rbind(vb1[i, ], vb2[i, ]), lwd = 2, col = "blue")
 
 # Close the 3D window:
 close3d()
-}
-
+\dontshow{\}) # examplesIf}
 }
 \author{
 Cornel M. Pop

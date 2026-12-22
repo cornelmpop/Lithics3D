@@ -10,12 +10,11 @@
 #' @examples 
 #' p = data.frame(x=c(1,4,5), y=c(0,5,1), z=c(1.4, -4, 4))
 #' res = planeCoefs(p)
-#' \dontrun{
+#' @examplesIf interactive()
 #' library(rgl)
 #' points3d(p, size=10, col="red")
 #' planes3d(res[1], res[2], res[3], res[4], col="green")
-#' }
-#' @section TODO: Write unit tests
+#'
 #' @export
 planeCoefs <- function(p){
   p <- as.matrix(p)
@@ -36,15 +35,13 @@ planeCoefs <- function(p){
 #' @examples
 #' c.m = rbind(c(1, 1, -2, 5), c(1, -2, -1, -1), c(2, -3, 1, -10))
 #' res = Lithics3D:::p2p.point(c.m) # c(2, -1, 3)
-#' \dontrun{
+#' @examplesIf interactive()
 #' library(rgl)
 #' points3d(rbind(c(-10,-10,-10), c(10,10,10)))
 #' points3d(rbind(res, res), size=10, col="red") # Draw point of intersection
 #' # Render the intersecting planes
 #' planes3d(c.m[,1], c.m[,2], c.m[,3], c.m[,4], col="green")
-#' }
-#' @section TODO: Check if sign issue is due to `c.m[,4]` being flipped to the
-#' other side of eq.
+#'
 p2p.point <- function(c.m){
   # Unique point solution exists. Compute:
   d <- base::det(c.m[, 1:3])
@@ -71,7 +68,7 @@ p2p.point <- function(c.m){
 #' # A lineintersection case
 #' c.m = rbind(c(-7, 1, -2, 3), c(7, -2, 3, -4), c(-5, 3, -6, 10))
 #' res = Lithics3D:::p2p.line(c.m[1,], c.m[2,]) # Use first two planes
-#' \dontrun{
+#' @examplesIf interactive()
 #' # First point defining the intersection line
 #' p1 = unlist(res[,1:3])
 #' # Second point defining the intersection line
@@ -81,8 +78,7 @@ p2p.point <- function(c.m){
 #' lines3d(rbind(p1, p2), lwd=5, col="red") # Draw the line
 #' # Render the intersecting planes
 #' planes3d(c.m[,1], c.m[,2], c.m[,3], c.m[,4], col="green") 
-#' }
-#' @section TODO: Test function to make sure it operates fine.
+#' 
 p2p.line <- function(p1c, p2c){
   # Compute 3rd plane whose normal is the direction of the line of
   # intersection between the input planes, and origin is zero.
@@ -107,7 +103,7 @@ p2p.line <- function(p1c, p2c){
 #' # A multiline intersection case
 #' c.m = rbind(c(1, -3, 2, 7), c(4, 1, -1, 5), c(6, -5, 3, -1))
 #' res = Lithics3D:::p2p.multiLine(c.m)
-#' \dontrun{
+#' @examplesIf interactive()
 #' p1 = res[,1:3] # First point defining the intersection lines
 #' p2 = res[,1:3] - res[,4:6]*0.1 # Second point defining the intersection line
 #' library(rgl)
@@ -116,8 +112,7 @@ p2p.line <- function(p1c, p2c){
 #' lines3d(rbind(p1[2,], p2[2,]), lwd=5, col="blue") # Draw the 2nd intersection
 #' lines3d(rbind(p1[3,], p2[3,]), lwd=5, col="yellow") # Draw the 3rd intersection
 #' planes3d(c.m[,1], c.m[,2], c.m[,3], c.m[,4], col="green") # Render the intersecting planes
-#' }
-#' @section TODO: Write unit tests.
+#'
 p2p.multiLine <- function(c.m){
   p.c <- utils::combn(nrow(c.m), 2)
   res <- matrix(ncol = 8, nrow = 0)
@@ -151,28 +146,29 @@ p2p.multiLine <- function(c.m){
 #' # Point intersection:
 #' c.m = rbind(c(1, 1, -2, 5), c(1, -2, -1, -1), c(2, -3, 1, -10))
 #' res = p2pIntersect(c.m)
-#' \dontrun{
+#' @examplesIf interactive()
+#' library(rgl)
 #' points3d(rbind(c(-10,-10,-10), c(10,10,10)))
 #' points3d(rbind(res, res), size=10, col="red") # Draw point of intersection
 #' planes3d(c.m[,1], c.m[,2], c.m[,3], c.m[,4], col="green") # Render the intersecting planes
-#' }
 #' 
+#' @examples
 #' # Single line intersection:
 #' c.m = rbind(c(2, -1, 1, 3), c(2, 1, 1, 2), c(-4, 2, -2, -6)) 
 #' res = p2pIntersect(c.m) # Use first two planes
-#' \dontrun{
+#' @examplesIf interactive()
 #' p1 = unlist(res[,1:3]) # First point defining the intersection line
 #' p2 = unlist(res[,1:3] - res[,4:6]*0.1) # Second point defining the intersection line
 #' library(rgl)
 #' points3d(rbind(c(-5,-5,-5), c(5,5,5)))
 #' lines3d(rbind(p1, p2), lwd=5, col="red") # Draw the line
 #' planes3d(c.m[,1], c.m[,2], c.m[,3], c.m[,4], col="green") # Render the intersecting planes
-#' }
 #' 
+#' @examples
 #' # Multi-line intersection
 #' c.m = rbind(c(1, -3, 2, 7), c(4, 1, -1, 5), c(6, -5, 3, -1))
 #' res = p2pIntersect(c.m)
-#' \dontrun{
+#' @examplesIf interactive()
 #' p1 = res[,1:3] # First point defining the intersection lines
 #' p2 = res[,1:3] - res[,4:6]*0.1 # Second point defining the intersection line
 #' library(rgl)
@@ -181,8 +177,7 @@ p2p.multiLine <- function(c.m){
 #' lines3d(rbind(p1[2,], p2[2,]), lwd=5, col="blue") # Draw the 2nd intersection
 #' lines3d(rbind(p1[3,], p2[3,]), lwd=5, col="purple") # Draw the 3rd intersection
 #' planes3d(c.m[,1], c.m[,2], c.m[,3], c.m[,4], col="green") # Render the intersecting planes
-#' }
-#' @section TODO: a) Implement unit tests and b) consider generalizing calls to p2p.multiLine only.
+#'
 #' @export
 p2pIntersect <- function(c.m){
   # Compute matrix rank to check the type of intersection. This is better than

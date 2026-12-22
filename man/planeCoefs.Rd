@@ -17,18 +17,14 @@ Ax + By + Cz + D = 0
 Computes the coefficients of the plane equation for a plane
 defined by 3 3D points.
 }
-\section{TODO}{
- Write unit tests
-}
-
 \examples{
 p = data.frame(x=c(1,4,5), y=c(0,5,1), z=c(1.4, -4, 4))
 res = planeCoefs(p)
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 library(rgl)
 points3d(p, size=10, col="red")
 planes3d(res[1], res[2], res[3], res[4], col="green")
-}
+\dontshow{\}) # examplesIf}
 }
 \author{
 Cornel M. Pop

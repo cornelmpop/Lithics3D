@@ -53,23 +53,21 @@ the performance of this function is pretty slow at the moment (~5calls per
 second).
 \item The algorithm used for finding the shortest path is chosen by the
 underlying igraph package. As per the igraph documentation, with unweighted
-edges, as is the case here, a default unweighted algorithm is chosen even if
+edges, a default unweighted algorithm is chosen even if
 another algorithm is explicitly requested.
 \item The performance of this function is highly dependent on the degree to which
 the mesh is uniformly sampled. Please consider remeshing before running it.
-The following example assumes your mesh is called ply:
+The following example assumes your mesh is called \code{ply} and
+increases its resolution while improving sampling uniformity:
 }
 
-ply <- vcgUniformRemesh(ply, voxelSize=median(vcgMeshres(ply)$edgelength))
+\if{html}{\out{<div class="sourceCode">}}\preformatted{target <- median(Rvcg::vcgMeshres(ply)$edgelength) / 2
+ply <- Rvcg::vcgIsotropicRemeshing(ply, TargetLen = target)
+}\if{html}{\out{</div>}}
 
-TODO: Allow for function to work directly on igraph objects also; it'd improve
-performance by 300\%, which may be significant to functions that make hundreds
-of calls
+Note that remeshing changes vertex IDs. Identify the start and
+end vertices after remeshing.
 }
-\section{TODO}{
- Write unit tests and change code to use only one algorithm
-}
-
 \section{Related surface path, curve and mesh segmentation functions}{
 
 \itemize{
@@ -106,12 +104,13 @@ targetIDs <- targets$vertex
 
 # Get vertices that form the path between the first two mapped coordinates
 pathVertices<-path_between_vertices(targetIDs[1], targetIDs[2], alignedMesh)
-\dontrun{
+
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 library(rgl)
 shade3d(alignedMesh, col="green")
 points3d(targets[1:2,], col="red")
 points3d(meshVertices[pathVertices,], col="blue")
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \link[=Lithics3D_units]{Units, scale and working ranges}

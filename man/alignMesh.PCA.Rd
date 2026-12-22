@@ -33,13 +33,13 @@ function
 }
 }
 \examples{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 data(demoFlake1)
 alignedMesh<-alignMesh.PCA(demoFlake1$mesh)
-\dontrun{
 library(rgl)
 view3d(theta=0, phi=0)
 shade3d(alignedMesh, color=3)
-}
+\dontshow{\}) # examplesIf}
 }
 \author{
 Shannon McPherron, Cornel M. Pop

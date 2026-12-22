@@ -19,15 +19,11 @@ Compute lines of intersection between multiple planes, one pair
 at a time.
 This uses the p2p.line function on all combinations of input planes.
 }
-\section{TODO}{
- Write unit tests.
-}
-
 \examples{
 # A multiline intersection case
 c.m = rbind(c(1, -3, 2, 7), c(4, 1, -1, 5), c(6, -5, 3, -1))
 res = Lithics3D:::p2p.multiLine(c.m)
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 p1 = res[,1:3] # First point defining the intersection lines
 p2 = res[,1:3] - res[,4:6]*0.1 # Second point defining the intersection line
 library(rgl)
@@ -36,7 +32,7 @@ lines3d(rbind(p1[1,], p2[1,]), lwd=5, col="red") # Draw the 1st intersection
 lines3d(rbind(p1[2,], p2[2,]), lwd=5, col="blue") # Draw the 2nd intersection
 lines3d(rbind(p1[3,], p2[3,]), lwd=5, col="yellow") # Draw the 3rd intersection
 planes3d(c.m[,1], c.m[,2], c.m[,3], c.m[,4], col="green") # Render the intersecting planes
-}
+\dontshow{\}) # examplesIf}
 }
 \author{
 Cornel M. Pop

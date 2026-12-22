@@ -109,8 +109,8 @@
 #' # Compute the edge angle at the set point using default options
 #' res <- edge_angles_yw(mesh, poi)
 #'
+#' @examplesIf interactive()
 #' # Visualize the angle measurement:
-#' \dontrun{
 #' shade3d(mesh, col = "green", alpha = 0.5) # Show the mesh
 #' points3d(poi, col = "yellow", size = 10) # show the POI
 #'
@@ -131,7 +131,7 @@
 #' lines3d(res$seg_1, col = "black", lwd = 10)
 #' lines3d(res$seg_2, col = "black", lwd = 10)
 #' points3d(rbind(res$seg_1[2, ], res$seg_2[2, ]), col = "black", size = 10)
-#' }
+#'
 #' @export
 edge_angles_yw <- function(mesh, poi, radius = 3, lambda = 2,
                            skip_winding_check = FALSE) {
@@ -281,13 +281,12 @@ edge_angles_yw <- function(mesh, poi, radius = 3, lambda = 2,
 #' eigenvalue of the resulting matrix, and `smallest_eigenvector`, the
 #' corresponding eigenvector.
 #'
-#' @examples
-#' \dontrun{
+#' @examplesIf interactive()
 #' xyz_data <- matrix(rnorm(300), ncol = 3)
 #' C <- sample(1:2, 100, replace = TRUE)
 #' result <- Lithics3D:::.PCA_smallest_eig(xyz_data, C, 1)
 #' print(result)
-#' }
+#'
 #' @keywords internal
 .PCA_smallest_eig <- function(xyz_data, C, c, center = FALSE) {
 
@@ -337,15 +336,13 @@ edge_angles_yw <- function(mesh, poi, radius = 3, lambda = 2,
 #' groups (1 or 2).
 #' @keywords internal
 #' @importFrom pracma cross
-#' @examples
-#' \dontrun{
+#' @examplesIf interactive()
 #' coords <- matrix(rnorm(300), ncol = 3)
 #' normals <- matrix(rnorm(300), ncol = 3)
 #' rad <- 1
 #' lambda <- 0.5
 #' classification <- Lithics3D:::.cluster_patch(coords, normals, rad, lambda)
 #' print(classification)
-#' }
 #' @keywords internal
 .cluster_patch <- function(coords, normals, rad, lambda) {
 
@@ -405,12 +402,11 @@ edge_angles_yw <- function(mesh, poi, radius = 3, lambda = 2,
 #'     around the split point.
 #'   }
 #' @keywords internal
-#' @examples
-#' \dontrun{
+#' @examplesIf interactive()
 #' data <- rnorm(100)
 #' result <- Lithics3D:::.withness(data)
 #' print(result)
-#' }
+#'
 #' @keywords internal
 .withness <- function(x) {
   n <- length(x)

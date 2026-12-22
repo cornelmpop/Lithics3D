@@ -42,11 +42,12 @@
 #' mesh_path <- sPathConnect(demoFlake2$lms, demoFlake2$mesh,
 #'                           path.choice = "ridges", closed = TRUE)
 #' mesh_segs <- mesh_segment_by_path(demoFlake2$mesh, mesh.path = mesh_path)
-#' \dontrun{
+#' @examplesIf interactive()
+#' open3d()
 #' shade3d(mesh_segs[[1]], color = "green")
 #' shade3d(mesh_segs[[2]], color = "blue")
 #' close3d()
-#' }
+#' 
 #' @note
 #' - Deprecated parameters will stop working in version 1 of
 #' this package at the latest.

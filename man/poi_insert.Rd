@@ -79,12 +79,11 @@ points of interest (POIs):
 }
 
 \examples{
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 mesh <- mesh_recenter(demoFlake2$mesh)$mesh
 pois <- mesh_mark_pois(mesh)
 pois <- poi_insert(pois, id = 2, mesh = mesh)
-}
-
+\dontshow{\}) # examplesIf}
 }
 \concept{landmarks}
 \concept{points of interest}

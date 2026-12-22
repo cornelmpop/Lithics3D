@@ -33,11 +33,11 @@ provides similar, but not identical, functionality.
 pts = data.frame(x=c(10, -10), y=c(33, -31) ,z=c(11, -7))
 p = data.frame(x=c(1, 3, 4), y=c(0,2,1), z=c(3,4,5))
 pts.proj = proj_pt2p(pts, p)
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 library(rgl)
 points3d(pts, color="red")
 p.coefs = planeCoefs(p)
 planes3d(p.coefs[1], p.coefs[2], p.coefs[3], p.coefs[4])
 points3d(pts.proj[,1:3], color="green", size=5)
-}
+\dontshow{\}) # examplesIf}
 }

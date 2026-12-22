@@ -22,14 +22,13 @@
 #'  }
 #' @param mesh a mesh3d object to be aligned.
 #' @return aligned mesh3d object with vertex coordinates replaced by PCA scores.
-#' @examples
+#' @examplesIf interactive()
 #' data(demoFlake1)
 #' alignedMesh<-alignMesh.PCA(demoFlake1$mesh)
-#' \dontrun{
 #' library(rgl)
 #' view3d(theta=0, phi=0)
 #' shade3d(alignedMesh, color=3)
-#' }
+#'
 #' @export
 #' @keywords internal
 alignMesh.PCA <- function(mesh){

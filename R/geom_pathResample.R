@@ -43,7 +43,7 @@
 #' nrow(sampled_by_count) # 5
 #' 
 #' # Use the first two landmarks of the included demoFlake1 to trace an edge
-#' \dontrun{
+#' @examplesIf interactive()
 #' data(demoFlake1)
 #' vertex_ids <- sPathConnect(demoFlake1$lms[1:2, ],
 #'                            demoFlake1$mesh,
@@ -62,7 +62,6 @@
 #' rgl::shade3d(demoFlake1$mesh, color = "green")
 #' rgl::lines3d(edge_path, color = "blue", lwd = 3)
 #' rgl::points3d(sampled_by_count, color = "red", size = 6)
-#' }
 #' 
 #' @concept semilandmark
 #' @template mesh_seg

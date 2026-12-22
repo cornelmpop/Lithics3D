@@ -129,8 +129,8 @@ poi <- data.frame(x = c(-20.1301), y = c(39.29581), z = c(413.7))
 # Compute the edge angle at the set point using default options
 res <- edge_angles_yw(mesh, poi)
 
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 # Visualize the angle measurement:
-\dontrun{
 shade3d(mesh, col = "green", alpha = 0.5) # Show the mesh
 points3d(poi, col = "yellow", size = 10) # show the POI
 
@@ -151,7 +151,7 @@ planes3d(res_planes[1], res_planes[2], res_planes[3], res_planes[4],
 lines3d(res$seg_1, col = "black", lwd = 10)
 lines3d(res$seg_2, col = "black", lwd = 10)
 points3d(rbind(res$seg_1[2, ], res$seg_2[2, ]), col = "black", size = 10)
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \itemize{

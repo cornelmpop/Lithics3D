@@ -22,8 +22,7 @@
 #'         contour (contour), the re-oriented re-sampled contour (contour.res),
 #'         and the PCA-derived rotation matrix (rot.mx) used for the
 #'         reorientation.
-#' @examples
-#' \dontrun{
+#' @examplesIf interactive()
 #' library(rgl)
 #' data(demoFlake2)
 #' m.rec <- mesh_recenter(demoFlake2$mesh, demoFlake2$lms)
@@ -31,7 +30,7 @@
 #' view3d(theta=0, phi=0)
 #' shade3d(m.rot$mesh, color="green")
 #' points3d(m.rot$contour, color="red", size=5)
-#' }
+#'
 #' @note KNOWN ISSUES
 #'
 #' - The re-sampled contour points in the output are not guaranteed to be on the

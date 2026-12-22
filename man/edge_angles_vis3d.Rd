@@ -60,7 +60,7 @@ and their locations in 3D.
 }
 
 \examples{
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 library(rgl)
 
 # Compute edge angles using included demo data:
@@ -78,8 +78,7 @@ window_id <- edge_angles_vis3d(res,
 
 # Close the window:
 close3d(window_id)
-}
-
+\dontshow{\}) # examplesIf}
 }
 \author{
 Cornel M. Pop

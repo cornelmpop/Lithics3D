@@ -59,16 +59,16 @@ res <- e2sIntersect(rownames(t_edges),
                     t_sphere,
                     t(demoSphere$vb), # transpose vertex coordinates
                     t_edges)
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 library(rgl)
+open3d()
 wire3d(demoSphere, col = "black")
 spheres3d(t_sphere[1:3], col = "green", alpha = 0.5)
 points3d(res, col = "red")
 
 # Close the 3D window:
 close3d()
-}
-
+\dontshow{\}) # examplesIf}
 }
 \author{
 Cornel M. Pop
