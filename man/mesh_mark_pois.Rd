@@ -17,7 +17,11 @@ mesh_mark_pois(
 )
 }
 \arguments{
-\item{mesh}{A triangular mesh object (\code{mesh3d}) to be marked.}
+\item{mesh}{A triangular mesh object (\code{mesh3d}). Displaying POI labels
+requires vertex normals in \code{mesh$normals}. Use \code{\link[Rvcg:vcgUpdateNormals]{Rvcg::vcgUpdateNormals()}}
+to compute them. Ensure that mesh faces are consistently wound and
+outward facing (i.e., counter-clockwise when viewed from outside), as the
+direction of the normals determines the placement of labels.}
 
 \item{pois}{(Optional) A data.frame-like object containing previously
 marked POIs, with finite numeric X, Y and Z coordinates in the first
@@ -160,8 +164,10 @@ rgl::close3d()
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-\code{\link[rgl:material3d]{rgl::material3d()}} for details on the prev_color, color, and
-size parameters.
+\itemize{
+\item \code{\link[rgl:material3d]{rgl::material3d()}} for details on the prev_color, color, and size
+parameters.
+}
 }
 \concept{landmarks}
 \concept{points of interest}

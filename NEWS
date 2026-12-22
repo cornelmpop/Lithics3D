@@ -128,6 +128,9 @@ New features:
   - path_between_vertices() for sPathQuery()
 
 Other changes:
+* mesh_mark_pois() and mesh_show_pois() now validate the show_tags argument and
+  check for the presence of vertex normals when labels are requested, before
+  opening or modifying an RGL scene. Updated the corresponding documentation.
 * Clarified input requirements for POI marking and editing functions,
   including the use of previously saved POIs, and documented when
   RGL scenes are created, reused or refreshed.

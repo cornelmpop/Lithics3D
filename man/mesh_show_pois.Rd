@@ -7,7 +7,11 @@
 mesh_show_pois(mesh, pois, show_tags = NULL)
 }
 \arguments{
-\item{mesh}{A triangular mesh object (\code{mesh3d}) to be marked.}
+\item{mesh}{A triangular mesh object (\code{mesh3d}). Displaying POI labels
+requires vertex normals in \code{mesh$normals}. Use \code{\link[Rvcg:vcgUpdateNormals]{Rvcg::vcgUpdateNormals()}}
+to compute them. Ensure that mesh faces are consistently wound and
+outward facing (i.e., counter-clockwise when viewed from outside), as the
+direction of the normals determines the placement of labels.}
 
 \item{pois}{A data.frame-like object containing previously
 marked POIs, with finite numeric X, Y and Z coordinates in the first

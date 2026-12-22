@@ -201,7 +201,11 @@ poi_drop_last <- function(pois) {
 #' new POIs using a mouse-driven interface. POIs are marked by clicking on the
 #' mesh surface. The function returns a data frame containing the marked POIs.
 #'
-#' @param mesh A triangular mesh object (`mesh3d`) to be marked.
+#' @param mesh A triangular mesh object (`mesh3d`). Displaying POI labels
+#' requires vertex normals in `mesh$normals`. Use [Rvcg::vcgUpdateNormals()]
+#' to compute them. Ensure that mesh faces are consistently wound and
+#' outward facing (i.e., counter-clockwise when viewed from outside), as the
+#' direction of the normals determines the placement of labels.
 #'
 #' @param pois (Optional) A data.frame-like object containing previously
 #' marked POIs, with finite numeric X, Y and Z coordinates in the first
@@ -320,8 +324,9 @@ poi_drop_last <- function(pois) {
 #' @template pois
 #'
 #' @keywords 'landmark' 'digitization' '3D scanning' 'points of interest' 'interactive' 'rgl' 'mesh marking' 'POI tagging' 'mesh digitization' 'landmark capture' 'interactive 3D' 'mesh annotation' 'surface digitization'
-#' @seealso [rgl::material3d()] for details on the prev_color, color, and
-#' size parameters.
+#' @seealso
+#' * [rgl::material3d()] for details on the prev_color, color, and size
+#'   parameters.
 #' @export
 mesh_mark_pois <- function(mesh, pois = data.frame(), button = "right",
                            prev_color = NA, color = "red", size = 12,
