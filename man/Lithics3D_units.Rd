@@ -85,7 +85,9 @@ valley tracing. For lithic artifacts, trace valleys in millimeters
 \item When working in units other than millimeters, explicitly specify
 distance arguments where appropriate. For instance, the default
 \code{radius = 3} in \code{\link[=edge_angles_yw]{edge_angles_yw()}} assumes measurements in
-millimeters.
+millimeters. Similarly, the default label distance in \code{\link[=poi_show_tags]{poi_show_tags()}} is
+10 mesh units. Note also that the default Y-axis label in
+\code{\link[=mesh_tmap_plot]{mesh_tmap_plot()}} assumes measurements in millimeters.
 \item For thickness mapping, consider using \code{\link[=mesh_rasterize]{mesh_rasterize()}} in
 preference to \code{\link[=mesh_tmap]{mesh_tmap()}}. Although computationally more
 demanding, \code{\link[=mesh_rasterize]{mesh_rasterize()}} computes thickness directly from

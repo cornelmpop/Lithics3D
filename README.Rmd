@@ -348,7 +348,9 @@ Overall the following guidelines should be kept in mind:
 - When working in units other than millimeters, explicitly specify
   distance arguments where appropriate. For instance, the default
   `radius = 3` in `edge_angles_yw()` assumes measurements in
-  millimeters.
+  millimeters. Similarly, the default label distance in `poi_show_tags()` is
+  10 mesh units. Note also that the default Y-axis label in
+  `mesh_tmap_plot()` assumes measurements in millimeters.
 
 - For thickness mapping, consider using `mesh_rasterize()` in
   preference to `mesh_tmap()`. Although computationally more
