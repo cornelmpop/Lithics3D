@@ -102,7 +102,8 @@ remotes::install_local("Lithics3D-master.zip",
 > Mesh quality, coordinate precision, units and scale can substantially
 > affect measurement results, in some cases without producing an error
 > or warning. Before analyzing your own data, please read the
-> [Warnings and Disclaimers](#warnings-and-disclaimers) section.
+> [Warnings and Disclaimers](#warnings-and-disclaimers) section and
+> review the [known issues and workarounds](KNOWN_ISSUES.md).
 ```
 
 For basic information about the package, including a thematically organized

@@ -9,3 +9,5 @@
 ^LICENSE\.md$
 ^CITATION\.cff$
 ^\.zenodo\.json$
+^KNOWN_ISSUES\.md$
+^CONTRIBUTING\.md$

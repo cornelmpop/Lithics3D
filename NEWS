@@ -11,6 +11,12 @@ No new features are planned for that release. Version 0.6.0 therefore
 provides an opportunity to update existing scripts while retaining access
 to deprecated functionality.
 
+Known issues and recommended workarounds for version 0.6.0,
+including limitations that may affect measurement results without
+warning, are documented at:
+
+https://github.com/cornelmpop/Lithics3D/blob/master/KNOWN_ISSUES.md
+
 Changes potentially affecting previous analyses:
 
 * Edge angle measurements: Users of edge_angles_yw() are strongly
