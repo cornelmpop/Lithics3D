@@ -48,6 +48,10 @@
 #' - The xpos.n and ypos.n columns contain the coordinates from the xpos and
 #'    ypos columns centered on (x = 0, y = 0) and normalized to a maximum
 #'    distance of 1 from the origin (i.e., x = 0, y = 0).
+#' - If the thickness map contains only one occupied cell, the
+#'   normalized coordinates `xpos.n` and `ypos.n` are undefined
+#'   and will be returned as `NaN`.
+#'
 #' @examples
 #' data(demoFlake1)
 #'

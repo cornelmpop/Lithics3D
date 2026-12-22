@@ -24,11 +24,17 @@
 #' With `method = "dist"`, it has
 #' `round(pathLength(coords) / value) + 2` rows. The actual along-path spacing
 #' in `"dist"` mode may therefore differ from `value`.
-#' 
+#'
 #' @note 
 #' This is a wrapper for a packaged older version of [geomorph::digit.curves()],
 #' and parameters are not validated prior to being passed to that function. Ergo
 #' that function is responsible for error handling.
+#'
+#' Ensure that at least one interior point is requested. When using
+#' `method = "dist"`, the requested distance must be less than twice
+#' the total path length. Otherwise, the first endpoint may be
+#' incorrectly positioned, potentially outside the original path.
+#'
 #' @examples
 #' # Resample a 2D path with three interior points:
 #' path_2d <- rbind(c(0, 0), c(3, 0), c(3, 4))

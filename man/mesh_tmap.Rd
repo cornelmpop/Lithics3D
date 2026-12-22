@@ -59,6 +59,9 @@ centers.
 \item The xpos.n and ypos.n columns contain the coordinates from the xpos and
 ypos columns centered on (x = 0, y = 0) and normalized to a maximum
 distance of 1 from the origin (i.e., x = 0, y = 0).
+\item If the thickness map contains only one occupied cell, the
+normalized coordinates \code{xpos.n} and \code{ypos.n} are undefined
+and will be returned as \code{NaN}.
 }
 }
 \section{Related thickness mapping and outline tracing functions}{

@@ -41,6 +41,11 @@ the desired number of points or desired distance between points.
 This is a wrapper for a packaged older version of \code{\link[geomorph:digit.curves]{geomorph::digit.curves()}},
 and parameters are not validated prior to being passed to that function. Ergo
 that function is responsible for error handling.
+
+Ensure that at least one interior point is requested. When using
+\code{method = "dist"}, the requested distance must be less than twice
+the total path length. Otherwise, the first endpoint may be
+incorrectly positioned, potentially outside the original path.
 }
 \section{Related surface path, curve and mesh segmentation functions}{
 
