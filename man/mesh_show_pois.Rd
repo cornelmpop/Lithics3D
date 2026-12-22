@@ -4,7 +4,7 @@
 \alias{mesh_show_pois}
 \title{Show stored Points of Interest (POIs) on a mesh}
 \usage{
-mesh_show_pois(mesh, pois, show_tags = NULL)
+mesh_show_pois(mesh, pois, show_tags = FALSE)
 }
 \arguments{
 \item{mesh}{A triangular mesh object (\code{mesh3d}). Displaying POI labels
@@ -21,21 +21,18 @@ The fifth column is reserved for internal use. Additional user-defined
 columns are preserved.}
 
 \item{show_tags}{Logical. If \code{TRUE}, display POI identifiers using
-\code{\link[=poi_show_tags]{poi_show_tags()}}. If \code{FALSE}, hide them. If \code{NULL} (the default),
-retain the current setting when the associated scene is still open;
-otherwise, default to \code{FALSE}.}
+\code{\link[=poi_show_tags]{poi_show_tags()}}. If \code{FALSE} (default), hide them.}
 }
 \value{
-The updated POI data frame, invisibly, including the attributes
-associating it with the current 3D scene.
+The new \code{rgl} device ID, invisibly.
 }
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 }
 \details{
 Displays previously recorded POIs on a mesh without entering interactive
-point selection mode. If the associated 3D scene is still available,
-it is updated; otherwise, a new scene is created.
+point selection mode. A new scene is always created and existing scenes
+remain unchanged.
 }
 \section{Other landmarking and POI editing functions}{
 
@@ -59,7 +56,7 @@ points of interest (POIs):
 res <- mesh_recenter(mesh = demoFlake2$mesh, coords = demoFlake2$lms)
 # Make sure normals are updated so tags can be shown
 mesh <- Rvcg::vcgUpdateNormals(res$mesh)
-pois <- mesh_show_pois(mesh = mesh, pois = res$coords, show_tags = TRUE)
+rgl_dev <- mesh_show_pois(mesh = mesh, pois = res$coords, show_tags = TRUE)
 \dontshow{\}) # examplesIf}
 }
 \concept{landmarks}

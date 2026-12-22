@@ -8,7 +8,7 @@ poi_drop_last(pois)
 }
 \arguments{
 \item{pois}{A non-empty POI data frame associated with an open RGL
-scene, e.g., one returned by \code{\link[=mesh_mark_pois]{mesh_mark_pois()}} or \code{\link[=mesh_show_pois]{mesh_show_pois()}}.
+scene, e.g., one returned by \code{\link[=mesh_mark_pois]{mesh_mark_pois()}}.
 The point representing the last POI must still be present in the
 associated scene, with matching coordinates and identifier, so make
 sure you don't edit the data manually.}

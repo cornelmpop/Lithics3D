@@ -41,8 +41,7 @@ associated device is no longer open, the data are updated without opening a
 new scene.
 
 If you intend to resume marking POIs in the same scene using
-\code{\link[=mesh_mark_pois]{mesh_mark_pois()}}, set \code{refresh_scene = TRUE} or update the
-display using \code{\link[=mesh_show_pois]{mesh_show_pois()}} beforehand.
+\code{\link[=mesh_mark_pois]{mesh_mark_pois()}}, set \code{refresh_scene = TRUE}.
 }
 \section{Other landmarking and POI editing functions}{
 

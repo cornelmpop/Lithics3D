@@ -383,8 +383,7 @@ insert_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
 #' new scene.
 #'
 #' If you intend to resume marking POIs in the same scene using
-#' [mesh_mark_pois()], set `refresh_scene = TRUE` or update the
-#' display using [mesh_show_pois()] beforehand.
+#' [mesh_mark_pois()], set `refresh_scene = TRUE`.
 #'
 #' @template pois
 #'
@@ -440,18 +439,15 @@ drop_poi_ids <- function(pois, ids, mesh = NULL, refresh_scene = FALSE) {
 #' `r lifecycle::badge("experimental")`
 #'
 #' Displays previously recorded POIs on a mesh without entering interactive
-#' point selection mode. If the associated 3D scene is still available,
-#' it is updated; otherwise, a new scene is created.
+#' point selection mode. A new scene is always created and existing scenes
+#' remain unchanged.
 #'
 #' @inheritParams mesh_mark_pois mesh
 #' @inheritParams poi_drop pois
 #' @param show_tags Logical. If `TRUE`, display POI identifiers using
-#'   [poi_show_tags()]. If `FALSE`, hide them. If `NULL` (the default),
-#'   retain the current setting when the associated scene is still open;
-#'   otherwise, default to `FALSE`.
+#'   [poi_show_tags()]. If `FALSE` (default), hide them.
 #'
-#' @return The updated POI data frame, invisibly, including the attributes
-#'   associating it with the current 3D scene.
+#' @return The new `rgl` device ID, invisibly.
 #'   
 #' @template pois
 #'
@@ -460,37 +456,34 @@ drop_poi_ids <- function(pois, ids, mesh = NULL, refresh_scene = FALSE) {
 #' res <- mesh_recenter(mesh = demoFlake2$mesh, coords = demoFlake2$lms)
 #' # Make sure normals are updated so tags can be shown
 #' mesh <- Rvcg::vcgUpdateNormals(res$mesh)
-#' pois <- mesh_show_pois(mesh = mesh, pois = res$coords, show_tags = TRUE)
+#' rgl_dev <- mesh_show_pois(mesh = mesh, pois = res$coords, show_tags = TRUE)
 #'
 #' @export
-mesh_show_pois <- function(mesh, pois, show_tags = NULL) {
+mesh_show_pois <- function(mesh, pois, show_tags = FALSE) {
   if (!inherits(mesh, "mesh3d")) {
     stop("'mesh' must be a mesh3d object.")
   }
 
-  # Ensure scene doesn't get modified if we don't have everything
-  # we need to do so. The normals check needs to come after casting as POI
-  # because otherwise the scene style attributes may be missing.
-  if (!is.null(show_tags) && (!is.logical(show_tags) || length(show_tags) != 1L || is.na(show_tags))) {
+  if (!is.logical(show_tags) || length(show_tags) != 1L || is.na(show_tags)) {
     stop("'show_tags' must be set to TRUE or FALSE")
   }
-
+  # Ignore any editing scene and its display settings. It's safer to simply
+  # display a new window when the user simply wants to see a POI projection.
+  # Safer because the mesh may have been modified (e.g., by functions such as
+  # mesh_recenter, and the POI data/attributes don't keep track of that)
+  attr(pois, "rgl_device") <- NULL
   pois <- .as_pois(pois)
-
-  if (!is.null(show_tags)) {
-    attr(pois, "scene_style")$show_tags <- show_tags
+  if (nrow(pois) > 0 && show_tags && is.null(mesh$normals)) {
+    stop("POI labels need vertex normals. Use Rvcg::vcgUpdateNormals() first.")
   }
 
-  if (nrow(pois) > 0 && attr(pois, "scene_style")$show_tags &&
-      is.null(mesh$normals)) {
-    stop("POI labels require vertex normals. Use Rvcg::vcgUpdateNormals() first.")
-  }
+  current <- rgl::cur3d()
+  device <- rgl::open3d()
+  if (current != 0) on.exit(rgl::set3d(current, silent = TRUE))
   
-  # Create a new scene only if the original is unavailable.
-  if (is.na(attr(pois, "rgl_device"))) {
-    attr(pois, "rgl_device") <- rgl::open3d()
-    rgl::shade3d(mesh, color = "green")
-  }
-
+  attr(pois, "rgl_device") <- device
+  attr(pois, "scene_style")$show_tags <- show_tags
+  rgl::shade3d(mesh, color = "green")
   .refresh_poi_scene(pois, mesh)
+  invisible(device)
 }

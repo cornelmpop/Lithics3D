@@ -360,18 +360,19 @@ test_that("marking and editing rebuild closed scenes in their own window", {
 
 # Test POI rendering, scene refresh and independent removal.
 test_that("POI labels and connectors survive redraw and drop independently", {
-  withr::local_options(rgl.useNULL = TRUE)
+  local_poi_devices()
   withr::local_envvar(TESTTHAT = "true")
 
   # A flat triangle with normals pointing along +Z.
-  mesh <- rgl::tmesh3d(rbind(c(0, 2, 0), c(0, 0, 2), 0),
+  mesh <- rgl::tmesh3d(rbind(c(0, 2, 4), c(0, 0, 2), 0),
                        1:3, homogeneous = FALSE)
   mesh <- Rvcg::vcgUpdateNormals(mesh)
-  start <- data.frame(x = c(0.25, 1.75), y = 0, z = 0)
+  start <- data.frame(x = c(0.25, 1.75, 3.75),
+                      y = c(0, 0, 1.75), z = 0)
   pois <- mesh_mark_pois(mesh, start, show_tags = TRUE)
-  on.exit(rgl::close3d(attr(pois, "rgl_device")))
 
-  check_scene <- function(n) {
+  check_scene <- function(keep) {
+    n <- length(keep)
     shapes <- rgl::ids3d(type = "shapes")
     read_shapes <- function(type, attr = "vertices") {
       ids <- shapes$id[shapes$type == type]
@@ -387,20 +388,22 @@ test_that("POI labels and connectors survive redraw and drop independently", {
     expect_equal(nrow(lines), 2 * n)
     expect_equal(nrow(labels), n)
 
-    x <- c(0, 2)[seq_len(n)]
+    x <- c(0, 2, 4)[keep]
+    y <- c(0, 0, 2)[keep]
+
     expect_equal(points[order(points[, 1]), , drop = FALSE],
-                 cbind(start$x[seq_len(n)], 0, 0))
+                 unname(as.matrix(start[keep, ])))
     connectors <- matrix(t(lines), ncol = 6, byrow = TRUE)
     expect_equal(connectors[order(connectors[, 1]), , drop = FALSE],
-                 unname(cbind(x, 0, 0, x, 0, 10)))
+                 unname(cbind(x, y, 0, x, y, 10)))
     idx <- order(labels[, 1])
-    expect_equal(labels[idx, , drop = FALSE], unname(cbind(x, 0, 10)))
+    expect_equal(labels[idx, , drop = FALSE], unname(cbind(x, y, 10)))
     expect_identical(text[idx], as.character(seq_len(n)))
   }
 
-  check_scene(2)
-  pois <- mesh_show_pois(mesh, pois, show_tags = TRUE)
-  check_scene(2)
+  check_scene(1:3)
+  pois <- poi_drop(pois, ids = 2, mesh = mesh, refresh_scene = TRUE)
+  check_scene(c(1, 3))
   pois <- poi_drop_last(pois)
   check_scene(1)
 })
@@ -464,4 +467,15 @@ test_that("mesh_mark_pois validates labels before marking the first POI", {
   expect_error(mesh_mark_pois(demoSphere, show_tags = NULL), "show_tags")
   expect_error(mesh_mark_pois(demoSphere, show_tags = TRUE), "vertex normals")
   expect_identical(rgl::rgl.dev.list(), devices)
+})
+
+test_that("resuming from CSV preserves user columns", {
+  local_poi_devices()
+  withr::local_envvar(TESTTHAT = "true")
+  p <- data.frame(x = c(1, 0), y = c(0, 1), z = 0, Tag = 1:2,
+                  Uid = 11:12, label = c("A", "B"), score = c(0.5, 1))
+  file <- withr::local_tempfile(fileext = ".csv")
+  write.csv(p, file, row.names = FALSE)
+  out <- mesh_mark_pois(demoSphere, read.csv(file))
+  expect_equal(lapply(out, identity), lapply(p, identity))
 })

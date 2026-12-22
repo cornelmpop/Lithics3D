@@ -1,5 +1,5 @@
 # Ensure saving to e.g., .csv and then restoring works.
-test_that("saved POIs open a new scene and retain user columns", {
+test_that("saved POIs open a new scene and return its ID invisibly", {
   local_poi_devices()
   other <- rgl::open3d()
   devices <- rgl::rgl.dev.list()
@@ -8,84 +8,44 @@ test_that("saved POIs open a new scene and retain user columns", {
   file <- withr::local_tempfile(fileext = ".csv")
   write.csv(p, file, row.names = FALSE)
   
-  out <- mesh_show_pois(demoSphere, read.csv(file))
-  expect_equal(lapply(out, identity), lapply(p, identity))
-  expect_equal(setdiff(rgl::rgl.dev.list(), devices),
-               as.integer(attr(out, "rgl_device")))
-  rgl::set3d(attr(out, "rgl_device"))
-  expect_equal(sort(rgl::ids3d()$type), c("points", "points", "triangles"))
-  rgl::set3d(other)
-  expect_equal(nrow(rgl::ids3d()), 0L)
-})
-
-test_that("live POIs reuse their device/layer when another device is current", {
-  local_poi_devices()
-  p <- mesh_show_pois(demoSphere, data.frame(x = 1, y = 0, z = 0))
-  other <- rgl::open3d()
-  devices <- rgl::rgl.dev.list()
-  
-  # A redraw must update the displayed point, even on an inactive device.
-  # Changing the coord here ensures that simply returning the original POI set
-  # without refreshing its graphical representation would fail the test.
-  p$x <- -1
-  out <- mesh_show_pois(demoSphere, p)
-  expect_identical(rgl::rgl.dev.list(), devices)
-  expect_identical(attr(out, "rgl_device"), attr(p, "rgl_device"))
-  expect_identical(attr(out, "scene_id"), attr(p, "scene_id"))
-  rgl::set3d(attr(p, "rgl_device"))
+  out <- withVisible(mesh_show_pois(demoSphere, read.csv(file)))
+  expect_false(out$visible)
+  expect_equal(setdiff(rgl::rgl.dev.list(), devices), as.integer(out$value))
+  expect_equal(rgl::cur3d(), other)
+  expect_equal(nrow(rgl::ids3d()), 0)
+  rgl::set3d(out$value)
   shapes <- rgl::ids3d()
-  expect_equal(sort(shapes$type), c("points", "triangles"))
-  point <- shapes$id[shapes$type == "points"]
-  expect_equal(as.numeric(rgl::rgl.attrib(point, "vertices")), c(-1, 0, 0))
-  rgl::set3d(other)
-  expect_equal(nrow(rgl::ids3d()), 0L)
+  ids <- shapes$id[shapes$type == "points"]
+  xyz <- do.call(rbind, lapply(ids, rgl::rgl.attrib, attrib = "vertices"))
+  expect_equal(unname(xyz[order(-xyz[, 1]), , drop = FALSE]),
+               unname(as.matrix(p[, 1:3])))
 })
 
 test_that("empty POIs draw only the mesh", {
   local_poi_devices()
-  out <- mesh_show_pois(demoSphere, data.frame())
-  expect_equal(nrow(out), 0L)
-  rgl::set3d(attr(out, "rgl_device"))
+  id <- mesh_show_pois(demoSphere, data.frame())
+  rgl::set3d(id)
   expect_equal(rgl::ids3d()$type, "triangles")
 })
 
-test_that("mesh_show_pois() validates show_tag argument before scene mods", {
+test_that("invalid display inputs leave the editing scene intact", {
   local_poi_devices()
-  
-  # We need to make sure scenes have not been touched prior to validation. The
-  # remaining tests can reuse this info., though if one fails some precision
-  # will be lost when debugging.
-  rgl_devs <- rgl::rgl.dev.list()
+  withr::local_envvar(TESTTHAT = "true")
+  live <- mesh_mark_pois(demoSphere, data.frame(x = 1, y = 0, z = 0))
+  devices <- rgl::rgl.dev.list()
   shapes <- rgl::ids3d()
-  expect_error(mesh_show_pois(demoSphere, data.frame(x = 1, y = 0, z = 0),
-                              show_tags = NA),
-               "'show_tags' must be set to TRUE or FALSE")
-  expect_equal(shapes, rgl::ids3d())
-  expect_equal(rgl_devs, rgl::rgl.dev.list())
   
-  expect_error(mesh_show_pois(demoSphere, data.frame(x = 1, y = 0, z = 0),
-                              show_tags = c(TRUE, FALSE)),
-               "'show_tags' must be set to TRUE or FALSE")
-  expect_equal(shapes, rgl::ids3d())
-  expect_equal(rgl_devs, rgl::rgl.dev.list())
+  for (bad in list(NA, c(TRUE, FALSE), "bad", NULL)) {
+    expect_error(mesh_show_pois(demoSphere, live, show_tags = bad),
+                 "'show_tags' must be set to TRUE or FALSE")
+    expect_identical(rgl::rgl.dev.list(), devices)
+    expect_identical(rgl::ids3d(), shapes)
+  }
   
-  expect_error(mesh_show_pois(demoSphere, data.frame(x = 1, y = 0, z = 0),
-                              show_tags = "bad"),
-               "'show_tags' must be set to TRUE or FALSE")
-  expect_equal(shapes, rgl::ids3d())
-  expect_equal(rgl_devs, rgl::rgl.dev.list())
-})
-
-test_that("mesh_show_pois() validates show_tags before redrawing a live set", {
-  local_poi_devices()
-  live <- mesh_show_pois(demoSphere, data.frame(x = 1, y = 0, z = 0))
-  rgl_devs <- rgl::rgl.dev.list()
-  shapes <- rgl::ids3d()
-  # A redraw replaces the POI layer's objects, so their ids would change.
-  expect_error(mesh_show_pois(demoSphere, live, show_tags = NA),
-               "'show_tags' must be set to TRUE or FALSE")
-  expect_equal(rgl::ids3d(), shapes)
-  expect_equal(rgl::rgl.dev.list(), rgl_devs)
+  live$x <- NA_real_
+  expect_error(mesh_show_pois(demoSphere, live), "finite")
+  expect_identical(rgl::rgl.dev.list(), devices)
+  expect_identical(rgl::ids3d(), shapes)
 })
 
 test_that("missing normals prevent labels before a new scene is opened", {
@@ -98,19 +58,68 @@ test_that("missing normals prevent labels before a new scene is opened", {
   expect_identical(rgl::rgl.dev.list(), devices)
 })
 
-test_that("the effective label setting determines whether normals are needed", {
+test_that("only requested labels require vertex normals", {
   local_poi_devices()
+  withr::local_envvar(TESTTHAT = "true")
   p <- data.frame(x = 1, y = 0, z = 0)
   mesh <- Rvcg::vcgUpdateNormals(demoSphere)
-  live <- mesh_show_pois(mesh, p, show_tags = TRUE)
+  live <- mesh_mark_pois(mesh, p, show_tags = TRUE)
+  
+  # The new view must not inherit the editing scene's labels.
+  expect_no_error(mesh_show_pois(demoSphere, live))
+  expect_no_error(mesh_show_pois(demoSphere, live, show_tags = FALSE))
+  
   shapes <- rgl::ids3d()
-  
-  # NULL inherits TRUE. A failed redraw must preserve the labelled layer.
-  expect_error(mesh_show_pois(demoSphere, live), "vertex normals")
+  devices <- rgl::rgl.dev.list()
+  expect_error(mesh_show_pois(demoSphere, live, show_tags = TRUE),
+               "vertex normals")
   expect_identical(rgl::ids3d(), shapes)
-  
-  # Explicitly hiding the labels requires no normals.
-  mesh_show_pois(demoSphere, live, show_tags = FALSE)
-  expect_equal(sort(rgl::ids3d()$type), c("points", "triangles"))
+  expect_identical(rgl::rgl.dev.list(), devices)
 })
 
+# Show POIs should show POIs in independent scenes
+test_that("mesh_show_pois() leaves the editing scene intact", {
+  local_poi_devices()
+  withr::local_envvar(TESTTHAT = "true")
+  v <- rbind(c(0, 0, 0), c(3, 0, 0), c(0, 3, 0))
+  mesh <- Rvcg::vcgUpdateNormals(rgl::tmesh3d(t(v), 1:3, homogeneous = FALSE))
+  p <- mesh_mark_pois(mesh, data.frame(x = 1, y = 0, z = 0), show_tags = TRUE)
+  edit <- rgl::cur3d()
+  layer <- rgl::ids3d(tags = TRUE)
+  devices <- rgl::rgl.dev.list()
+  r <- mesh_recenter(mesh, p)
+
+  # Preserve the live POI set's metadata when changing coordinates.
+  shifted <- p
+  shifted[, 1:3] <- r$coords[, 1:3]
+  before <- serialize(list(mesh, p, r$mesh, shifted), NULL)
+
+  ids <- c(mesh_show_pois(mesh, p), mesh_show_pois(r$mesh, shifted))
+
+  expect_identical(serialize(list(mesh, p, r$mesh, shifted), NULL), before)
+
+  rgl::set3d(edit)
+  expect_identical(rgl::ids3d(tags = TRUE), layer)
+  xyz <- function(id) unname(rgl::rgl.attrib(id, "vertices"))
+  expect_equal(xyz(layer$id[layer$type == "points"]), matrix(c(1, 0, 0), 1))
+
+  # Both views must still exist, without the editing layer's labels.
+  opened <- setdiff(rgl::rgl.dev.list(), devices)
+  expect_length(opened, 2L)
+  expect_setequal(unname(ids), opened)
+  if (length(opened) != 2L) return(invisible(NULL))
+
+  sort_xyz <- function(x) {
+    x[order(x[, 1], x[, 2], x[, 3]), , drop = FALSE]
+  }
+  for (i in 1:2) {
+    rgl::set3d(ids[i])
+    s <- rgl::ids3d()
+    expect_equal(sort(s$type), c("points", "triangles"))
+    # The original centroid is (1, 1, 0).
+    offset <- (i - 1) * c(1, 1, 0)
+    expect_equal(sort_xyz(xyz(s$id[s$type == "triangles"])),
+                 sort_xyz(sweep(v, 2, offset)))
+    expect_equal(as.numeric(xyz(s$id[s$type == "points"])), c(1, 0, 0) - offset)
+  }
+})
