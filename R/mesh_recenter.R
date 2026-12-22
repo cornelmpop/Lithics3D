@@ -21,7 +21,6 @@
 #'
 #' @author Cornel M. Pop
 #'
-#' @section TODO: Add tests
 #' @template orient
 #' @seealso [Units, scale and working ranges][Lithics3D_units]
 #' @export

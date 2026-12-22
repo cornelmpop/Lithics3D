@@ -9,7 +9,6 @@
 #' # A 2D example:
 #' coords = data.frame(x=c(1,1,10), y=c(10,1,1))
 #' pathLength(coords)
-#' @section TODO: Write unit tests. Easy (document bad cases too)
 #' @template mesh_seg
 #' @export
 pathLength <- function(coords){

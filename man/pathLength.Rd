@@ -17,10 +17,6 @@ The total length of the path in mesh units
 A simple function that adds the distances of individual segments
 that form the given input path
 }
-\section{TODO}{
- Write unit tests. Easy (document bad cases too)
-}
-
 \section{Related surface path, curve and mesh segmentation functions}{
 
 \itemize{

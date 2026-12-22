@@ -23,10 +23,6 @@ vertices. The same transformation can be applied to the optional set of
 coordinates to preserve spatial relationships between the mesh and these
 coordinates.
 }
-\section{TODO}{
- Add tests
-}
-
 \section{Related orientation and alignment functions}{
 
 \itemize{
