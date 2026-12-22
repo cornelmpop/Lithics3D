@@ -43,9 +43,12 @@
 #'   informative if the mesh is not uniformly sampled
 #'   (see the See Also section below).
 #' 
-#'   \item Note that the input points do not have to be equidistant, but
-#'   unevenly spaced points can cause problems. If using non-equidistant points
-#'   make sure you understand how the algorithm works.
+#'   \item The input points need not be equidistant, but uneven spacing
+#'   can affect the orientation of the measurement planes. Always resample
+#'   traced edges using [pathResample()] before measuring angles.
+#'   For lithic artifacts, work in millimeters. When consecutive points
+#'   are closely spaced and nearly collinear, changing units can affect
+#'   the measured angle even if `m.d` is rescaled accordingly.
 #' }
 #' @param mesh A clean mesh3d object
 #' @param c.lms A matrix-like object containing at least three rows with

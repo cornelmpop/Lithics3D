@@ -86,9 +86,12 @@ be more substantial (5+\%). Note that mean edge lengths may not be
 informative if the mesh is not uniformly sampled
 (see the See Also section below).
 
-\item Note that the input points do not have to be equidistant, but
-unevenly spaced points can cause problems. If using non-equidistant points
-make sure you understand how the algorithm works.
+\item The input points need not be equidistant, but uneven spacing
+can affect the orientation of the measurement planes. Always resample
+traced edges using \code{\link[=pathResample]{pathResample()}} before measuring angles.
+For lithic artifacts, work in millimeters. When consecutive points
+are closely spaced and nearly collinear, changing units can affect
+the measured angle even if \code{m.d} is rescaled accordingly.
 }
 }
 \section{Related functions}{

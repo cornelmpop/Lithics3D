@@ -79,6 +79,18 @@
 #'   valley tracing. For lithic artifacts, trace valleys in millimeters
 #'   (e.g., convert micro-CT data from micrometers to millimeters).
 #'
+#' - Always resample traced edges using [pathResample()] before
+#'   measuring edge angles with [edge_angles_cp()]. Using every vertex
+#'   along a traced edge can result in closely and unevenly spaced
+#'   measurement points. When three consecutive points are closely
+#'   spaced and nearly collinear, the numerical scale of their
+#'   coordinates can affect whether [curve.pp()] treats them as
+#'   collinear, thereby affecting the orientation of the measurement
+#'   plane and the resulting angle. For lithic artifacts, work in
+#'   millimeters. Expressing coordinates in meters can substantially
+#'   affect measurements, particularly at sampling intervals below
+#'   1 mm, even when `m.d` is rescaled accordingly.
+#'
 #' - When working in units other than millimeters, explicitly specify
 #'   distance arguments where appropriate. For instance, the default
 #'   `radius = 3` in [edge_angles_yw()] assumes measurements in

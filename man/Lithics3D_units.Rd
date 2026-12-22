@@ -82,6 +82,17 @@ lengths of several centimeters in meters.
 tracing was more robust to changes in scale and mesh resolution than
 valley tracing. For lithic artifacts, trace valleys in millimeters
 (e.g., convert micro-CT data from micrometers to millimeters).
+\item Always resample traced edges using \code{\link[=pathResample]{pathResample()}} before
+measuring edge angles with \code{\link[=edge_angles_cp]{edge_angles_cp()}}. Using every vertex
+along a traced edge can result in closely and unevenly spaced
+measurement points. When three consecutive points are closely
+spaced and nearly collinear, the numerical scale of their
+coordinates can affect whether \code{\link[=curve.pp]{curve.pp()}} treats them as
+collinear, thereby affecting the orientation of the measurement
+plane and the resulting angle. For lithic artifacts, work in
+millimeters. Expressing coordinates in meters can substantially
+affect measurements, particularly at sampling intervals below
+1 mm, even when \code{m.d} is rescaled accordingly.
 \item When working in units other than millimeters, explicitly specify
 distance arguments where appropriate. For instance, the default
 \code{radius = 3} in \code{\link[=edge_angles_yw]{edge_angles_yw()}} assumes measurements in

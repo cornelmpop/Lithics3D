@@ -140,6 +140,9 @@ New features:
 
 Other changes:
 
+* Documented the sensitivity of edge_angles_cp() to measurement
+  point spacing and coordinate units, with recommendations for
+  resampling traced edges.
 * mesh_mark_pois() and mesh_show_pois() now validate the show_tags argument and
   check for the presence of vertex normals when labels are requested, before
   opening or modifying an RGL scene. Updated the corresponding documentation.
