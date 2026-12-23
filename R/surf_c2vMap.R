@@ -8,8 +8,9 @@
 #' @param coords a data.frame-like object with 3D coordinates (1 per row). Only
 #' the first three columns will be used.
 #' @param mesh a target mesh3d object
-#' @return A data.frame object with target vertices extracted from mesh$vb and
-#' rownames set to the original vertex IDs
+#' @return A data frame containing the nearest mesh vertices in input
+#' order, with their original vertex IDs in the `vertex` column. Multiple
+#' input points may map to the same vertex.
 #' @note
 #' The output may differ from input landmarks already mapped to the mesh
 #' surface because this function returns the closest mesh vertex, not the

@@ -16,8 +16,9 @@ the first three columns will be used.}
 \item{mesh}{a target mesh3d object}
 }
 \value{
-A data.frame object with target vertices extracted from mesh$vb and
-rownames set to the original vertex IDs
+A data frame containing the nearest mesh vertices in input
+order, with their original vertex IDs in the \code{vertex} column. Multiple
+input points may map to the same vertex.
 }
 \description{
 For a given set of arbitrary coordinates, it returns the closest
