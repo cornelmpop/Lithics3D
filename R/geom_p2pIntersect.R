@@ -1,4 +1,4 @@
-#' @title Get plane equation coefficients from 3 points:
+#' @title Get plane equation coefficients from 3 points
 #' @description Computes the coefficients of the plane equation for a plane
 #' defined by 3 3D points.
 #'
@@ -6,8 +6,14 @@
 #'
 #' @author Cornel M. Pop
 #' @param p A 3x3 matrix-like object of point coordinates, one point per row.
-#' @return A vector of scalar plane equation coefficients in the form
-#' Ax + By + Cz + D = 0
+#' @return A numeric vector of scalar plane equation coefficients,
+#' c(A, B, C, D), corresponding to Ax + By + Cz + D = 0
+#' @note
+#' - (A, B, C) is a unit normal, so the equation evaluated at a point gives its
+#'   signed distance.
+#' - The normal follows the right-hand rule for the points in the order given.
+#' - If the input contains collinear or coincident points, or NA coordinates,
+#'   an error will be raised.
 #' @examples 
 #' p = data.frame(x=c(1,4,5), y=c(0,5,1), z=c(1.4, -4, 4))
 #' res = planeCoefs(p)
@@ -22,6 +28,10 @@ planeCoefs <- function(p){
   abc <- matrix(Morpho::crossProduct(p[1, ] - p[2, ], p[1, ] - p[3, ]),
                 nrow = 1)
   d <- pracma::dot(abc, p[1, ])
+
+  if (anyNA(abc)) {
+    stop("Unexpected return: are the input points collinear or coincident?")
+  }
 
   return(c(abc, -d))
 }

@@ -69,7 +69,8 @@ millimeters to reduce rounding errors.
 
 **Description**: If the last three or more landmarks are collinear
 or nearly collinear, `curve.pp()` may stop with an error such as
-`infinite or missing values in 'x'` or `non-conformable arrays`,
+`non-conformable arrays` or
+`Unexpected return: are the input points collinear or coincident?`,
 even if the rest of the path is curved. This can also prevent
 `edge_angles_cp()` from measuring angles along the edge.
 

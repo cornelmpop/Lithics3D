@@ -2,7 +2,7 @@
 % Please edit documentation in R/geom_p2pIntersect.R
 \name{planeCoefs}
 \alias{planeCoefs}
-\title{Get plane equation coefficients from 3 points:}
+\title{Get plane equation coefficients from 3 points}
 \usage{
 planeCoefs(p)
 }
@@ -10,14 +10,23 @@ planeCoefs(p)
 \item{p}{A 3x3 matrix-like object of point coordinates, one point per row.}
 }
 \value{
-A vector of scalar plane equation coefficients in the form
-Ax + By + Cz + D = 0
+A numeric vector of scalar plane equation coefficients,
+c(A, B, C, D), corresponding to Ax + By + Cz + D = 0
 }
 \description{
 Computes the coefficients of the plane equation for a plane
 defined by 3 3D points.
 
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
+}
+\note{
+\itemize{
+\item (A, B, C) is a unit normal, so the equation evaluated at a point gives its
+signed distance.
+\item The normal follows the right-hand rule for the points in the order given.
+\item If the input contains collinear or coincident points, or NA coordinates,
+an error will be raised.
+}
 }
 \examples{
 p = data.frame(x=c(1,4,5), y=c(0,5,1), z=c(1.4, -4, 4))

@@ -85,6 +85,10 @@ Changes potentially affecting existing scripts:
   size below the 5 MB CRAN limit. It remains available in version
   0.5.2 and earlier releases.
 
+* planeCoefs() now stops with an error when the points are collinear or
+  coincident, since they don't define a plane. Previously it silently returned
+  NaN coefficients.
+
 Functions deprecated in 0.6.0 or earlier and scheduled for removal
 in version 1.0.0:
 
@@ -139,6 +143,7 @@ New features:
   - path_between_vertices() for sPathQuery()
 
 Other changes:
+
 * All exported functions now have lifecycle badges.
   edgeAngles() (edge_angles_cp()), edgesOnPlane() and split_pts()
   have been promoted from experimental to stable.
