@@ -99,6 +99,13 @@
 #'
 #' @keywords internal
 .refresh_poi_scene <- function(pois, mesh) {
+  # Ensure the scene doesn't change if called from poi_drop and missing normals
+  # prevent completion
+  if (nrow(pois) > 0L && isTRUE(attr(pois, "scene_style")$show_tags) &&
+      is.null(mesh$normals)) {
+    stop("POI labels need vertex normals. Use Rvcg::vcgUpdateNormals() first.")
+  }
+
   scene_id <- attr(pois, "scene_id")
   scene_style <- attr(pois, "scene_style")
   prev_color <- scene_style$prev_color

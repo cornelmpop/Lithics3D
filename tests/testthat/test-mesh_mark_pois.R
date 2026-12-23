@@ -402,6 +402,12 @@ test_that("POI labels and connectors survive redraw and drop independently", {
   }
 
   check_scene(1:3)
+  # Missing normals must leave the original POI layer intact.
+  no_normals <- mesh
+  no_normals$normals <- NULL
+  expect_error(poi_drop(pois, ids = 2, mesh = no_normals, refresh_scene = TRUE))
+
+  check_scene(1:3)
   pois <- poi_drop(pois, ids = 2, mesh = mesh, refresh_scene = TRUE)
   check_scene(c(1, 3))
   pois <- poi_drop_last(pois)
