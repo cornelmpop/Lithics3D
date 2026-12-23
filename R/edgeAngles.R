@@ -55,10 +55,9 @@
 #' ordered points on the mesh surface, one point per row. The first
 #' three columns are taken to store X, Y, and Z coordinates, and any additional
 #' columns are ignored. The points must not all lie on a single straight line.
-#' @param m.d Measuring distance, in mesh units, from the edge where the angle
-#' should be
-#' computed, given as a radius of sphere extending from each landmark of
-#' interest.
+#' @param m.d A single positive, finite numeric value specifying the
+#' measuring distance from the edge, in mesh units, given as the radius
+#' of a sphere centered on each landmark of interest.
 #' @returns A list of length `nrow(c.lms) - 2` with angle information for
 #' each requested path point (minus the endpoints). Each list element is in
 #' turn a list consisting of:
@@ -91,6 +90,13 @@ edgeAngles <- function(mesh, c.lms, m.d) {
   mvb <- t(mesh$vb)
   medges <- Rvcg::vcgGetEdge(mesh, unique = TRUE)
 
+  # Currently unable to handle multiple m.d values, so make sure
+  # we reject them.
+  if (!is.numeric(m.d) || length(m.d) != 1 ||
+      !is.finite(m.d) || m.d <= 0) {
+    stop("m.d must be a single positive finite number")
+  }
+  
   # Basic input checking to allow for more helpful messages:
   if (length(dim(c.lms)) != 2 || dim(c.lms)[1] < 3 || dim(c.lms)[2] < 3) {
     stop("c.lms must be a two-dimensional object and have at least three rows and three columns")

@@ -139,6 +139,10 @@ New features:
   - path_between_vertices() for sPathQuery()
 
 Other changes:
+* edgeAngles() now rejects multiple measurement distances supplied
+  via m.d. Although undocumented and unsupported, supplying multiple
+  distances could previously produce incorrect angle measurements
+  without warning.
 * Revised function examples throughout the package, including a new
   example demonstrating ridge tracing with path_connect(). Updated
   remeshing recommendations in path_between_vertices().

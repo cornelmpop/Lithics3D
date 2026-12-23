@@ -17,10 +17,9 @@ ordered points on the mesh surface, one point per row. The first
 three columns are taken to store X, Y, and Z coordinates, and any additional
 columns are ignored. The points must not all lie on a single straight line.}
 
-\item{m.d}{Measuring distance, in mesh units, from the edge where the angle
-should be
-computed, given as a radius of sphere extending from each landmark of
-interest.}
+\item{m.d}{A single positive, finite numeric value specifying the
+measuring distance from the edge, in mesh units, given as the radius
+of a sphere centered on each landmark of interest.}
 }
 \value{
 A list of length \code{nrow(c.lms) - 2} with angle information for

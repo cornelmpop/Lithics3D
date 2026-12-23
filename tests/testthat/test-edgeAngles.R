@@ -15,6 +15,18 @@ test_that("edgeAngles accepts matrix-like coordinates", {
                edgeAngles(demoSphere, path, 0.4))
 })
 
+# Multiple measurement distances are not a documented feature, yet are
+# accepted and produce the wrong results. This is to guard against
+# a regression - it may be taken out later, if multiple measurement distances
+# start being supported.
+test_that("edgeAngles rejects multiple measurement distances", {
+  path <- t(demoSphere$vb[1:3, c(20, 8, 45)])
+  
+  # Otherwise both angles can be computed from the first sphere's
+  # intersections.
+  expect_error(edgeAngles(demoSphere, path, m.d = c(0.2, 0.5)), "m\\.d")
+})
+
 # Test that the returned values match theoretical expectations:
 test_that("edgeAngles returns accurate values with a spheroid", {
   spheroid_data <- readRDS(test_path("testdata", "spheroid.rds"))
