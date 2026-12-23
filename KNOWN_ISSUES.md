@@ -146,6 +146,14 @@ For a logical mask, skip tracing if `any(mask)` returns `FALSE`.
 ## Thickness maps — `mesh_tmap()`
 **Affects**: v0.4.1 and later
 
+**Description**: Thickness may be substantially underestimated in
+grid cells containing vertices from only one side of the object.
+This can occur even in cells containing considerably more than
+five vertices, irrespective of the value of `ld.cutoff` (#9).
+
+**Workaround**: Use `mesh_rasterize()` when accurate local thickness
+measurements are required.
+
 **Description**: If all X or all Y coordinates of a mesh are positive,
 an error in the calculation of the grid origin can affect the position
 of grid cells, the resulting thickness estimates and the outlines
