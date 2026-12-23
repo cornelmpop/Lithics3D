@@ -20,8 +20,9 @@ columns are preserved.}
 \code{refresh_scene = TRUE}.}
 
 \item{refresh_scene}{Logical. If \code{TRUE}, refresh the POI layer
-when its associated RGL device is open. If \code{FALSE}, the default,
-modify only the POI data.}
+when its associated RGL device is open. Ensure that the displayed
+mesh matches \code{mesh}, as the mesh itself is not redrawn.
+If \code{FALSE}, the default, modify only the POI data.}
 }
 \value{
 A data frame containing the remaining POIs in their original

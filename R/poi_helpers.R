@@ -367,8 +367,9 @@ insert_poi <- function(pois, id, mesh, button = "right", prev_color = NULL,
 #' @param mesh A triangular mesh object (`mesh3d`). Required when
 #' `refresh_scene = TRUE`.
 #' @param refresh_scene Logical. If `TRUE`, refresh the POI layer
-#' when its associated RGL device is open. If `FALSE`, the default,
-#' modify only the POI data.
+#' when its associated RGL device is open. Ensure that the displayed
+#' mesh matches `mesh`, as the mesh itself is not redrawn.
+#' If `FALSE`, the default, modify only the POI data.
 #'
 #' @return A data frame containing the remaining POIs in their original
 #' order. Each remaining POI retains its `Uid` and any user-defined values.
