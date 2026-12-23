@@ -5,7 +5,7 @@ test_that("edgeAngles accepts matrix-like coordinates", {
 
   expect_equal(edgeAngles(demoSphere, as.data.frame(path), 0.4),
                edgeAngles(demoSphere, path, 0.4))
-  expect_equal(edgeAngles(demoSphere, as.data.table(path), 0.4),
+  expect_equal(edgeAngles(demoSphere, data.table::as.data.table(path), 0.4),
                edgeAngles(demoSphere, path, 0.4))
 
   # Additional non-numeric columns must not affect the measurements.

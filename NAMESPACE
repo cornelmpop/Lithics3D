@@ -62,19 +62,61 @@ export(show_poi_tags)
 export(split_pts)
 export(trace_outline)
 export(trace_ray)
-import(Morpho)
-import(Rvcg)
-import(data.table)
-import(ggplot2)
-import(memoise)
-import(nabor)
-import(parallel)
-import(pracma)
-import(rgl)
-importFrom(igraph,
-  V,
-  graph_from_data_frame,
-  shortest_paths
+importFrom(data.table,
+  ":=",
+  .GRP,
+  .N,
+  data.table,
+  melt,
+  rbindlist
+)
+importFrom(ggplot2,
+  .data,
+  aes,
+  annotate,
+  coord_fixed,
+  element_blank,
+  element_rect,
+  element_text,
+  facet_wrap,
+  geom_path,
+  geom_point,
+  geom_tile,
+  ggplot,
+  labs,
+  scale_color_gradientn,
+  scale_fill_gradientn,
+  theme,
+  theme_bw,
+  unit,
+  xlab,
+  ylab
 )
 importFrom(lifecycle,deprecated)
+importFrom(memoise,memoise)
+importFrom(parallel,
+  clusterEvalQ,
+  clusterExport,
+  detectCores,
+  makeCluster,
+  parLapply,
+  parRapply,
+  stopCluster
+)
 importFrom(pracma,cross)
+importFrom(rgl,
+  cur3d,
+  ids3d,
+  lines3d,
+  open3d,
+  points3d,
+  pop3d,
+  rgl.attrib,
+  rgl.dev.list,
+  rgl.select,
+  rgl.window2user,
+  set3d,
+  shade3d,
+  tagged3d,
+  text3d
+)

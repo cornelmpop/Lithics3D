@@ -1,5 +1,3 @@
-#' @import Rvcg
-
 #' @title Compute edge angles
 #' @description Computes edge angles along a path defined by ordered surface
 #' coordinates, at a given distance (`m.d`) and perpendicular to the path.

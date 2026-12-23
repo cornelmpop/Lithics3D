@@ -37,7 +37,7 @@ test_that("plain data gets attributes; stale ones are rebuilt", {
   expect_true(is.na(attr(p, "rgl_device")))
   expect_named(attr(p, "scene_style"), c("prev_color", "size", "show_tags"))
   # A saved set whose device number now belongs to another window:
-  attr(p, "rgl_device") <- open3d(); on.exit(close3d())
+  attr(p, "rgl_device") <- rgl::open3d(); on.exit(rgl::close3d())
   q <- .as_pois(p)
   expect_true(is.na(attr(q, "rgl_device")))
   expect_false(identical(attr(q, "scene_id"), attr(p, "scene_id")))
@@ -45,7 +45,7 @@ test_that("plain data gets attributes; stale ones are rebuilt", {
 
 test_that("a live set keeps its attributes", {
   p <- mesh_mark_pois(demoSphere, data.frame(x = 0, y = 0, z = 1, Tag = 1L))
-  on.exit(close3d())
+  on.exit(rgl::close3d())
   q <- .as_pois(p)
   expect_identical(attr(q, "scene_id"), attr(p, "scene_id"))
   expect_identical(attr(q, "rgl_device"), attr(p, "rgl_device"))

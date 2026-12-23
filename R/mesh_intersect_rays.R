@@ -1,6 +1,3 @@
-#' @import pracma
-#' @import parallel
-#'
 #' @title Compute the intersection points of a ray and a set of triangles
 #' @description
 #' 

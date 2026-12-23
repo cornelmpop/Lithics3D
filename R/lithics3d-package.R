@@ -77,6 +77,14 @@
 NULL
 
 ## usethis namespace: start
+#' @importFrom data.table := .GRP .N data.table melt rbindlist
+#' @importFrom ggplot2 .data aes annotate coord_fixed element_blank element_rect
+#'   element_text facet_wrap geom_path geom_point geom_tile ggplot labs
+#'   scale_color_gradientn scale_fill_gradientn theme theme_bw unit xlab ylab
+#' @importFrom parallel clusterEvalQ clusterExport detectCores makeCluster parLapply
+#'   parRapply stopCluster
+#' @importFrom rgl cur3d ids3d lines3d open3d points3d pop3d rgl.attrib
+#'   rgl.dev.list rgl.select rgl.window2user set3d shade3d tagged3d text3d
 #' @importFrom lifecycle deprecated
 ## usethis namespace: end
 NULL

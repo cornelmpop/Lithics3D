@@ -1,6 +1,3 @@
-#' @import pracma
-#' @import Morpho
-
 #' @title Rotate vector onto vector
 #' @description Determines rotation needed to align the first input vector (l1)
 #' with the second input vector (l2), and applies it to the input 3D data. If

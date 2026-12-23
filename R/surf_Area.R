@@ -1,6 +1,3 @@
-#' @import pracma
-#' @import parallel
-
 #' @title Compute triangle area from 3D coordinates
 #' @description Computes the area of a triangle from 3D coordinates
 #' @param coords a vector of concatenated xyz coordinates. Note that only the

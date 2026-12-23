@@ -2,7 +2,7 @@ test_that("edge_angles_vis3d works as expected", {
 
   # b0022
   expect_scene_types <- function(expected) {
-    on.exit(close3d())
+    on.exit(rgl::close3d())
     expect_equal(sort(ids3d(type = "shapes")$type), sort(expected))
   }
   

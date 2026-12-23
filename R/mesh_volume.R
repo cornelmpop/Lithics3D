@@ -1,6 +1,3 @@
-#' @import parallel
-#' @import Rvcg
-
 #' @title Compute tetrahedron volume from triangle
 #' @description Computes the signed volume of a tetrahedron defined by the 3D 
 #' coordinates of a triangle (i.e. triangle vertices + origin as vertex)

@@ -45,8 +45,8 @@ test_that("split_pts produces correct output", {
                    y = c(0, 1, 0.5),
                    z = c(0, 1, 0))
   res <- split_pts(mpts, p4)
-  res2 <- cutSpace(mpts[, 1:3], v1 = unlist(p4[1, ]), v2 = unlist(p4[2, ]),
-                   v3 = unlist(p4[3, ]))
+  res2 <- Morpho::cutSpace(mpts[, 1:3], v1 = unlist(p4[1, ]),
+                           v2 = unlist(p4[2, ]), v3 = unlist(p4[3, ]))
 
   expect_equal(res$upr, as.vector(res2))
   

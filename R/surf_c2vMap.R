@@ -1,6 +1,3 @@
-#' @import rgl
-#' @import nabor
-
 #' @title Map coordinates onto a target mesh surface (nearest mesh vertex)
 #' @description For a given set of arbitrary coordinates, it returns the closest
 #' mesh vertices. This function is similar to the closemeshKD function provided

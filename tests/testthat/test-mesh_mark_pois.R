@@ -37,7 +37,7 @@ test_that("poi_drop_last removes the last POI from the data and the scene", {
   start <- data.frame(x = 0, y = 0, z = c(1, -1), Tag = 1:2)
   pois <- mesh_mark_pois(demoSphere, start)
   device_id <- attr(pois, "rgl_device")
-  on.exit(close3d(device_id))
+  on.exit(rgl::close3d(device_id))
   
   shape_count <- nrow(ids3d(type = "shapes"))
   remaining_pois <- poi_drop_last(pois)
@@ -52,7 +52,7 @@ test_that("poi_drop_last also removes the last POI's label", {
   mesh <- Rvcg::vcgUpdateNormals(demoSphere)
   pois <- mesh_mark_pois(mesh, start, show_tags = TRUE)
   device_id <- attr(pois, "rgl_device")
-  on.exit(close3d(device_id))
+  on.exit(rgl::close3d(device_id))
   
   shape_count <- nrow(ids3d(type = "shapes"))
   poi_drop_last(pois)
@@ -64,7 +64,7 @@ test_that("poi_drop_last also removes the last POI's label", {
 
 # b0025 - regression test agains Issue #25.
 test_that("poi_drop_last removes the label of a POI just marked", {
-  on.exit(close3d(rgl.dev.list()))
+  on.exit(rgl::close3d(rgl.dev.list()))
   withr::local_envvar(TESTTHAT = "false") # let the marking loop run
   clicks <- list(c(0.5, 0.5, 0.5, 0.5)) # one click, then ESC
   local_mocked_bindings(
@@ -92,7 +92,7 @@ test_that("drop_poi() warns and still drops the last POI", {
   start <- data.frame(x = 0, y = 0, z = c(1, -1), Tag = 1:2)
   pois <- mesh_mark_pois(demoSphere, start)
   device_id <- attr(pois, "rgl_device")
-  on.exit(close3d(device_id))
+  on.exit(rgl::close3d(device_id))
   
   shape_count <- nrow(ids3d(type = "shapes"))
   expect_warning(remaining_pois <- drop_poi(pois), "poi_drop_last",
@@ -105,7 +105,7 @@ test_that("mesh_mark_pois works as expected", {
 
   # b0022
   expect_scene_types <- function(expected) {
-    on.exit(close3d())
+    on.exit(rgl::close3d())
     expect_equal(sort(ids3d(type = "shapes")$type), sort(expected))
   }
   
@@ -204,7 +204,7 @@ test_that("proj_poi() warns users to switch to poi_proj()", {
 # Tests to accompany new behaviour introduced with the switch to casting with
 # as_pois()
 test_that("mesh_mark_pois() casts its input", {
-  on.exit(close3d(rgl.dev.list()))
+  on.exit(rgl::close3d(rgl.dev.list()))
   p <- mesh_mark_pois(demoSphere, matrix(c(0, 0, 1), ncol = 3))
   expect_identical(names(p), c("x", "y", "z", "Tag", "Uid"))
   q <- mesh_mark_pois(demoSphere, data.frame(x = 0, y = 0, z = 1, Tag = 1L,
@@ -214,7 +214,7 @@ test_that("mesh_mark_pois() casts its input", {
 })
 
 test_that("a set that isn't live gets its own window", {
-  on.exit(close3d(rgl.dev.list()))
+  on.exit(rgl::close3d(rgl.dev.list()))
   other <- open3d()
   p <- mesh_mark_pois(demoSphere, data.frame(x = 0, y = 0, z = 1, Tag = 1L))
   expect_false(attr(p, "rgl_device") == other)
@@ -226,7 +226,7 @@ test_that("a set that isn't live gets its own window", {
 })
 
 test_that("a live set keeps its window and isn't drawn twice", {
-  on.exit(close3d(rgl.dev.list()))
+  on.exit(rgl::close3d(rgl.dev.list()))
   p <- mesh_mark_pois(demoSphere, data.frame(x = 0, y = 0, z = 1, Tag = 1L))
   n <- nrow(ids3d(type = "shapes"))
   q <- mesh_mark_pois(demoSphere, p)
@@ -235,14 +235,14 @@ test_that("a live set keeps its window and isn't drawn twice", {
 })
 
 test_that("an empty start marks in the window that's already open", {
-  on.exit(close3d(rgl.dev.list()))
+  on.exit(rgl::close3d(rgl.dev.list()))
   w <- open3d()
   p <- mesh_mark_pois(demoSphere)
   expect_equal(unname(attr(p, "rgl_device")), unname(w))
 })
 
 test_that("a new POI gets NA in Uid and the user's columns", {
-  on.exit(close3d(rgl.dev.list()))
+  on.exit(rgl::close3d(rgl.dev.list()))
   withr::local_envvar(TESTTHAT = "false")  # let the marking loop run
   clicks <- list(c(0.5, 0.5, 0.5, 0.5))    # one click at the window centre
   local_mocked_bindings(rgl.select = function(...) {
@@ -310,7 +310,7 @@ test_that("insert_poi() and move_poi() warn and forward arguments", {
 
 # Mock point selection/projection, but run the real marking and editing code
 test_that("moves and insertions preserve user columns", {
-  on.exit(close3d(rgl.dev.list()))
+  on.exit(rgl::close3d(rgl.dev.list()))
   withr::local_envvar(TESTTHAT = "false")
   local_mocked_bindings(
     rgl.select = function(...) c(.5, .5, .5, .5),
@@ -339,9 +339,9 @@ test_that("deletions preserve user columns", {
 
 test_that("marking and editing rebuild closed scenes in their own window", {
   withr::local_envvar(TESTTHAT = "true")
-  on.exit(close3d(rgl.dev.list()))
+  on.exit(rgl::close3d(rgl.dev.list()))
   p <- mesh_mark_pois(demoSphere, data.frame(x = 0, y = 0, z = 1))
-  close3d(attr(p, "rgl_device"))
+  rgl::close3d(attr(p, "rgl_device"))
   other <- open3d()
 
   for (edit in list(
@@ -354,7 +354,7 @@ test_that("marking and editing rebuild closed scenes in their own window", {
     expect_true(attr(q, "rgl_device") %in% rgl.dev.list())
     expect_false(attr(q, "rgl_device") == other)
     expect_true("triangles" %in% ids3d(type = "shapes")$type)
-    close3d(attr(q, "rgl_device"))
+    rgl::close3d(attr(q, "rgl_device"))
   }
 })
 

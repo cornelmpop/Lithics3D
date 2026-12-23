@@ -1,7 +1,4 @@
-#' @import memoise
-#' @import Rvcg
-#' @importFrom igraph graph_from_data_frame shortest_paths V
-#' @import nabor
+#' @importFrom memoise memoise
 
 #' @title Transform mesh into an undirected igraph object
 #' @description Transforms a given mesh into an undirected igraph object for

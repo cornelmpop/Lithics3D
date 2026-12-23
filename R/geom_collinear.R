@@ -1,5 +1,3 @@
-#' @import pracma
-
 #' @title Test for the colinearity of 3 3D points.
 #' @description A simple function to test for colinearity of points in 3D space
 #' @author Cornel M. Pop

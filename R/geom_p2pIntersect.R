@@ -1,5 +1,3 @@
-#' @import pracma
-
 #' @title Get plane equation coefficients from 3 points:
 #' @description Computes the coefficients of the plane equation for a plane
 #' defined by 3 3D points.

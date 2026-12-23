@@ -1,6 +1,3 @@
-#' @import data.table
-#' @import ggplot2
-
 #' @title Generate a thickness map for an oriented mesh
 #' `r lifecycle::badge("stable")`
 #' @description
