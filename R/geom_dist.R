@@ -212,7 +212,6 @@ proj_pt2l <- function(coords, l){
 #' @author Cornel M. Pop
 #' @note
 #' - Based on answer given by ja72 on https://math.stackexchange.com/questions/1755856/calculate-arbitrary-points-from-a-plane-equation
-#' - TODO: The direction choice is adapted from Listing 1 in @Frisvad2012.
 #' @param p.coefs A vector of length 4 giving plane equation coefficients a, b,
 #' c, d describing a plane as ax + by + cz + d = 0.
 #' @return A 3x3 matrix containing points (one per row) located on the plane.
