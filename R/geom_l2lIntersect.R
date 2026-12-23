@@ -25,6 +25,7 @@ lineCoefs <- function(pt1, pt2){
 #' Compute 2D line/line intersect
 #' @description Compute line intersects based on line equation coefficients
 #' This function is not meant to be called directly.
+#'
 #' @note translated from rook at http://stackoverflow.com/questions/20677795/how-do-i-compute-the-intersection-point-of-two-lines-in-python
 #' @author Cornel M. Pop
 #' @param l1 2D line coefficients
@@ -54,6 +55,9 @@ l2lIntersect <- function(l1, l2){
 #' Compute 2D line/line intersection
 #' @description Compute line intersects based on coordinates for points along
 #' the lines
+#'
+#' `r lifecycle::badge("stable")`
+#'
 #' @note This is a wrapper function for the l2lIntersect, which is awkward to
 #' use as is.
 #' @author Cornel M. Pop

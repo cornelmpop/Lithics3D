@@ -5,6 +5,8 @@
 #' from the surface of a 3D mesh. Each label is connected to the
 #' corresponding nearest mesh vertex by a line segment.
 #'
+#' `r lifecycle::badge("experimental")`
+#'
 #' @param pois A data frame containing the POIs to be labelled. This must
 #'   match the format of the [Lithics3D::mesh_mark_pois()] return value, and
 #'   therefore the first three columns must contain numeric X, Y, and Z

@@ -64,6 +64,8 @@ this is done either symmetrically, if possible (i.e., POI +/- 2, POI +/- 3,
 the entire input is collinear an error will be returned, since the above
 algorithm cannot be applied. NOTE: This last behavior may change at a future
 date.
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 }
 \note{
 Because no planes will be calculated at the endpoints of the input

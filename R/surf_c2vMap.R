@@ -1,7 +1,10 @@
 #' @title Map coordinates onto a target mesh surface (nearest mesh vertex)
 #' @description For a given set of arbitrary coordinates, it returns the closest
 #' mesh vertices. This function is similar to the closemeshKD function provided
-#' by the Morpho package, but it's simpler and runs much faster (ca. 5-10x)
+#' by the Morpho package, but it's simpler and runs much faster (ca. 5-10x).
+#'
+#' `r lifecycle::badge("stable")`
+#'
 #' @param coords a data.frame-like object with 3D coordinates (1 per row). Only
 #' the first three columns will be used.
 #' @param mesh a target mesh3d object

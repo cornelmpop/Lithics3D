@@ -1,7 +1,7 @@
 #' @title Split pointcloud by plane
 #' @description
 #' 
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("stable")`
 #' 
 #' Splits the input coordinates by a 3D plane. This function
 #' produces identical results to [cutSpace][Morpho::cutSpace], but should run

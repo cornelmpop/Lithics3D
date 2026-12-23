@@ -21,6 +21,8 @@ drawn clockwise.
 Calculates interior angles at each vertex of a
 non-self-intersecting polygon, in input order. Useful, for instance, in
 determining the angles of a mesh cross-section.
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \note{
 Will trigger an error with self-intersecting or degenerate polygons.

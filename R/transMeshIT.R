@@ -1,6 +1,9 @@
 #' @title Translate vertex IDs to coordinates in the mesh triangle definitions
 #' @description Translates triangle definitions (mesh3d$it) to a dataframe 
 #' containing vertex coordinates instead of vertex IDs.
+#'
+#' `r lifecycle::badge("stable")`
+#'
 #' @param mesh mesh3d, or mesh3d-like object
 #' @return data.frame object
 #' @note Only the first three rows of the mesh3d$it and mesh3d$vb matrices are
@@ -27,6 +30,9 @@ mesh_translate_it <- function(mesh){
 
 #' @title Produce a list of mesh triangles with vertex coordinates
 #' @description Returns a list of triangles defined by 3 vertices (v1, v2, v3).
+#'
+#' `r lifecycle::badge("stable")`
+#'
 #' @param mesh mesh3d, or mesh3d-like object
 #' @return list object
 #' @examples

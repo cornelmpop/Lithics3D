@@ -22,6 +22,8 @@ purposes they can be considered to be arbitrary points.
 
 Note that the signs of the individual coefficients may be inverted (either
 all or none), but the result is the same
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \note{
 \itemize{

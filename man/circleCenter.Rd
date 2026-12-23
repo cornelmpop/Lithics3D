@@ -15,6 +15,8 @@ A data.frame containing the x,y,z coordinates of the circle center.
 An error will be returned if the input points are collinear or duplicated.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
+
 Computes the coordinates of the center point of a circle
 defined, in 3D space, by 3 points on the circumference.
 }

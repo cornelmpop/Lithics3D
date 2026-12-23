@@ -1,8 +1,8 @@
-# Script to find center of geometric objects
-# TODO: Add code to compute center of ellipses.
-
 #' Find the center of a circle
-#' @description Computes the coordinates of the center point of a circle
+#' @description
+#' `r lifecycle::badge("stable")`
+#'
+#' Computes the coordinates of the center point of a circle
 #' defined, in 3D space, by 3 points on the circumference.
 #' @author Cornel M. Pop
 #' @param p A 3x3 matrix-like object containing 3D coordinates of points

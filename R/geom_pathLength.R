@@ -1,6 +1,9 @@
 #' @title Measure the length of a path.
 #' @description A simple function that adds the distances of individual segments
 #' that form the given input path
+#'
+#' `r lifecycle::badge("stable")`
+#'
 #' @author Cornel M. Pop
 #' @param coords An Nx2 or Nx3 matrix-like object containing ordered 2D or
 #' 3D coordinates.

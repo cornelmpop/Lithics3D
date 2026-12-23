@@ -1,5 +1,8 @@
 #' @title Line/sphere intersection points
-#' @description Computes the intersection points of a line and a sphere 
+#' @description Computes the intersection points of a line and a sphere
+#'
+#' `r lifecycle::badge("stable")`
+#'
 #' @author Cornel M. Pop
 #' @note Formula taken from Fell, Harriet (2011) CS4300 class notes as accessed
 #' at http://www.ccs.neu.edu/home/fell/CS4300/Lectures/Ray-TracingFormulas.pdf

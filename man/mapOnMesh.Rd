@@ -23,7 +23,9 @@ input points may map to the same vertex.
 \description{
 For a given set of arbitrary coordinates, it returns the closest
 mesh vertices. This function is similar to the closemeshKD function provided
-by the Morpho package, but it's simpler and runs much faster (ca. 5-10x)
+by the Morpho package, but it's simpler and runs much faster (ca. 5-10x).
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \note{
 The output may differ from input landmarks already mapped to the mesh

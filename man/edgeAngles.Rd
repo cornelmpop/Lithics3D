@@ -28,7 +28,7 @@ turn a list consisting of:
 \itemize{
 \item \code{angle}: a positive numeric value for the (smallest) angle, in degrees,
 at the measured point.
-\item \code{intersurf.dist}: the straight-line distance between the two selected mesh
+\item \code{intsurf.dist}: the straight-line distance between the two selected mesh
 surface points (see \code{inters.pts}) at the requested \code{m.d.} distance. Useful
 for diagnostics.
 \item \code{lm}: the XYZ coordinates of three points defining the estimated plane
@@ -44,7 +44,7 @@ algorithm, the points should be co-planar).
 \description{
 Computes edge angles along a path defined by ordered surface
 coordinates, at a given distance (\code{m.d}) and perpendicular to the path.
-\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \details{
 This function works by first computing planes perpendicular to the edge

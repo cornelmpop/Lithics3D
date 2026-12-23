@@ -44,6 +44,8 @@ start and end vertices)
 Computes the shortest path between two mesh vertices following
 triangle edges (i.e. connected vertices) on a target mesh using either
 a weighted or unweighted algorithm.
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \note{
 \enumerate{

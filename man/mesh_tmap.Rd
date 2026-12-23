@@ -2,8 +2,7 @@
 % Please edit documentation in R/mesh_thicknessMap.R
 \name{mesh_tmap}
 \alias{mesh_tmap}
-\title{Generate a thickness map for an oriented mesh
-\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}}
+\title{Generate a thickness map for an oriented mesh}
 \usage{
 mesh_tmap(mesh.o, base.res, ld.cutoff)
 }
@@ -28,6 +27,8 @@ GDIM1, GDIM2, thickness, xpos, ypos, xpos.n, ypos.n. Thickness values are
 given in mesh units, and only occupied cells appear in the output.}
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
+
 Generates a thickness map of an oriented triangular mesh
 by assigning its vertices to cells on an XY grid and estimating thickness
 along the Z axis.

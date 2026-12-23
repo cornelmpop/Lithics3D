@@ -1,7 +1,7 @@
 #' Identify plane-intersecting mesh edges
 #' @description
 #'
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("stable")`
 #'
 #' Identifies mesh edges that intersect a given plane. Note that no
 #' intersection points are computed by this function - use

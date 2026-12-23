@@ -21,6 +21,8 @@ tangent to the sphere, both rows will be identical.
 }
 \description{
 Computes the intersection points of a line and a sphere
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \note{
 Formula taken from Fell, Harriet (2011) CS4300 class notes as accessed

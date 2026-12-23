@@ -1,6 +1,7 @@
 #' @title Generate a thickness map for an oriented mesh
-#' `r lifecycle::badge("stable")`
 #' @description
+#' `r lifecycle::badge("stable")`
+#'
 #' Generates a thickness map of an oriented triangular mesh
 #' by assigning its vertices to cells on an XY grid and estimating thickness
 #' along the Z axis.
@@ -123,6 +124,8 @@ mesh_tmap <- function(mesh.o, base.res, ld.cutoff) {
 #' [ggplot2::ggplot]
 #'
 #' @details
+#' `r lifecycle::badge("experimental")`
+#'
 #' When plotting a thickness map as output by [mesh_tmap()], data are drawn as
 #' points using coordinates stored in mesh units in the `xpos` and `ypos`
 #' columns. When the input is a rasterized mesh created with [mesh_rasterize()],

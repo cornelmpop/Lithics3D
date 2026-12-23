@@ -18,6 +18,8 @@ A vector containing the rotated coordinates (x,y)
 }
 \description{
 Rotates a 2D point by a given angle (counter-clockwise)
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \examples{
 x = 1.5

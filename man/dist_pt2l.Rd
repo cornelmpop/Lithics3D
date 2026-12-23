@@ -19,6 +19,8 @@ A vector of distances.
 \description{
 Computes the minimum distance between points and a line
 
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
+
 Computes minimum distances between a given set of 3D coordinates
 and a line
 }

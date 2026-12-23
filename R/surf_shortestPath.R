@@ -61,6 +61,9 @@ mesh_to_graph <- memoise::memoise(function(mesh, check_winding = TRUE) {
 #' @description Computes the shortest path between two mesh vertices following
 #' triangle edges (i.e. connected vertices) on a target mesh using either
 #' a weighted or unweighted algorithm.
+#'
+#' `r lifecycle::badge("stable")`
+#'
 #' @param sv_id numeric ID of the "from" vertex, corresponding to the row number 
 #' in the transposed mesh$vb (i.e. t(mesh$vb))
 #' @param ev_id numeric ID of the "to" vertex, corresponding to the row number in
@@ -178,6 +181,9 @@ path_between_vertices <- sPathQuery
 #' connects them following the shortest path (weighted or unweighted) along
 #' triangle edges (i.e. connected vertices) on a target mesh. The curve
 #' described by the coordinates may be open or closed.
+#'
+#' `r lifecycle::badge("stable")`
+#'
 #' @param coords data.frame-like object of ordered 3D coordinates (one per row).
 #' Only first three columns will be evaluated.
 #' @param mesh a mesh3d object. Please ensure it is uniformly sampled.

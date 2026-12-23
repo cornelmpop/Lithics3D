@@ -24,6 +24,8 @@ numeric value of the computed volume or NA in case of bad input
 Calculate volume of an arbitrary closed mesh by adding up
 signed tetrahedron volumes for each constituent triangle. Please
 ensure that the mesh is clean (e.g. no non-manifold vertices, etc)
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \note{
 \itemize{

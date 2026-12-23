@@ -39,6 +39,8 @@ Plots a given thickness map with some sensible defaults using
 \link[ggplot2:ggplot]{ggplot2::ggplot}
 }
 \details{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
+
 When plotting a thickness map as output by \code{\link[=mesh_tmap]{mesh_tmap()}}, data are drawn as
 points using coordinates stored in mesh units in the \code{xpos} and \code{ypos}
 columns. When the input is a rasterized mesh created with \code{\link[=mesh_rasterize]{mesh_rasterize()}},

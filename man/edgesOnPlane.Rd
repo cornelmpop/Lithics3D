@@ -21,7 +21,7 @@ A vector of row IDs for edges (from \code{medges}) that intersect the
 input plane.
 }
 \description{
-\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 
 Identifies mesh edges that intersect a given plane. Note that no
 intersection points are computed by this function - use

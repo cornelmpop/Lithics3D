@@ -17,6 +17,8 @@ in input order. If all planes are parallel, the return is NA.
 \description{
 Computes point or lines of intersections between 3 planes. Handles all cases, including
 parallel planes.
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 }
 \examples{
 # Point intersection:

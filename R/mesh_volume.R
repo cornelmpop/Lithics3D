@@ -20,6 +20,9 @@ getTVol <- function(coords){
 #' @description Calculate volume of an arbitrary closed mesh by adding up
 #' signed tetrahedron volumes for each constituent triangle. Please 
 #' ensure that the mesh is clean (e.g. no non-manifold vertices, etc)
+#'
+#' `r lifecycle::badge("stable")`
+#'
 #' @param mesh a closed mesh3d object for which volume will be computed
 #' @param par_exec boolean indicating whether par_exec processing is to be used.
 #' Default value is set to FALSE

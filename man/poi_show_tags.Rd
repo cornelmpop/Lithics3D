@@ -51,6 +51,8 @@ passed to \code{\link[rgl:pop3d]{rgl::pop3d()}} to remove the objects from the s
 Displays point-of-interest (POI) identifiers as text labels offset
 from the surface of a 3D mesh. Each label is connected to the
 corresponding nearest mesh vertex by a line segment.
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 }
 \details{
 Each POI is mapped to its nearest mesh vertex using

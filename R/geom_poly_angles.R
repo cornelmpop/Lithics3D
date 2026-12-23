@@ -2,6 +2,9 @@
 #' @description Calculates interior angles at each vertex of a
 #' non-self-intersecting polygon, in input order. Useful, for instance, in
 #' determining the angles of a mesh cross-section.
+#'
+#' `r lifecycle::badge("stable")`
+#'
 #' @note Will trigger an error with self-intersecting or degenerate polygons.
 #' @author Cornel M. Pop
 #' @param coords An Nx2 matrix-like object containing ordered xy point

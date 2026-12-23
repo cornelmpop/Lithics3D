@@ -5,6 +5,8 @@
 #' coordinates to preserve spatial relationships between the mesh and these
 #' coordinates.
 #'
+#' `r lifecycle::badge("stable")`
+#'
 #' @param mesh An object of class `mesh3d` representing the 3D mesh.
 #' @param coords (Optional) An Nx3 matrix-like object containing xyz
 #' coordinates, one coordinate per row. Default is `NA`.

@@ -16,6 +16,8 @@ The total length of the path in mesh units
 \description{
 A simple function that adds the distances of individual segments
 that form the given input path
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \section{Related surface path, curve and mesh segmentation functions}{
 

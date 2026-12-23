@@ -24,6 +24,8 @@ defined by 3 co-planar points, and computes signed distances \emph{to} the plane
 (i.e. if a point is above the plane, the sign will be negative). If only
 plane equation coefficients are available, use the \link{pc2pt} function to obtain
 co-planar points.
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \note{
 The \code{\link[Morpho:points2plane]{Morpho::points2plane()}} function of the Morpho package

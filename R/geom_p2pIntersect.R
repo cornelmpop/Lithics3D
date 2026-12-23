@@ -1,6 +1,9 @@
 #' @title Get plane equation coefficients from 3 points:
 #' @description Computes the coefficients of the plane equation for a plane
 #' defined by 3 3D points.
+#'
+#' `r lifecycle::badge("stable")`
+#'
 #' @author Cornel M. Pop
 #' @param p A 3x3 matrix-like object of point coordinates, one point per row.
 #' @return A vector of scalar plane equation coefficients in the form
@@ -135,6 +138,9 @@ p2p.multiLine <- function(c.m){
 #' @title Solver for 3-plane intersections
 #' @description Computes point or lines of intersections between 3 planes. Handles all cases, including
 #' parallel planes.
+#'
+#' `r lifecycle::badge("experimental")`
+#'
 #' @author Cornel M. Pop
 #' @param c.m Matrix of coefficients for the plane equations, one per row.
 #' @return A 1x3 or nx8 dataframe containing point of intersection or line(s) of intersection, the latter

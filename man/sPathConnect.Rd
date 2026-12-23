@@ -52,6 +52,8 @@ Projects the given set of ordered coordinates onto the mesh and
 connects them following the shortest path (weighted or unweighted) along
 triangle edges (i.e. connected vertices) on a target mesh. The curve
 described by the coordinates may be open or closed.
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \note{
 The performance of this function is highly dependent on the degree to which

@@ -19,6 +19,8 @@ A vector with 2D intersection coordinates or NA if lines are parallel
 \description{
 Compute line intersects based on coordinates for points along
 the lines
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \note{
 This is a wrapper function for the l2lIntersect, which is awkward to

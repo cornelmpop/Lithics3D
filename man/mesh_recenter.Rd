@@ -22,6 +22,8 @@ it does so by subtracting the average x, y, and z coordinates from all
 vertices. The same transformation can be applied to the optional set of
 coordinates to preserve spatial relationships between the mesh and these
 coordinates.
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \section{Related orientation and alignment functions}{
 

@@ -21,7 +21,10 @@ getTArea <- function(coords){
 #' Computes mesh surface area
 #' @description Calculates the surface area of an arbitrary triangular 
 #' mesh by adding up the areas of individual constituent triangles. Please 
-#' ensure that the mesh is clean (e.g. no non-manifold vertices, etc) 
+#' ensure that the mesh is clean (e.g. no non-manifold vertices, etc)
+#'
+#' `r lifecycle::badge("stable")`
+#'
 #' @param mesh a clean mesh3d object for which area will be computed
 #' @param par_exec boolean indicating whether par_exec processing is to be used.
 #' Set to FALSE by default

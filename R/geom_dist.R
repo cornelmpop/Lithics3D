@@ -1,5 +1,8 @@
 #' @title Euclidean distance between a point and a line
 #' @description Computes the minimum distance between points and a line
+#'
+#' `r lifecycle::badge("stable")`
+#'
 #' @title Distance between 3D coordinates and a line
 #' @description Computes minimum distances between a given set of 3D coordinates
 #' and a line
@@ -157,6 +160,9 @@ ptOnSeg <- function(coords, l, d.t = 0) {
 
 #' @title Orthogonally project points onto a line
 #' @description Projects given coordinates onto a line.
+#'
+#' `r lifecycle::badge("stable")`
+#'
 #' @author Cornel M. Pop
 #' @param coords A Nx3 matrix-like object with coordinates defining the
 #' points to project, one per row.
@@ -209,6 +215,9 @@ proj_pt2l <- function(coords, l){
 #' 
 #' Note that the signs of the individual coefficients may be inverted (either
 #' all or none), but the result is the same
+#'
+#' `r lifecycle::badge("stable")`
+#'
 #' @author Cornel M. Pop
 #' @note
 #' - Based on answer given by ja72 on https://math.stackexchange.com/questions/1755856/calculate-arbitrary-points-from-a-plane-equation
@@ -254,6 +263,9 @@ pc2pt <- function(p.coefs){
 #' (i.e. if a point is above the plane, the sign will be negative). If only
 #' plane equation coefficients are available, use the [pc2pt] function to obtain
 #' co-planar points.
+#'
+#' `r lifecycle::badge("stable")`
+#'
 #' @note The [Morpho::points2plane()] function of the Morpho package
 #' provides similar, but not identical, functionality.
 #' @param coords An Nx3 matrix-like object with point coordinates, one

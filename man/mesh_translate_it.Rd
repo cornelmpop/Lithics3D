@@ -15,6 +15,8 @@ data.frame object
 \description{
 Translates triangle definitions (mesh3d$it) to a dataframe
 containing vertex coordinates instead of vertex IDs.
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \note{
 Only the first three rows of the mesh3d$it and mesh3d$vb matrices are

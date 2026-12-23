@@ -16,6 +16,8 @@ Ax + By + Cz + D = 0
 \description{
 Computes the coefficients of the plane equation for a plane
 defined by 3 3D points.
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \examples{
 p = data.frame(x=c(1,4,5), y=c(0,5,1), z=c(1.4, -4, 4))

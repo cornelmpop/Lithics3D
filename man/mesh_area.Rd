@@ -24,6 +24,8 @@ Numeric value of the computed area or NA in case of bad input.
 Calculates the surface area of an arbitrary triangular
 mesh by adding up the areas of individual constituent triangles. Please
 ensure that the mesh is clean (e.g. no non-manifold vertices, etc)
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \note{
 For small meshes it may be faster to use a single thread due to the

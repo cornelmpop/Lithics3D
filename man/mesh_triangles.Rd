@@ -14,6 +14,8 @@ list object
 }
 \description{
 Returns a list of triangles defined by 3 vertices (v1, v2, v3).
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \examples{
 data(demoSphere)

@@ -101,6 +101,9 @@ rotate_v2v <- function(l1, l2, coords){
 
 #' @title Rotate a 2D point
 #' @description Rotates a 2D point by a given angle (counter-clockwise)
+#'
+#' `r lifecycle::badge("stable")`
+#'
 #' @author Cornel M. Pop
 #' @param x X-axis coordinate of the point to be rotated
 #' @param y Y-axis coordinate of the point to be rotated 

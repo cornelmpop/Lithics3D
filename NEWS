@@ -139,6 +139,9 @@ New features:
   - path_between_vertices() for sPathQuery()
 
 Other changes:
+* All exported functions now have lifecycle badges.
+  edgeAngles() (edge_angles_cp()), edgesOnPlane() and split_pts()
+  have been promoted from experimental to stable.
 * edgeAngles() now rejects multiple measurement distances supplied
   via m.d. Although undocumented and unsupported, supplying multiple
   distances could previously produce incorrect angle measurements

@@ -1,7 +1,7 @@
 #' @title Compute edge angles
 #' @description Computes edge angles along a path defined by ordered surface
 #' coordinates, at a given distance (`m.d`) and perpendicular to the path.
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("stable")`
 #' @details
 #' This function works by first computing planes perpendicular to the edge
 #' using the [curve.pp] function, which returns planes at `n - 2`
@@ -61,7 +61,7 @@
 #' turn a list consisting of:
 #' - `angle`: a positive numeric value for the (smallest) angle, in degrees,
 #' at the measured point.
-#' - `intersurf.dist`: the straight-line distance between the two selected mesh
+#' - `intsurf.dist`: the straight-line distance between the two selected mesh
 #' surface points (see `inters.pts`) at the requested `m.d.` distance. Useful
 #' for diagnostics.
 #' - `lm`: the XYZ coordinates of three points defining the estimated plane

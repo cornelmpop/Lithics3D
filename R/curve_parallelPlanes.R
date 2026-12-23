@@ -27,6 +27,8 @@
 #' algorithm cannot be applied. NOTE: This last behavior may change at a future
 #' date.
 #'
+#' `r lifecycle::badge("experimental")`
+#'
 #' @param coords A Nx3 matrix-like object containing ordered x, y, z point
 #' coordinates, one per row. Planes will be computed for points n == 2 to
 #' n == length(n) - 1.
@@ -86,7 +88,6 @@
 #' @template mesh_seg
 #'
 #' @export
-
 curve.pp <- function(coords, cent.method = "circle", thresh = NA) {
 
   # Input checks:

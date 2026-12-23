@@ -36,6 +36,8 @@ in \code{"dist"} mode may therefore differ from \code{value}.
 \description{
 Resamples a curve, defined by an ordered set of coordinates, by
 the desired number of points or desired distance between points.
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 }
 \note{
 This is a wrapper for a packaged older version of \code{\link[geomorph:digit.curves]{geomorph::digit.curves()}},

@@ -2,6 +2,9 @@
 #' @title Resample a curve
 #' @description Resamples a curve, defined by an ordered set of coordinates, by
 #' the desired number of points or desired distance between points.
+#'
+#' `r lifecycle::badge("experimental")`
+#'
 #' @author Cornel M. Pop
 #' @param coords A NxK matrix containing xy(z) point coordinates,
 #' one per row.
