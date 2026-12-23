@@ -1,4 +1,5 @@
 Lithics3D v0.6.0 (Release date: 2026-12-24)
+==============
 
 IMPORTANT: Compatibility and transition to version 1.0.0
 
@@ -44,7 +45,7 @@ Changes potentially affecting previous analyses:
   calculated relative to the number of occupied cells.
 
 * Mesh segmentation: mesh_segment_by_path() previously discarded
-  a generally small number of mesh faces without warning. The
+  a generally small number of mesh faces without warning (#23). The
   effect on surface area measurements should be negligible on
   meshes of sufficient resolution relative to the features
   being segmented.
@@ -61,10 +62,16 @@ Changes potentially affecting existing scripts:
   compute the path separately and supply it to mesh_segment_by_path()
   via the mesh.path parameter.
 
-* Edge angle measurements: edge_angles_yw() now requires a patch of
-  at least 11 vertices, with at least three non-collinear vertices
-  on each of the two identified surfaces. Measurements that do not
-  meet these requirements will fail.
+* Edge angle measurements:
+  - edge_angles_yw() now recomputes vertex normals before measurement (#30),
+    so measurement may take longer. It now also requires a patch of at least
+    11 vertices, with at least three non-collinear vertices on each of the two
+    identified surfaces. Measurements that do not meet these requirements will
+    fail.
+  - edgeAngles() now requires a single, positive, finite m.d argument. In
+    earlier versions passing multiple distances (undocumented) could silently
+    produce incorrect measurements. Call the function separately for each
+    distance.
 
 * Edge intersections: The row names returned by e2sIntersect() now
   correctly identify the corresponding mesh edges, as originally
@@ -81,13 +88,13 @@ Changes potentially affecting existing scripts:
   is reserved for internal use. Store custom labels and other
   user-defined data in subsequent columns.
 
-* Sample data: demoFlake3 has been removed to reduce the package
-  size below the 5 MB CRAN limit. It remains available in version
-  0.5.2 and earlier releases.
-
 * planeCoefs() now stops with an error when the points are collinear or
   coincident, since they don't define a plane. Previously it silently returned
   NaN coefficients.
+
+* Sample data: demoFlake3 has been removed to reduce the package
+  size below the 5 MB CRAN limit. It remains available in version
+  0.5.2 and earlier releases.
 
 Functions deprecated in 0.6.0 or earlier and scheduled for removal
 in version 1.0.0:
@@ -104,10 +111,10 @@ in version 1.0.0:
   show_poi_tags()           poi_show_tags()
   proj_poi()                poi_proj()
 
-Note that rotate_v2v() requires a second vector (along the positive
-X axis to reproduce the behaviour of alignAxis()). The l and d.t
-parameters of ptOnSeg() correspond to seg and tol, respectively,
-in coords_onseg().
+To reproduce alignAxis(), supply a second vector along the positive
+X axis to rotate_v2v(). The export of ptOnSeg() has been restored
+until 1.0.0. Its l and d.t arguments correspond to seg and tol in
+coords_onseg().
 
 The lms and path.choice parameters of mesh_segment_by_path() will
 also be removed in version 1.0.0. Compute a closed path using
@@ -116,153 +123,130 @@ supply the resulting vertex IDs via mesh.path. Note that path_connect()
 defaults to path.choice = "any", whereas mesh_segment_by_path()
 defaults to "ridges".
 
-The original names of functions for which permanent aliases have
-been introduced (see New features below) are NOT deprecated and
-will remain available in version 1.0.0.
-
 
 New features:
 
-* mesh_rasterize: A function to rasterize an oriented triangular mesh
-* trace_outline: A function to trace the outline of a raster-like object, producing a closed curve with ordered coordinates
-* show_poi_tags: A function to show POI identifiers/tags on a mesh
-* mesh_tmap_plot: The function can now take the output of mesh_rasterize for higher-resolution thickness maps.
-* mesh_mark_pois: The function now takes an optional 'show_tags' argument to display POI tags, an optional 'max_new_pois' argument to specify the maximum number of new POIs to record, and keeps track of scene and RGL device id as attributes of the returned value.
-* mesh_mark_pois() now accepts new_scene = TRUE to start or resume
-  marking POIs in a new RGL window without modifying existing scenes.
-* move_poi, insert_poi, drop_poi_ids: Functions to modify POIs.
-* mesh_show_pois(): A function to display previously recorded POIs in a new RGL
-  window without modifying existing scenes. This allows users to visualize the
-  same POIs on differently oriented meshes side by side. The function returns
-  the new device ID invisibly.
-* Added permanent aliases for four functions. Both names remain available
-  without deprecation warnings.
-  - edge_angles_cp() for edgeAngles()
-  - coords_to_mesh() for mapOnMesh()
-  - path_connect() for sPathConnect()
-  - path_between_vertices() for sPathQuery()
+* Four functions now have permanent aliases. Both names will remain
+  available without deprecation warnings.
+
+  Original name             Permanent alias
+  -----------------------   -------------------------
+  edgeAngles()              edge_angles_cp()
+  mapOnMesh()               coords_to_mesh()
+  sPathConnect()            path_connect()
+  sPathQuery()              path_between_vertices()
+
+* mesh_rasterize(): A new function to rasterize an oriented triangular mesh.
+  It produces a binary mask and optional thickness or depth map from an
+  oriented mesh. mesh_tmap_plot() can now display these rasterized thickness
+  maps, which can have an arbitrarily high resolution.
+
+* trace_outline(): A new function to trace the oriented, closed outline of a
+  rasterized mesh, thickness map or binary mask.
+
+* poi_show_tags(): A new function to display POI identifiers on a mesh.
+
+* poi_move(), poi_insert() and poi_drop(): New functions to move,
+  insert and remove previously marked POIs. Use them to edit landmarks.
+
+* mesh_show_pois(): A new function to display previously recorded POIs in a new
+  RGL window without modifying existing scenes. This allows users to visualize
+  the same POIs on differently oriented meshes side by side. The function
+  returns the new device ID invisibly.
+
+* mesh_mark_pois() can now manage POI sets across multiple open RGL
+  windows and resume work from plain coordinate matrices or data frames.
+  It also preserves user-defined columns and can display labels
+  (show_tags), limit the number of new points (max_new_pois) and set
+  the size of new windows (window_size). Use new_scene = TRUE to
+  edit in a fresh window.
+
 
 Other changes:
 
-* Added unit tests for l2sIntersect(), mesh_translate_it(), pathLength(), and
-  pathResample(). Also clarified the return of l2sIntersect() in the function's
-  docs.
-* All exported functions now have lifecycle badges.
-  edgeAngles() (edge_angles_cp()), edgesOnPlane() and split_pts()
-  have been promoted from experimental to stable.
-* edgeAngles() now rejects multiple measurement distances supplied
-  via m.d. Although undocumented and unsupported, supplying multiple
-  distances could previously produce incorrect angle measurements
-  without warning.
+* Fixed a bug in edge_angles_yw() involving unintended centering of
+  vertex normals during PCA (#32). Also corrected the calculation of
+  the fit diagnostic. See the compatibility notice above.
+* Fixed a visualization bug in edge_angles_yw() that could result in
+  the supplementary angle being displayed.
+* Added support for unnamed POI coordinate matrices in edge_angles_yw().
+* Fixed a bug in orient_by_vectors() that produced NaN coordinates
+  with valid input (#29). The function now also consistently returns
+  coordinates as matrices.
+* Fixed a bug in rotate_v2v() that could produce NaN coordinates or
+  trigger an error when aligning a vector with itself (#27). The
+  function now also returns coordinates as a matrix when rotating
+  a single point.
+* mesh_orient_by_contour_pca() now rotates vertex normals along with
+  the mesh and accepts data frame contours as originally documented.
+* Revised the mesh segmentation algorithm in mesh_segment_by_path()
+  to prevent the unintended loss of mesh faces during segmentation
+  (#23).
+* Fixed a bug in e2sIntersect() that could result in an error with
+  valid input (#15).
+* Fixed inconsistent handling of mesh edges with one or both endpoints
+  on the cutting plane in edgesOnPlane(). This should have no or negligible
+  impact on edgeAngles() measurements on real-world scans.
+* Fixed a division by zero error in coords_onseg() when working with
+  axis-aligned segments.
+* Fixed an error in mesh_intersect_rays() when called with
+  parExec = TRUE and maxCores = NA.
+* mesh_area(), mesh_volume() and mesh_intersect_rays() now fall back
+  to sequential execution when parallel::detectCores() returns NA.
+  Worker clusters are also stopped if an error occurs during parallel
+  execution.
+* Fixed a bug that could prevent drop_poi() (now poi_drop_last())
+  from removing the intended point from the correct RGL scene (#25).
+  Associated labels and connectors are also removed.
+* Improved validation of display arguments and vertex normals in POI
+  functions.
+* Standardized POI function names to facilitate discovery in the
+  package index. See the compatibility notice above for a list of
+  deprecated names and their replacements.
+* Reorganized the package-level documentation. ?Lithics3D now
+  provides a thematically organized, browsable index of functions
+  and vignettes. Related functions are also grouped and cross-linked
+  throughout the individual help pages.
+* Added mesh_to_graph() and poi_proj() to the package help index.
+* Added a dedicated help page (?Lithics3D_units, alias
+  ?Lithics3D_scale) covering measurement units, numerical precision,
+  mesh resolution and uniformity, scale-dependent operations and
+  recommended working ranges.
+* Expanded documentation of POI marking and editing functions,
+  including the format of saved POIs, preservation of user-defined
+  columns and management of RGL scenes.
+* Revised the documentation of measurement accuracy in edgeAngles()
+  and provided recommendations regarding mesh resolution, measurement
+  point spacing and resampling of traced edges.
 * Revised function examples throughout the package, including a new
   example demonstrating ridge tracing with path_connect(). Updated
   remeshing recommendations in path_between_vertices().
-* Documented the sensitivity of edge_angles_cp() to measurement
-  point spacing and coordinate units, with recommendations for
-  resampling traced edges.
-* mesh_mark_pois() and mesh_show_pois() now validate the show_tags argument and
-  check for the presence of vertex normals when labels are requested, before
-  opening or modifying an RGL scene. Updated the corresponding documentation.
-* Clarified input requirements for POI marking and editing functions,
-  including the use of previously saved POIs, and documented when
-  RGL scenes are created, reused or refreshed.
-* mesh_area(), mesh_volume() and mesh_intersect_rays() now
-  fall back to sequential execution when parallel::detectCores()
-  returns NA. Worker clusters are now also stopped if an error
-  occurs during parallel execution.
-* Updated vignette to incorporate changes (e.g., aliases) introduced with this
-  version and to do some basic clean-up.
-* Fixed a bug in edge_angles_yw() that could cause the visualization segments
-  to point in the wrong direction, displaying the supplementary angle. This did
-  not affect the numerical angle measurement.
-* Enabled support for POI as matrix without column names in edge_angles_yw().
-* Implemented the minimum patch size of 11 vertices imposed by the original
-  MeshLab Virtual Goniometer implementation in edge_angles_yw(). Also added
-  checks to ensure that each identified surface contains at least three
-  non-collinear vertices, preventing underdetermined plane fits from
-  yielding unreliable angle measurements.
-* Fixed a serious bug in edge_angles_yw() that could result in
-  substantially incorrect edge angle measurements without warning due to
-  unintended centering of vertex normals during PCA (#32). Also corrected the
-  calculation of the fit diagnostic. Users are strongly encouraged to recompute
-  any measurements previously obtained using this function.
-* Added optional skip_winding_check parameter to edge_angles_yw() so as to accommodate open meshes.
-* Modified mesh_mark_pois() and poi_show_tags() to improve performance of
-  interactive landmarking, and updated docs accordingly.
-* Added a dedicated help page (?Lithics3D_units, alias ?Lithics3D_scale)
-  covering measurement units, numerical precision, scale-dependent operations
-  and recommended working ranges. Linked from the package overview and
-  relevant function documentation.
-* Substantially expanded and reorganized the README, including updated
-  installation instructions, a thematic overview of package functionality
-  and applications, guidance on mesh quality, units, scale and numerical
-  precision, and information on the transition to version 1.0.0.
-* Added mesh_to_graph() to the help index.
-* Updated README with information on aliased functions (see New features)
-* Restored the export of the deprecated ptOnSeg() function to
-  maintain backward compatibility until its removal in version
-  1.0.0. Use coords_onseg() instead.
-* Clarified the return values of mesh_mark_pois(), poi_move(),
-  poi_insert() and poi_drop(), including the handling of Uid
-  and user-defined columns.
-* Renamed several POI functions to group them together in the package
-  index and facilitate discovery:
-  - drop_poi() to poi_drop_last()
-  - drop_poi_ids() to poi_drop()
-  - insert_poi() to poi_insert()
-  - move_poi() to poi_move()
-  - show_poi_tags() to poi_show_tags()
-  - proj_poi() to poi_proj()
-  The previous names remain available with a deprecation warning
-  and will be removed in version 1.0.0.
-* Added a thematic index of general-purpose 2D and 3D geometry functions to the package-level documentation.
-* Updated ray tracing and mesh geometry documentation at both the function and package levels to use shared templates for related functions and concepts.
-* Updated surface area and volume documentation at both the function and package levels to use shared templates for related functions and concepts.
-* Updated rasterization, thickness mapping and outline tracing documentation at both the function and package levels to use shared templates for related functions and concepts.
-* Updated orientation and alignment documentation at both the function and package levels to use shared templates for related functions and concepts.
-* Updated path, curve, and mesh segmentation function and package level docs to use a common template for related functions and concepts.
-* Updated edge angle functions to use a common template for related functions and for concepts.
-* Added proj_poi() to the package help index.
-* Updated POI-related functions to use a common template for related functions and for concepts.
-* Package-level documentation changes - ?Lithics3D now presents a thematically-organized, browsable list of functions and vignettes.
-* Documentation enhancements to mesh_mark_pois() and drop_poi().
-* Improved mesh_mark_pois() interface and documentation: it now accepts any data.frame like input, keeps user columns, opens a saved set in its own window, and stops on text tags or bad coordinates where 0.5.2 accepted them; the function now also returns an additional (reserved) column (Uid - unused for now). 
-* Fixed error with mesh_intersect_rays() when called with parExec = TRUE and maxCores = NA; added regression test.
-* Fixed a low severity bug with edgesOnPlane() that caused inconsistent returns with edges whose end-point(s) fall exactly on the plane, and added a regression test to guard against a future reappearance. Note that edgeAngles() returns are not affected by this fix, except with synthetic meshes that may have mesh vertices exactly on the cutting plane.
-* Updated README with works that use or cite Lithics3D.
-* Added CITATION.cff and .zenodo.json for Zenodo and to help track published uses of the package.
-* Modified CITATION to update version and release date.
-* Updated DESCRIPTION to make it CRAN compliant and improve the package title and description.
-* Added inst/COPYRIGHTS and updated wording of the trace_ray() attribution in the function's docs, to make it clear that this implementation is an adaptation.
-* Improved the test suite by adding scale, translation, and rotation invariance tests.
-* Fixed a bug in e2sIntersect() that would return correct coordinates but incorrect row names for some inputs. Added a test to prevent recurrence.
-* Fixed a bug in e2sIntersect() that would result in an error with valid input, and added tests to guard against future recurrence.
-* Added winding check to sPathQuery and sPathConnect, with an optional parameter to skip it. These functions now stop with an error on inward-facing meshes, unless the check is skipped or path.choice is set to 'any'; the same is true for mesh_segment_by_path() called with the deprecated 'lms' parameter, but in that case the check can't be skipped. This is required to ensure results are correct. The documentation has also been updated to reflect this optional parameter, and tests have been added.
-* Added winding check to edge_angles_yw() and forced normals update. The first change addresses the fact that inward facing meshes will produce incorrect results, so it is better to raise an error than to continue; the normals update enforces what the previous version only noted in the documentation. The extra steps make the function ca. 4x slower, but substantially lower the possibility of incorrect results.
-* Fixed a bug in mesh_orient_by_contour_pca() that could return a mirror image of the mesh and contour (see Issue #28). This version also returns updated (i.e., rotated) normals, and data.frame contours are accepted as per the function's contract. The documentation has also been updated.
-* Fixed a bug in rotate_v2v() that could result in mirrored mesh outputs (see Issue #27). Also updated the function's documentation.
-* Updated documentation of the deprecated alignMesh() function to note that its defective.
-* Fixed a bug in orient_by_vectors() that produced NaN output with valid input (see Issue #29). Also updated the function's documentation and ensured the output list always contains matrices (or null for e_coords, when applicable).
-* Minor updates to the documentation of curve.pp.
-* Improved and added tests for internal helper functions.
-* Fixed a bug (division by zero with axis-aligned segments) in coords_onset().
-* Updated the documentation, added tests for, and made small improvements to, edgeAngles().
-* Updated the documentation and implemented small improvements in mesh_tmap_plot().
-* Fixed a low-severity bug with mesh_tmap (issue #26) and updated the function's documentation
-* Added optional parameter to mesh_mark_pois to enable specifying window size.
-* Updated function documentations (pathResample, mesh_tmap_plot)
-* Fixed MacOS build.
-* Fixed vignette.
-* Added .gitattributes to fix cross-platform line-ending compatibility.
-* Fixed a bug with mesh_segment_by_path: the function dropped a (normally very small) number of faces silently; the fix required changing the underlying algorithm (and documentation), but the result should be much more robust.
-* Added basic tests for the mesh_segment_by_path function.
-* Removed demoFlake3 to reduce the size of the package below the 5MB CRAN limit. Note that this demo mesh was not used by any code within this package, and it is still available in previous releases.
-* Minor updates to the documentation of the edge_angles_yw() function.
-* Removed links to help pages of deprecated functions (ptOnSeg and alignMesh.PCA) from the package help index.
-* Removed link to help page of internal function (.collin.check) from the package index.
-* Minor enhancements to the README: added additional badges and a title, and the renamed first header; also modified installation instructions to include procedure for installing locally from a .zip file (done in response to direct installations from GitHub being blocked by some institutions)
-* Switched to using README.rmd.
-* Added a CITATION file to the package, so that citation("Lithics3D") produces correct output.
+* All exported functions now have lifecycle badges. edgeAngles()
+  (edge_angles_cp()), edgesOnPlane() and split_pts() have been
+  promoted from experimental to stable.
+* Substantially expanded and reorganized the README, including
+  installation instructions, a thematic overview of package
+  functionality, guidance on mesh quality and measurement units,
+  and a list of published applications and citations.
+* Updated the package vignette to reflect changes introduced in
+  this release.
+* Added KNOWN_ISSUES.md to the GitHub repository, documenting known
+  limitations and recommended workarounds.
+* Expanded the test suite, including analytically derived tests for
+  geometric calculations, tests of invariance under translation,
+  rotation and changes of scale, and tests of interactive landmarking
+  and POI editing using a NULL RGL device.
+* Added regression tests for numerous bug fixes.
+* Added CITATION, CITATION.cff and .zenodo.json files to facilitate
+  citation and archiving of the package.
+* Updated DESCRIPTION, added third-party copyright notices in
+  inst/COPYRIGHTS and clarified the attribution of trace_ray().
+* Moved geomorph from Imports to Suggests, as it is no longer
+  required for any of the package's functions.
+* Replaced blanket namespace imports with selective imports.
+* Improved cross-platform build compatibility, standardized line
+  endings and extended continuous integration to development branches.
+
 
 Lithics3D v0.5.2 (Release date: 2024-02-07)
 ==============
