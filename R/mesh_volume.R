@@ -31,8 +31,17 @@ getTVol <- function(coords){
 #' result in all cores being used. If the number of cores cannot be determined,
 #' processing will proceed sequentially.
 #' @return numeric value of the computed volume or NA in case of bad input
-#' @note For small meshes it may be faster to use a single thread due to the 
+#' @note
+#' 
+#' - For small meshes it may be faster to use a single thread due to the 
 #' overhead associated with starting the processing cluster.
+#' 
+#' - Large coordinate offsets relative to the size of the object can
+#' result in inaccurate volume estimates, even with double-precision
+#' coordinates. In such cases, center the mesh before measuring its
+#' volume using `mesh_volume(mesh_recenter(mesh)$mesh)`. See
+#' [Units, scale and working ranges][Lithics3D_units].
+#' 
 #' @examples
 #' data(demoFlake1)
 #' mesh_volume(demoFlake1$mesh)

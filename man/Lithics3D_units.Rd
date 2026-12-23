@@ -35,6 +35,13 @@ large coordinate offsets using \code{Rvcg::vcgImport()} or
 \code{Morpho::file2mesh()}. Recentering after import cannot recover the
 lost precision. For georeferenced scans, shift to a local origin
 before export.
+
+Large coordinate offsets can also affect \code{\link[=mesh_volume]{mesh_volume()}}, even when
+the original coordinates retain double precision. The function sums
+signed volumes of tetrahedra formed by each mesh face and the origin.
+When the mesh is far from the origin, rounding errors in these large,
+nearly cancelling volumes can substantially affect the result.
+Center the mesh with \code{\link[=mesh_recenter]{mesh_recenter()}} before calculating its volume.
 }
 
 \section{Curvature estimation and path tracing}{

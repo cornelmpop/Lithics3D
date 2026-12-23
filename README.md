@@ -320,6 +320,10 @@ coordinate offsets using `Rvcg::vcgImport()` or `Morpho::file2mesh()`.
 Recentering after import cannot recover the lost precision. For
 georeferenced scans, shift to a local origin before export.
 
+Large coordinate offsets can also affect `mesh_volume()`, even when the
+original coordinates retain double precision. For georeferenced meshes,
+center the mesh with `mesh_recenter()` before calculating its volume.
+
 The choice of units can affect the results of certain calculations,
 notably curvature estimation, even when the mesh is centered at the
 origin. For example, a 10 cm object represented by a mesh with an

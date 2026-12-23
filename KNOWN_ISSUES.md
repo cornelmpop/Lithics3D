@@ -161,6 +161,20 @@ If the grid resolution is so coarse that the entire object falls
 within a single cell, the normalized coordinates (`xpos.n` and
 `ypos.n`) are undefined (`NaN`).
 
+## Volume measurements — `mesh_volume()`
+**Affects**: v0.4.0 and later
+
+**Description**: When a mesh is located far from the origin relative
+to its dimensions (e.g., a georeferenced scan of a lithic artifact),
+volume estimates can be substantially incorrect due to floating-point
+rounding errors, even when the mesh coordinates are stored in double
+precision.
+
+**Workaround**: Center the mesh before measuring its volume using
+`mesh_volume(mesh_recenter(mesh)$mesh)`. For georeferenced scans,
+shift to a local origin before export to avoid additional loss of
+precision during import (see `?Lithics3D_units`).
+
 ## Ray intersections at triangle boundaries
 **Affects**: v0.5.0 and later
 

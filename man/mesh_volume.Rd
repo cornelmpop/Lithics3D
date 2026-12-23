@@ -26,8 +26,15 @@ signed tetrahedron volumes for each constituent triangle. Please
 ensure that the mesh is clean (e.g. no non-manifold vertices, etc)
 }
 \note{
-For small meshes it may be faster to use a single thread due to the
+\itemize{
+\item For small meshes it may be faster to use a single thread due to the
 overhead associated with starting the processing cluster.
+\item Large coordinate offsets relative to the size of the object can
+result in inaccurate volume estimates, even with double-precision
+coordinates. In such cases, center the mesh before measuring its
+volume using \code{mesh_volume(mesh_recenter(mesh)$mesh)}. See
+\link[=Lithics3D_units]{Units, scale and working ranges}.
+}
 }
 \examples{
 data(demoFlake1)
