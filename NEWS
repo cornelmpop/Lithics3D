@@ -144,6 +144,9 @@ New features:
 
 Other changes:
 
+* Added unit tests for l2sIntersect(), mesh_translate_it(), pathLength(), and
+  pathResample(). Also clarified the return of l2sIntersect() in the function's
+  docs.
 * All exported functions now have lifecycle badges.
   edgeAngles() (edge_angles_cp()), edgesOnPlane() and split_pts()
   have been promoted from experimental to stable.

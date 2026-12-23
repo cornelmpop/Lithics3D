@@ -18,6 +18,10 @@ A 2x3 matrix or data frame (depending on the input type)
 containing the coordinates of the intersection points, one per row,
 or \code{NA} if the line does not intersect the sphere. If the line is
 tangent to the sphere, both rows will be identical.
+
+The rows are ordered along the direction from \code{l[1, ]} to \code{l[2, ]}, so
+if \code{l[1, ]} lies inside the sphere, the second row is the intersection
+in the direction of \code{l[2, ]}.
 }
 \description{
 Computes the intersection points of a line and a sphere

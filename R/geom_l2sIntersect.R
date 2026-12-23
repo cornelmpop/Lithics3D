@@ -14,6 +14,10 @@
 #' containing the coordinates of the intersection points, one per row,
 #' or `NA` if the line does not intersect the sphere. If the line is
 #' tangent to the sphere, both rows will be identical.
+#' 
+#' The rows are ordered along the direction from `l[1, ]` to `l[2, ]`, so
+#' if `l[1, ]` lies inside the sphere, the second row is the intersection
+#' in the direction of `l[2, ]`.
 #' @examples
 #' library(rgl)
 #' l = matrix(c(0.3,2.5,3,2,5,5), nrow=2, byrow=TRUE)
