@@ -55,10 +55,9 @@ described by the coordinates may be open or closed.
 }
 \note{
 The performance of this function is highly dependent on the degree to which
-the mesh is uniformly sampled. Please consider remeshing before running this
-function. The following example assumes your mesh is called ply:
-
-ply <- vcgUniformRemesh(ply, voxelSize=median(vcgMeshres(ply)$edgelength))
+the mesh is uniformly sampled. If necessary, consider remeshing
+with \code{\link[Rvcg:vcgIsotropicRemeshing]{Rvcg::vcgIsotropicRemeshing()}} before tracing paths. See
+\code{\link[=path_between_vertices]{path_between_vertices()}} for a remeshing example.
 
 Note also that, internally, this function uses \code{\link[=path_between_vertices]{path_between_vertices()}} and
 \code{\link[=coords_to_mesh]{coords_to_mesh()}}, so

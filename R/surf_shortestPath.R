@@ -192,10 +192,9 @@ path_between_vertices <- sPathQuery
 #' start and end vertices)
 #' @note
 #' The performance of this function is highly dependent on the degree to which
-#' the mesh is uniformly sampled. Please consider remeshing before running this
-#' function. The following example assumes your mesh is called ply:
-#' 
-#' ply <- vcgUniformRemesh(ply, voxelSize=median(vcgMeshres(ply)$edgelength))
+#' the mesh is uniformly sampled. If necessary, consider remeshing
+#' with [Rvcg::vcgIsotropicRemeshing()] before tracing paths. See
+#' [path_between_vertices()] for a remeshing example.
 #' 
 #' Note also that, internally, this function uses [path_between_vertices()] and
 #' [coords_to_mesh()], so
