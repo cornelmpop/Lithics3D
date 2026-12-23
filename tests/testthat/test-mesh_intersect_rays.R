@@ -232,7 +232,7 @@ test_that("mesh_intersect_rays works as expected", {
 })
 
 # Check also when using parallelization:
-test_that("mesh_intersect_rays() runs with parallelization enabled", {
+test_that("mesh_intersect_rays() runs serially if detectCores() == NA", {
 
   # Check that the function runs sequentially when detectCores() is NA
   ray <- matrix(c(0, 0, 100, 0, 0, 99), nrow = 1)
@@ -243,6 +243,9 @@ test_that("mesh_intersect_rays() runs with parallelization enabled", {
   expect_identical(mesh_intersect_rays(ray, demoSurface, parExec = TRUE,
                                        maxCores = 2), res)
 
+})
+
+test_that("mesh_intersect_rays() runs with parallelization enabled", {
   skip_on_cran()
 
   res <- mesh_intersect_rays(rays, Morpho::pcAlign(demoFlake1$mesh),
@@ -262,6 +265,6 @@ test_that("mesh_intersect_rays() runs with parallelization enabled", {
                    mesh_intersect_rays(rays,
                                        Morpho::pcAlign(demoFlake1$mesh),
                                        parExec = TRUE,
-                                       maxCores = parallel::detectCores() + 1))
+                                       maxCores = 3))
 
 })
