@@ -17,6 +17,8 @@ authors:
   - family-names: Pop
     given-names: Cornel M.
     orcid: "https://orcid.org/0000-0002-1462-3677"
+version: "0.6.0"
+date-released: "2026-12-24"
 doi: 10.5281/zenodo.2648096
 repository-code: "https://github.com/cornelmpop/Lithics3D"
 license: GPL-2.0-only

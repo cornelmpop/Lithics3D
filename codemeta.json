@@ -2,18 +2,18 @@
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
   "identifier": "Lithics3D",
-  "description": "A collection of functions for working with and analyzing 3D scans.",
-  "name": "Lithics3D: A toolbox for 3D analysis of archaeological lithics",
+  "description": "A collection of functions for working with and analyzing 3D scans. Developed primarily for archaeological lithic analysis, but applicable to any 3D scan stored as triangular meshes. Core functionality includes but is not limited to interactive landmark placement and surface curve semilandmark positioning for geometric morphometrics; automated multi-method edge angle measurements, including the virtual goniometer of Yezzi-Woodley et al. (2021) <doi:10.1007/s12520-021-01335-y>; surface paths following ridges and valleys; mesh segmentation along surface paths; thickness mapping; 3D data orientation and alignment to help reduce 3D problems to 2D; and double-precision area/volume calculations.",
+  "name": "Lithics3D: Toolbox for 3D Mesh Measurement, Landmarking, and Lithic Analysis",
   "codeRepository": "https://github.com/cornelmpop/Lithics3D",
   "issueTracker": "https://github.com/cornelmpop/Lithics3D/issues",
-  "license": "file LICENSE",
-  "version": "0.5.3",
+  "license": "https://spdx.org/licenses/GPL-2.0-only",
+  "version": "0.6.0",
   "programmingLanguage": {
     "@type": "ComputerLanguage",
     "name": "R",
     "url": "https://r-project.org"
   },
-  "runtimePlatform": "R version 4.3.2 (2023-10-31)",
+  "runtimePlatform": "R version 4.6.1 (2026-06-24)",
   "author": [
     {
       "@type": "Person",
@@ -21,6 +21,27 @@
       "familyName": "Pop",
       "email": "cornel.pop@gmail.com",
       "@id": "https://orcid.org/0000-0002-1462-3677"
+    }
+  ],
+  "contributor": [
+    {
+      "@type": "Person",
+      "givenName": "Emma",
+      "familyName": "Sherratt"
+    },
+    {
+      "@type": "Person",
+      "givenName": "Jaroslaw",
+      "familyName": "Tuszynski"
+    },
+    {
+      "@type": "Person",
+      "givenName": "Shannon",
+      "familyName": "McPherron"
+    },
+    {
+      "@type": "Organization",
+      "name": "AMAAZE"
     }
   ],
   "maintainer": [
@@ -59,21 +80,33 @@
     },
     {
       "@type": "SoftwareApplication",
-      "identifier": "commonmark",
-      "name": "commonmark",
+      "identifier": "geomorph",
+      "name": "geomorph",
       "provider": {
         "@id": "https://cran.r-project.org",
         "@type": "Organization",
         "name": "Comprehensive R Archive Network (CRAN)",
         "url": "https://cran.r-project.org"
       },
-      "sameAs": "https://CRAN.R-project.org/package=commonmark"
+      "sameAs": "https://CRAN.R-project.org/package=geomorph"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "identifier": "withr",
+      "name": "withr",
+      "provider": {
+        "@id": "https://cran.r-project.org",
+        "@type": "Organization",
+        "name": "Comprehensive R Archive Network (CRAN)",
+        "url": "https://cran.r-project.org"
+      },
+      "sameAs": "https://CRAN.R-project.org/package=withr"
     },
     {
       "@type": "SoftwareApplication",
       "identifier": "testthat",
       "name": "testthat",
-      "version": ">= 3.0.0",
+      "version": ">= 3.1.8",
       "provider": {
         "@id": "https://cran.r-project.org",
         "@type": "Organization",
@@ -118,19 +151,6 @@
     },
     "4": {
       "@type": "SoftwareApplication",
-      "identifier": "geomorph",
-      "name": "geomorph",
-      "version": ">= 4.0.4",
-      "provider": {
-        "@id": "https://cran.r-project.org",
-        "@type": "Organization",
-        "name": "Comprehensive R Archive Network (CRAN)",
-        "url": "https://cran.r-project.org"
-      },
-      "sameAs": "https://CRAN.R-project.org/package=geomorph"
-    },
-    "5": {
-      "@type": "SoftwareApplication",
       "identifier": "pracma",
       "name": "pracma",
       "version": ">= 2.3.8",
@@ -142,7 +162,7 @@
       },
       "sameAs": "https://CRAN.R-project.org/package=pracma"
     },
-    "6": {
+    "5": {
       "@type": "SoftwareApplication",
       "identifier": "memoise",
       "name": "memoise",
@@ -155,7 +175,7 @@
       },
       "sameAs": "https://CRAN.R-project.org/package=memoise"
     },
-    "7": {
+    "6": {
       "@type": "SoftwareApplication",
       "identifier": "nabor",
       "name": "nabor",
@@ -168,7 +188,7 @@
       },
       "sameAs": "https://CRAN.R-project.org/package=nabor"
     },
-    "8": {
+    "7": {
       "@type": "SoftwareApplication",
       "identifier": "igraph",
       "name": "igraph",
@@ -181,7 +201,7 @@
       },
       "sameAs": "https://CRAN.R-project.org/package=igraph"
     },
-    "9": {
+    "8": {
       "@type": "SoftwareApplication",
       "identifier": "Rvcg",
       "name": "Rvcg",
@@ -194,7 +214,7 @@
       },
       "sameAs": "https://CRAN.R-project.org/package=Rvcg"
     },
-    "10": {
+    "9": {
       "@type": "SoftwareApplication",
       "identifier": "data.table",
       "name": "data.table",
@@ -207,7 +227,7 @@
       },
       "sameAs": "https://CRAN.R-project.org/package=data.table"
     },
-    "11": {
+    "10": {
       "@type": "SoftwareApplication",
       "identifier": "rgl",
       "name": "rgl",
@@ -220,7 +240,7 @@
       },
       "sameAs": "https://CRAN.R-project.org/package=rgl"
     },
-    "12": {
+    "11": {
       "@type": "SoftwareApplication",
       "identifier": "ggplot2",
       "name": "ggplot2",
@@ -233,12 +253,12 @@
       },
       "sameAs": "https://CRAN.R-project.org/package=ggplot2"
     },
-    "13": {
+    "12": {
       "@type": "SoftwareApplication",
       "identifier": "parallel",
       "name": "parallel"
     },
-    "14": {
+    "13": {
       "@type": "SoftwareApplication",
       "identifier": "lifecycle",
       "name": "lifecycle",
@@ -252,8 +272,29 @@
     },
     "SystemRequirements": null
   },
-  "fileSize": "3199.076KB",
+  "fileSize": "4204.055KB",
+  "citation": [
+    {
+      "@type": "SoftwareSourceCode",
+      "datePublished": "2026",
+      "author": [
+        {
+          "@type": "Person",
+          "givenName": ["Cornel", "M."],
+          "familyName": "Pop"
+        }
+      ],
+      "name": "Lithics3D: A toolbox for 3D analysis of archaeological lithics",
+      "identifier": "10.5281/zenodo.2648096",
+      "url": "https://github.com/cornelmpop/Lithics3D",
+      "description": "R package version 0.6.0",
+      "@id": "https://doi.org/10.5281/zenodo.2648096",
+      "sameAs": "https://doi.org/10.5281/zenodo.2648096"
+    }
+  ],
   "releaseNotes": "https://github.com/cornelmpop/Lithics3D/blob/master/NEWS",
   "readme": "https://github.com/cornelmpop/Lithics3D/blob/master/README.md",
+  "contIntegration": "https://github.com/cornelmpop/Lithics3D/actions/workflows/R-CMD-check.yaml",
+  "developmentStatus": "https://www.repostatus.org/#active",
   "keywords": ["archaeology", "lithics", "r", "3d-models", "lithic-analysis", "r-package"]
 }
