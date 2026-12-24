@@ -238,7 +238,7 @@ test_that("an empty start marks in the window that's already open", {
   on.exit(rgl::close3d(rgl.dev.list()))
   w <- open3d()
   p <- mesh_mark_pois(demoSphere)
-  expect_equal(unname(attr(p, "rgl_device")), unname(w))
+  expect_equal(unname(attr(p, "rgl_device")), unname(unclass(w)))
 })
 
 test_that("a new POI gets NA in Uid and the user's columns", {

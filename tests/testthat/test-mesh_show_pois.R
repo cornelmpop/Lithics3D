@@ -11,7 +11,7 @@ test_that("saved POIs open a new scene and return its ID invisibly", {
   out <- withVisible(mesh_show_pois(demoSphere, read.csv(file)))
   expect_false(out$visible)
   expect_equal(setdiff(rgl::rgl.dev.list(), devices), as.integer(out$value))
-  expect_equal(rgl::cur3d(), other)
+  expect_equal(rgl::cur3d(), unclass(other))
   expect_equal(nrow(rgl::ids3d()), 0)
   rgl::set3d(out$value)
   shapes <- rgl::ids3d()
