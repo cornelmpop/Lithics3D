@@ -112,9 +112,8 @@ in version 1.0.0:
   proj_poi()                poi_proj()
 
 To reproduce alignAxis(), supply a second vector along the positive
-X axis to rotate_v2v(). The export of ptOnSeg() has been restored
-until 1.0.0. Its l and d.t arguments correspond to seg and tol in
-coords_onseg().
+X axis to rotate_v2v(). The export of ptOnSeg() has been restored until 1.0.0.
+Its l and d.t arguments correspond to seg and tol in coords_onseg().
 
 The lms and path.choice parameters of mesh_segment_by_path() will
 also be removed in version 1.0.0. Compute a closed path using
