@@ -129,12 +129,13 @@
   if (point_size < 2) {
     point_size <- size
   }
-  
+
   if (is.na(prev_color)) {
     if (nrow(pois) == 1) {
       point_color <- grDevices::hcl.colors(2, "Blue-Red 2", rev = TRUE)[2]
     } else {
-      point_color <- grDevices::hcl.colors(nrow(pois), "Blue-Red 2", rev = TRUE)
+      point_color <- grDevices::colorRampPalette(
+        grDevices::hcl.colors(3, "Blue-Red 2", rev = TRUE))(nrow(pois))
     }
   } else {
     point_color <- rep(prev_color, nrow(pois))

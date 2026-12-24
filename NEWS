@@ -163,6 +163,8 @@ New features:
 
 Other changes:
 
+* Fixed an error when displaying or redrawing certain numbers of points
+  of interest with the default color palette.
 * Fixed a bug in edge_angles_yw() involving unintended centering of
   vertex normals during PCA (#32). Also corrected the calculation of
   the fit diagnostic. See the compatibility notice above.

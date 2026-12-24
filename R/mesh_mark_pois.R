@@ -440,7 +440,8 @@ mesh_mark_pois <- function(mesh, pois = data.frame(), button = "right",
           # contrary to what their docs say.
           poi_col <- grDevices::hcl.colors(2, "Blue-Red 2", rev = TRUE)[2]
         } else {
-          poi_col <- grDevices::hcl.colors(nrow(pois), "Blue-Red 2", rev = TRUE)
+          poi_col <- grDevices::colorRampPalette(
+            grDevices::hcl.colors(3, "Blue-Red 2", rev = TRUE))(nrow(pois))
         }
       } else {
         poi_col <- rep(prev_color, nrow(pois))

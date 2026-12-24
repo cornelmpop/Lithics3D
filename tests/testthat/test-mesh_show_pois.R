@@ -123,3 +123,14 @@ test_that("mesh_show_pois() leaves the editing scene intact", {
     expect_equal(as.numeric(xyz(s$id[s$type == "points"])), c(1, 0, 0) - offset)
   }
 })
+
+# Discovered this bug testing for the 0.6.0 release:
+test_that("eleven saved POIs are all displayed", {
+  local_poi_devices()
+  pois <- as.data.frame(t(demoSphere$vb[1:3, seq_len(11), drop = FALSE]))
+
+  device <- mesh_show_pois(demoSphere, pois)
+  rgl::set3d(device)
+  shapes <- rgl::ids3d(type = "shapes")
+  expect_equal(sum(shapes$type == "points"), 11)
+})
