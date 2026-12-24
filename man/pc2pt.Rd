@@ -31,15 +31,17 @@ all or none), but the result is the same
 }
 }
 \examples{
-library(rgl)
 p = data.frame(x=c(1, 3, 4), y=c(0,2,1), z=c(3,4,5))
 p.coefs = planeCoefs(p)
 p2 = pc2pt(p.coefs)
 p2.coefs = planeCoefs(p2)
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+library(rgl)
 points3d(p2, color="red")
 points3d(p, color="green")
 planes3d(p.coefs[1], p.coefs[2], p.coefs[3], p.coefs[4], color="blue",
          alpha=0.5)
+\dontshow{\}) # examplesIf}
 }
 \author{
 Cornel M. Pop

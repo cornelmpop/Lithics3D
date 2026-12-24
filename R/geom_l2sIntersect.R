@@ -19,10 +19,12 @@
 #' if `l[1, ]` lies inside the sphere, the second row is the intersection
 #' in the direction of `l[2, ]`.
 #' @examples
-#' library(rgl)
 #' l = matrix(c(0.3,2.5,3,2,5,5), nrow=2, byrow=TRUE)
 #' s = c(2,2,2,3)
 #' res <- l2sIntersect(l, s)
+#' @examplesIf interactive()
+#' library(rgl)
+#'
 #' spheres3d(s[1], s[2], s[3], radius=s[4], color="blue", alpha=0.4)
 #' points3d(res, color="red")
 #' lines3d(l, color="black", lwd=3)

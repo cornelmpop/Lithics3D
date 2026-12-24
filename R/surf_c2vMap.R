@@ -22,8 +22,9 @@
 #' # Note that the first coordinate is "inside" the object
 #' coords<-data.frame(x=c(0,10,-3), y=c(0,10,3), z=c(5,10,10))
 #' targets<-coords_to_mesh(coords, alignedMesh)
-#' 
-#' require(rgl)
+#'
+#' @examplesIf interactive()
+#' library(rgl)
 #' shade3d(alignedMesh, col="green")
 #' points3d(coords, col="blue")
 #' points3d(targets, col="red")

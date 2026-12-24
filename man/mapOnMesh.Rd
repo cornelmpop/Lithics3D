@@ -61,10 +61,12 @@ alignedMesh<-pcAlign(demoFlake1$mesh)
 coords<-data.frame(x=c(0,10,-3), y=c(0,10,3), z=c(5,10,10))
 targets<-coords_to_mesh(coords, alignedMesh)
 
-require(rgl)
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+library(rgl)
 shade3d(alignedMesh, col="green")
 points3d(coords, col="blue")
 points3d(targets, col="red")
+\dontshow{\}) # examplesIf}
 }
 \concept{curves}
 \concept{mesh segmentation}

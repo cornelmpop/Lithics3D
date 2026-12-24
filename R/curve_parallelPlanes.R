@@ -70,14 +70,14 @@
 #' @author Cornel M. Pop
 #'
 #' @examples
-#' library(rgl)
-#' 
 #' # Coordinates defining a curve:
 #' coords <- data.frame(x = c(1, 1, 1),
 #'                      y = c(1, 2, 3),
 #'                      z = c(0, 0.4, 0))
 #' 
 #' res <- curve.pp(coords)
+#' @examplesIf interactive()
+#' library(rgl)
 #' spheres3d(coords, col = "red", radius = 0.1)
 #' lines3d(coords, col = "blue")
 #' res_p <- res$planes

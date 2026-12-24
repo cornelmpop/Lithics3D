@@ -33,13 +33,16 @@ Formula taken from Fell, Harriet (2011) CS4300 class notes as accessed
 at http://www.ccs.neu.edu/home/fell/CS4300/Lectures/Ray-TracingFormulas.pdf
 }
 \examples{
-library(rgl)
 l = matrix(c(0.3,2.5,3,2,5,5), nrow=2, byrow=TRUE)
 s = c(2,2,2,3)
 res <- l2sIntersect(l, s)
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+library(rgl)
+
 spheres3d(s[1], s[2], s[3], radius=s[4], color="blue", alpha=0.4)
 points3d(res, color="red")
 lines3d(l, color="black", lwd=3)
+\dontshow{\}) # examplesIf}
 }
 \author{
 Cornel M. Pop

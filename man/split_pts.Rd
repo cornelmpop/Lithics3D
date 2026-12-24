@@ -27,7 +27,6 @@ produces identical results to \link[Morpho:cutSpace]{cutSpace}, but should run
 substantially faster.
 }
 \examples{
-library(rgl)
 data(demoFlake2)
 mesh.o <- Morpho::pcAlign(demoFlake2$mesh)
 mpts <- t(mesh.o$vb)
@@ -35,8 +34,11 @@ p <- data.frame(x = c(0, 1, 1),
                 y = c(0, 1, 0.5),
                 z = c(0, 1, 0))
 res <- split_pts(mpts, p)
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+library(rgl)
 points3d(mpts[res$upr, 1:3], color="red")
 points3d(mpts[!res$upr, 1:3], color="blue")
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \link[Morpho:cutSpace]{cutSpace}

@@ -22,6 +22,7 @@
 #' l2 = data.frame(x=c(0,1), y=c(0,0), z=c(0,0))
 #' coords = data.frame(x=c(1,2), y=c(1,2), z=c(1,2))
 #' res = rotate_v2v(l1, l2, coords)
+#' @examplesIf interactive()
 #' # Example applied to a mesh:
 #' library(rgl)
 #' data(demoFlake2)

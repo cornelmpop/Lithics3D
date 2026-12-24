@@ -49,6 +49,7 @@ l1 = data.frame(x=c(0,1), y=c(0,1), z=c(0,1))
 l2 = data.frame(x=c(0,1), y=c(0,0), z=c(0,0))
 coords = data.frame(x=c(1,2), y=c(1,2), z=c(1,2))
 res = rotate_v2v(l1, l2, coords)
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 # Example applied to a mesh:
 library(rgl)
 data(demoFlake2)
@@ -63,6 +64,7 @@ m.rot <- list(vb=t(cbind(al.res$coords, 1)), it=demoFlake2$mesh$it)
 class(m.rot) <- "mesh3d"
 shade3d(m.rot, color="blue")
 points3d(al.res$l, color="purple", size=10)
+\dontshow{\}) # examplesIf}
 }
 \concept{alignment}
 \concept{orientation}

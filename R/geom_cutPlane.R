@@ -17,7 +17,6 @@
 #' below the plane, or not (lwr). These two vectors are not exact mirrors of
 #' each other since some coordinates may fall on the plane.
 #' @examples
-#' library(rgl)
 #' data(demoFlake2)
 #' mesh.o <- Morpho::pcAlign(demoFlake2$mesh)
 #' mpts <- t(mesh.o$vb)
@@ -25,6 +24,8 @@
 #'                 y = c(0, 1, 0.5),
 #'                 z = c(0, 1, 0))
 #' res <- split_pts(mpts, p)
+#' @examplesIf interactive()
+#' library(rgl)
 #' points3d(mpts[res$upr, 1:3], color="red")
 #' points3d(mpts[!res$upr, 1:3], color="blue")
 #' @export
